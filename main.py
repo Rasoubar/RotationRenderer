@@ -668,8 +668,11 @@ def render_phase_card(
     grid_cells = []
     max_grid_width = grid_title_width
     cell_w = get_cell_width()
+    effective_dir = phase.get("display_mode") or grid_direction
+    if effective_dir in ("grid_v", "vertical_list"):
+        effective_dir = "vertical"
 
-    if grid_direction == "vertical":
+    if effective_dir == "vertical":
         max_col_len = 0
         for c_idx, col in enumerate(grid_data):
             x = MIN_PADDING + c_idx * (cell_w + MIN_PADDING)
