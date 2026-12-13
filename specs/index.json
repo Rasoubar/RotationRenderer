@@ -1,0 +1,34 @@
+{
+  "specs": [
+    {
+      "filename": "gemini-code-1786756670704.json",
+      "spec_name": "Hatred Assassin - Double Deathfield",
+      "faction": "imp"
+    },
+    {
+      "filename": "hatred_assassin_-_double_deathfield.json",
+      "spec_name": "Hatred Assassin - Double Deathfield",
+      "faction": "imp"
+    },
+    {
+      "filename": "hatred_assassin_-_hungering_force.json",
+      "spec_name": "Hatred Assassing - Hungering Force",
+      "faction": "imp"
+    },
+    {
+      "filename": "hatred_assassin_-_maliciousness.json",
+      "spec_name": "Hatred Assassin - Maliciousness",
+      "faction": "imp"
+    },
+    {
+      "filename": "serenity_shadow_-_hallowing.json",
+      "spec_name": "Hatred Assassin - Hallowing",
+      "faction": "pub"
+    },
+    {
+      "filename": "serenity_shadow_-_longing_force.json",
+      "spec_name": "Serenity Shadow - Longing Force",
+      "faction": "pub"
+    }
+  ]
+}

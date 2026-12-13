@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RotationRenderer - SWTOR Visual Chart Builder</title>
+<style>
+  :root {
+    --bg-base: #0e121a;
+    --bg-panel: #141a24;
+    --bg-card: #1b2332;
+    --bg-card-hover: #242f42;
+    --bg-input: #101520;
+    --border: #2a364d;
+    --border-subtle: #1f293b;
+    --text-main: #f1f5f9;
+    --text-muted: #8ea1b8;
+    --accent: #ff7818;
+    --accent-hover: #fb923c;
+    --accent-bg: rgba(255, 120, 24, 0.16);
+    --blue: #3b82f6;
+    --blue-bg: rgba(59, 130, 246, 0.16);
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.16);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.16);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg-base);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  header {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, #ff7818, #e65c00);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  button, select, input[type="text"] {
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text-main);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 9px;
+    outline: none;
+  }
+
+  select:focus, input[type="text"]:focus {
+    border-color: var(--accent);
+  }
+
+  button {
+    cursor: pointer;
+    background: var(--bg-card);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  button:hover {
+    background: var(--bg-card-hover);
+    border-color: #425475;
+  }
+
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  button.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  button.success {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: #86efac;
+  }
+
+  button.danger {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text-muted);
+    padding: 3px 6px;
+  }
+
+  button.danger:hover {
+    background: var(--red-bg);
+    color: #fca5a5;
+  }
+
+  button.small {
+    font-size: 11.5px;
+    padding: 3px 7px;
+  }
+
+  button.active-toggle {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #fdba74;
+  }
+
+  /* Main 3-column workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 310px minmax(420px, 1fr) 440px;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  @media (max-width: 1100px) {
+    body { height: auto; overflow: auto; }
+    .workspace { grid-template-columns: 1fr; overflow: visible; }
+    .panel { border-right: none; border-bottom: 1px solid var(--border); max-height: none; }
+    .panel-body { max-height: 460px; }
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+    background: var(--bg-panel);
+  }
+
+  .panel:last-child { border-right: none; }
+
+  .panel-header {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .panel-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+
+  /* Left Palette */
+  .palette-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .target-banner {
+    background: var(--accent-bg);
+    border: 1px solid var(--accent);
+    color: #fed7aa;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .placeholder-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .placeholder-chip {
+    background: #eef2f7;
+    color: #111827;
+    border: 1px solid #94a3b8;
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .placeholder-chip:hover {
+    background: #fff;
+    border-color: var(--accent);
+  }
+
+  .ability-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .ability-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 7px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.1s, background 0.1s;
+    overflow: hidden;
+  }
+
+  .ability-item:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent);
+  }
+
+  .ability-item img {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    flex-shrink: 0;
+    background: #0b0f17;
+  }
+
+  .ability-meta { min-width: 0; flex: 1; }
+
+  .ability-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ability-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--blue-bg);
+    color: #93c5fd;
+    margin-top: 1px;
+  }
+
+  /* Center Editor */
+  .section-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .section-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-title { font-weight: 700; font-size: 13px; color: var(--text-main); }
+
+  .field-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .field-row label {
+    font-size: 12px;
+    color: var(--text-muted);
+    min-width: 78px;
+  }
+
+  .field-row input[type="text"],
+  .field-row select {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  /* Rotation Rows & Cells */
+  .rot-row {
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.12s;
+  }
+
+  .rot-row.active-target {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent-bg);
+  }
+
+  .rot-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .rot-cells {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    min-height: 54px;
+  }
+
+  .skill-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 5px;
+    width: 68px;
+  }
+
+  .skill-cell.active-offgcd {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px var(--blue-bg);
+  }
+
+  .cell-icon-wrap { position: relative; width: 44px; height: 44px; }
+
+  .cell-icon-wrap img.main-ico {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    display: block;
+  }
+
+  .cell-badge-fallback {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 4px, #e2e8f0 4px, #e2e8f0 8px);
+    border: 1.5px solid #475569;
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .cell-badge-fallback span.sub { font-size: 7px; color: #475569; margin-bottom: 2px; }
+
+  .offgcd-stack {
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .offgcd-mini {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #fff;
+    cursor: pointer;
+    background: #0f172a;
+    object-fit: cover;
+  }
+
+  .offgcd-mini:hover { border-color: var(--red); transform: scale(1.1); }
+
+  .cell-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    max-width: 62px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 3px;
+  }
+
+  .cell-actions { display: flex; gap: 2px; margin-top: 3px; }
+  .cell-actions button { padding: 1px 4px; font-size: 10px; border-radius: 4px; }
+
+  /* Priority Lists */
+  .prio-box {
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 7px;
+    padding: 8px;
+    margin-top: 8px;
+  }
+
+  .prio-box.active-target { border-color: var(--accent); }
+
+  .prio-item-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .prio-item-row input.lbl-in { width: 38px; text-align: center; padding: 4px; }
+  .prio-item-row img { width: 28px; height: 28px; border-radius: 5px; flex-shrink: 0; }
+
+  /* Skill Tree & Chips */
+  .tree-tier { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+  .tree-lvl { font-size: 11px; font-weight: 700; color: var(--text-muted); width: 44px; flex-shrink: 0; }
+
+  .tree-choice-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    border-radius: 6px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+  }
+
+  .tree-choice-btn img { width: 18px; height: 18px; border-radius: 3px; }
+
+  .tree-choice-btn.selected {
+    background: var(--accent-bg);
+    border-color: var(--accent);
+    color: #fed7aa;
+  }
+
+  .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 14px;
+    background: var(--blue-bg);
+    border: 1px solid var(--blue);
+    color: #bfdbfe;
+    font-size: 11.5px;
+  }
+
+  .chip button { background: none; border: none; color: inherit; padding: 0 2px; font-size: 12px; }
+
+  /* Right Preview Panel */
+  .preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .preview-stage {
+    flex: 1;
+    overflow: auto;
+    padding: 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: radial-gradient(circle at 1px 1px, #232d40 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+
+  .preview-stage canvas {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    max-width: 100%;
+    height: auto;
+  }
+
+  .preview-stage.actual-size canvas { max-width: none; }
+
+  .status-toast {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: #1e293b;
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    z-index: 999;
+  }
+
+  .status-toast.show { opacity: 1; }
+  .muted-hint { font-size: 11.5px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">SWTOR</span>
+    <span>RotationRenderer</span>
+  </div>
+
+  <div class="header-controls">
+    <select id="savedSpecsSelect" title="Load a preset or browser-saved profile">
+      <option value="">-- Load Profile --</option>
+    </select>
+    <button id="btnNewSpec" title="Start a fresh blank rotation">+ New</button>
+    <button id="btnSaveLocal" class="success" title="Save profile in browser storage">Save</button>
+    <button id="btnImportJson" title="Import a .json profile from disk">Import JSON</button>
+    <button id="btnExportJson" title="Download current profile as .json">Export JSON</button>
+    <button id="btnMirror" title="Convert abilities, loadout, notes, and icons between Imp and Pub">Mirror (Imp &harr; Pub)</button>
+    <button id="btnCopyPng" title="Copy rendered PNG directly to clipboard (great for Discord)">Copy PNG</button>
+    <button id="btnDownloadPng" class="primary">Download PNG</button>
+    <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- LEFT PANEL: DISCIPLINE & ABILITY PALETTE -->
+  <section class="panel">
+    <div class="panel-header">
+      <span>1. Ability Palette</span>
+      <span id="paletteCount" class="muted-hint"></span>
+    </div>
+    <div class="palette-controls">
+      <select id="disciplineSelect" title="Pick a class & discipline to load its abilities, skill tree, tacticals, and implants">
+        <option value="">-- Select Class / Discipline --</option>
+      </select>
+      <input type="text" id="abilitySearch" placeholder="Filter abilities..." />
+      <div class="target-banner" id="targetBanner">
+        <span id="targetText">Select a row to add abilities</span>
+        <button id="btnClearOffGcd" class="small" style="display:none;">Done</button>
+      </div>
+      <div class="placeholder-bar">
+        <span class="muted-hint" style="font-size:11px;">Badges:</span>
+        <button class="placeholder-chip" data-badge="M">M</button>
+        <button class="placeholder-chip" data-badge="F">F</button>
+        <button class="placeholder-chip" data-badge="A">A</button>
+        <button class="placeholder-chip" data-badge="P">P</button>
+        <button class="small" id="btnCustomBadge">+ Custom</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div id="abilityGrid" class="ability-grid"></div>
+    </div>
+  </section>
+
+  <!-- CENTER PANEL: ROTATION, PRIORITIES, BUILD & NOTES -->
+  <section class="panel">
+    <div class="panel-header">
+      <span>2. Chart Builder</span>
+      <button id="btnAddPhase" class="small primary">+ Add Phase</button>
+    </div>
+    <div class="panel-body" id="editorBody">
+      <div class="section-card">
+        <div class="field-row">
+          <label>Chart Title</label>
+          <input type="text" id="specNameInput" placeholder="e.g. Hatred Assassin - Maliciousness" />
+          <select id="factionSelect" style="flex:0 0 115px;">
+            <option value="imp">Imperial (Imp)</option>
+            <option value="pub">Republic (Pub)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="phasesContainer"></div>
+
+      <!-- Build & Loadout -->
+      <div class="section-card">
+        <div class="section-title-row">
+          <span class="section-title">Build &amp; Loadout</span>
+          <button id="btnClearBuild" class="small danger">Clear</button>
+        </div>
+
+        <div class="field-row">
+          <label>Tactical</label>
+          <select id="tacticalSelect"></select>
+          <input type="text" id="tacticalInput" placeholder="Or type custom tactical..." />
+        </div>
+
+        <div class="field-row">
+          <label>Implants</label>
+          <select id="implantSelect"></select>
+          <button id="btnAddImplantSelect" class="small">+ Add</button>
+        </div>
+        <div class="field-row">
+          <label></label>
+          <input type="text" id="implantCustomInput" placeholder="Or type custom implant and press Enter..." />
+        </div>
+        <div id="implantChips" class="chip-list" style="margin-left:86px; margin-bottom:10px;"></div>
+
+        <div style="margin-top:8px;">
+          <div class="muted-hint" style="margin-bottom:6px;">
+            <strong>Skill Tree Choices</strong> (click to toggle for the chart):
+          </div>
+          <div id="skillTreeContainer"></div>
+          <div class="field-row" style="margin-top:8px;">
+            <input type="text" id="customTreeLvl" placeholder="Lvl" style="flex:0 0 55px;" />
+            <input type="text" id="customTreeName" placeholder="Add custom tree choice..." />
+            <button id="btnAddCustomTree" class="small">+ Add</button>
+          </div>
+          <div id="selectedTreeChips" class="chip-list"></div>
+        </div>
+      </div>
+
+      <!-- Notes & Tips -->
+      <div class="section-card">
+        <div class="section-title-row">
+          <span class="section-title">Notes &amp; Tips</span>
+          <button id="btnAddNote" class="small">+ Add Note</button>
+        </div>
+        <div id="notesContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL: LIVE CANVAS PREVIEW -->
+  <section class="panel">
+    <div class="panel-header">
+      <span>3. Live Preview</span>
+      <span id="previewMeta" class="muted-hint"></span>
+    </div>
+    <div class="preview-toolbar">
+      <button id="btnLayoutStacked" class="small active-toggle">Stacked</button>
+      <button id="btnLayoutSide" class="small">Side-by-Side</button>
+      <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
+      <button id="btnDirHorizontal" class="small active-toggle" title="Draw each row left-to-right">Rows: Horiz</button>
+      <button id="btnDirVertical" class="small" title="Draw each row top-to-bottom as vertical columns">Rows: Vert</button>
+      <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
+      <button id="btnNotesFooter" class="small active-toggle">Footer Notes</button>
+      <button id="btnNotesFill" class="small">Shortest Col</button>
+      <span style="flex:1;"></span>
+      <button id="btnToggleZoom" class="small">Fit / 100%</button>
+    </div>
+    <div class="preview-stage" id="previewStage">
+      <canvas id="previewCanvas"></canvas>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="status-toast"></div>
+
+<script>
+// ==========================================
+// CONSTANTS & STATE
+// ==========================================
+const LOCAL_STORAGE_KEY = "rotation_renderer_saved_specs_v1";
+
+const CFG = {
+  ICON_SIZE: 64,
+  MIN_PADDING: 16,
+  LINE_HEIGHT: 70,
+  PRIORITY_COL_GAP: 40,
+  PHASE_GAP: 30,
+  BG_COLOR: "#ffffff",
+  TEXT_COLOR: "#000000",
+  CORNER_RADIUS_RATIO: 0.14,
+  FONT_FAMILY: 'Arial, "Helvetica Neue", Helvetica, sans-serif',
+};
+
+const state = {
+  catalog: { disciplines: [], all_tacticals: [], all_implants: [], icon_index: { imp: {}, pub: {}, shared: {} } },
+  abilityMap: {},
+  builtinSpecs: [],
+  selectedDisciplineId: "",
+  layoutMode: "stacked",
+  gridDirection: "horizontal",
+  notesStyle: "footer",
+  actualSize: false,
+  target: { type: "row", phaseIdx: 0, rowIdx: 0 },
+  spec: createBlankSpec(),
+};
+
+const imageCache = new Map();
+let renderSeq = 0;
+
+function createBlankSpec() {
+  return {
+    spec_name: "New Rotation",
+    faction: "imp",
+    build_info: { tactical: "", implants: [], tree_choices: [] },
+    notes: [],
+    phases: [
+      {
+        phase_name: "Normal Rotation",
+        grid_title: "",
+        grid_data: [[]],
+        priority_sections: [],
+      },
+    ],
+  };
+}
+
+function normKey(s) {
+  return String(s || "").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+}
+
+function prettyName(key) {
+  return String(key || "").replace(/_/g, " ");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function getCurrentDiscipline() {
+  return state.catalog.disciplines.find(d => d.id === state.selectedDisciplineId) || null;
+}
+
+function resolveIconUrl(skillKey, faction) {
+  const fac = (faction || state.spec.faction || "imp").toLowerCase();
+  const nk = normKey(skillKey);
+  if (!nk) return "";
+  const idx = state.catalog.icon_index || {};
+  const facMap = idx[fac] || {};
+  const sharedMap = idx.shared || {};
+  return facMap[nk] || sharedMap[nk] || "";
+}
+
+function loadImageCached(url) {
+  if (!url) return Promise.resolve(null);
+  if (imageCache.has(url)) return imageCache.get(url);
+  const p = new Promise(resolve => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+  imageCache.set(url, p);
+  return p;
+}
+
+// ==========================================
+// LOCAL STORAGE PROFILES
+// ==========================================
+function getLocalSpecsMap() {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveLocalSpec(spec) {
+  const map = getLocalSpecsMap();
+  const key = (spec.spec_name || "Unnamed Spec").trim();
+  map[key] = JSON.parse(JSON.stringify(spec));
+  localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(map));
+  return key;
+}
+
+// ==========================================
+// CLIENT-SIDE FACTION MIRROR ENGINE
+// ==========================================
+function generateMirrorSpec(specData, rawAbilityMap) {
+  const mirror = JSON.parse(JSON.stringify(specData));
+  const currFac = (mirror.faction || "imp").toLowerCase();
+  const targetFac = currFac === "imp" ? "pub" : "imp";
+  mirror.faction = targetFac;
+
+  if (!rawAbilityMap || !Object.keys(rawAbilityMap).length) return mirror;
+
+  const activeMap = {};
+  if (currFac === "imp") {
+    for (const [k, v] of Object.entries(rawAbilityMap)) activeMap[k] = v;
+  } else {
+    for (const [k, v] of Object.entries(rawAbilityMap)) activeMap[v] = k;
+  }
+
+  const titleCaseSnake = s =>
+    s.split("_").map(w => (w ? w[0].toUpperCase() + w.slice(1) : "")).join("_");
+  const titleCaseWords = arr => arr.map(w => (w ? w[0].toUpperCase() + w.slice(1) : ""));
+
+  const normalizedMap = {};
+  for (const [k, v] of Object.entries(activeMap)) {
+    normalizedMap[normKey(k)] = titleCaseSnake(v);
+  }
+
+  // Build single longest-first word-boundary regex for safe prose translation
+  const replacementLookup = {};
+  for (const [oldTerm, newTerm] of Object.entries(activeMap)) {
+    if (normKey(oldTerm) === normKey(newTerm)) continue;
+    const oldWords = oldTerm.replace(/_/g, " ").trim().split(/\s+/).filter(Boolean);
+    const newWords = titleCaseWords(newTerm.replace(/_/g, " ").trim().split(/\s+/).filter(Boolean));
+    if (!oldWords.length) continue;
+
+    const variations = [
+      [oldWords.join(" "), newWords.join(" ")],
+      [oldWords.join(""), newWords.join("")],
+      [oldWords.join("_"), newWords.join("_")],
+      [oldWords.join("-"), newWords.join("-")],
+    ];
+    for (const [ov, nv] of variations) {
+      if (ov && !(ov.toLowerCase() in replacementLookup)) {
+        replacementLookup[ov.toLowerCase()] = nv;
+      }
+    }
+  }
+
+  const escapeRegex = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const sortedKeys = Object.keys(replacementLookup).sort((a, b) => b.length - a.length);
+  const combinedRegex = sortedKeys.length
+    ? new RegExp(`(?<![a-zA-Z0-9])(${sortedKeys.map(escapeRegex).join("|")})(?![a-zA-Z0-9])`, "gi")
+    : null;
+
+  const translateText = text => {
+    if (!text || !combinedRegex) return text;
+    return text.replace(combinedRegex, m => replacementLookup[m.toLowerCase()] ?? m);
+  };
+
+  const translateCellKey = cellKey =>
+    String(cellKey || "")
+      .split("+")
+      .map(p => {
+        const clean = p.trim();
+        return normalizedMap[normKey(clean)] || clean;
+      })
+      .join("+");
+
+  // Translate Build Info
+  if (mirror.build_info) {
+    if (mirror.build_info.tactical) {
+      mirror.build_info.tactical = translateText(mirror.build_info.tactical);
+    }
+    if (Array.isArray(mirror.build_info.implants)) {
+      mirror.build_info.implants = mirror.build_info.implants.map(translateText);
+    }
+    if (Array.isArray(mirror.build_info.tree_choices)) {
+      mirror.build_info.tree_choices = mirror.build_info.tree_choices.map(item =>
+        typeof item === "object" && item !== null
+          ? { ...item, name: translateText(item.name || "") }
+          : translateText(String(item))
+      );
+    }
+  }
+
+  // Translate Phases
+  for (const phase of mirror.phases || []) {
+    phase.grid_data = (phase.grid_data || []).map(row => row.map(translateCellKey));
+    phase.priority_sections = (phase.priority_sections || []).map(([title, items]) => [
+      title,
+      (items || []).map(([lbl, sk, note]) => [lbl, translateCellKey(sk), note ? translateText(note) : note]),
+    ]);
+  }
+
+  // Translate Notes
+  mirror.notes = (mirror.notes || []).map(translateText);
+  return mirror;
+}
+
+// ==========================================
+// CLIENT-SIDE HTML5 CANVAS RENDERER
+// ==========================================
+const measureCanvas = document.createElement("canvas");
+const mCtx = measureCanvas.getContext("2d");
+
+function measureTextW(text, font) {
+  mCtx.font = font;
+  return mCtx.measureText(text).width;
+}
+
+function makeFont(size, bold = false) {
+  return `${bold ? "bold " : ""}${size}px ${CFG.FONT_FAMILY}`;
+}
+
+function drawRoundedRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function drawIconOrBadge(ctx, key, x, y, size, img) {
+  const r = size * CFG.CORNER_RADIUS_RATIO;
+  if (img) {
+    ctx.save();
+    drawRoundedRectPath(ctx, x, y, size, size, r);
+    ctx.clip();
+    ctx.drawImage(img, x, y, size, size);
+    ctx.restore();
+    return;
+  }
+
+  // Fallback PRIORITY badge
+  const cleanKey = String(key || "").trim();
+  ctx.save();
+  drawRoundedRectPath(ctx, x, y, size, size, r);
+  ctx.clip();
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x, y, size, size);
+
+  ctx.strokeStyle = "#d2d4dc";
+  ctx.lineWidth = 1;
+  const step = 12 * (size / 64);
+  for (let off = -size; off < size * 2; off += Math.max(4, step)) {
+    ctx.beginPath();
+    ctx.moveTo(x + off, y);
+    ctx.lineTo(x + off + size, y + size);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.save();
+  drawRoundedRectPath(ctx, x + 0.75, y + 0.75, size - 1.5, size - 1.5, r);
+  ctx.strokeStyle = "rgba(40, 42, 48, 0.78)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = "#464b55";
+  ctx.font = makeFont(Math.max(6, Math.round(size * 0.125)), true);
+  ctx.fillText("PRIORITY", x + size / 2, y + size * 0.12);
+
+  const scale = cleanKey.length <= 1 ? 0.48 : cleanKey.length === 2 ? 0.40 : 0.30;
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#000000";
+  ctx.font = makeFont(Math.max(9, Math.round(size * scale)), true);
+  ctx.fillText(cleanKey, x + size / 2, y + size * 0.56);
+  ctx.restore();
+}
+
+function drawSkillCellCanvas(ctx, cellKey, x, y, loadedImgs, faction) {
+  const parts = String(cellKey || "").split("+");
+  const mainKey = parts[0];
+  const offKeys = parts.slice(1, 6);
+  const numOff = offKeys.length;
+
+  drawIconOrBadge(ctx, mainKey, x, y, CFG.ICON_SIZE, loadedImgs.get(resolveIconUrl(mainKey, faction)));
+
+  let badgeDim, step, offsetXY;
+  if (numOff <= 1) {
+    badgeDim = 26; step = 26; offsetXY = -8;
+  } else if (numOff === 3) {
+    badgeDim = 22; offsetXY = -7;
+    step = Math.floor((CFG.ICON_SIZE - 2 * offsetXY - badgeDim) / 2);
+  } else if (numOff === 2) {
+    badgeDim = 22; step = 24; offsetXY = -7;
+  } else {
+    badgeDim = 18; step = 22; offsetXY = -6;
+  }
+
+  offKeys.forEach((ok, idx) => {
+    let ox, oy;
+    if (idx === 0) {
+      ox = x + offsetXY; oy = y + offsetXY;
+    } else if (idx === 1 || idx === 2) {
+      ox = x + offsetXY; oy = y + offsetXY + idx * step;
+    } else {
+      ox = x + offsetXY + (idx - 2) * step; oy = y + offsetXY;
+    }
+    drawIconOrBadge(ctx, ok, ox, oy, badgeDim, loadedImgs.get(resolveIconUrl(ok, faction)));
+  });
+}
+
+function wrapLabeledRuns(labelText, contentText, fontBold, fontReg, maxW) {
+  const wrapped = [];
+  let currW = measureTextW(labelText, fontBold);
+  let currLine = [[labelText, fontBold]];
+  if (!String(contentText || "").trim()) {
+    wrapped.push([...currLine, ["None", fontReg]]);
+    return wrapped;
+  }
+  for (const word of String(contentText).trim().split(" ")) {
+    const prefix = currLine.length > 1 ? " " : "";
+    const w = measureTextW(prefix + word, fontReg);
+    if (currW + w <= maxW) {
+      currLine.push([prefix + word, fontReg]);
+      currW += w;
+    } else {
+      wrapped.push(currLine);
+      const indent = "   " + word;
+      currLine = [[indent, fontReg]];
+      currW = measureTextW(indent, fontReg);
+    }
+  }
+  if (currLine.length) wrapped.push(currLine);
+  return wrapped;
+}
+
+function layoutBannerCanvas(wrappedLines, totalWidth, lineSpacing = 24) {
+  const h = wrappedLines.length * lineSpacing + 16;
+  const c = document.createElement("canvas");
+  c.width = totalWidth;
+  c.height = h;
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = "#f5f7fa";
+  ctx.fillRect(0, 0, totalWidth, h);
+  ctx.strokeStyle = "#d2d7e1";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, 1); ctx.lineTo(totalWidth, 1);
+  ctx.moveTo(0, h - 1); ctx.lineTo(totalWidth, h - 1);
+  ctx.stroke();
+
+  ctx.fillStyle = "#1e232d";
+  ctx.textBaseline = "top";
+  let y = lineSpacing === 24 ? 10 : 8;
+  for (const line of wrappedLines) {
+    let x = CFG.MIN_PADDING;
+    for (const [txt, fnt] of line) {
+      ctx.font = fnt;
+      ctx.fillText(txt, x, y);
+      x += ctx.measureText(txt).width;
+    }
+    y += lineSpacing;
+  }
+  return c;
+}
+
+function renderBuildBannerCanvas(buildInfo, totalWidth) {
+  const fontBold = makeFont(15, true);
+  const fontReg = makeFont(15, false);
+  const maxW = totalWidth - CFG.MIN_PADDING * 2;
+  const tactical = (buildInfo.tactical || "").trim() || "None";
+  const implantsStr = (buildInfo.implants || []).length ? buildInfo.implants.join(", ") : "None";
+  const sortedTree = [...(buildInfo.tree_choices || [])].sort(
+    (a, b) => (Number(a.level) || 0) - (Number(b.level) || 0)
+  );
+
+  const lines = [
+    ...wrapLabeledRuns("Tactical: ", tactical, fontBold, fontReg, maxW),
+    ...wrapLabeledRuns("Implants: ", implantsStr, fontBold, fontReg, maxW),
+  ];
+
+  const treeLabel = "Tree Choices: ";
+  if (!sortedTree.length) {
+    lines.push([[treeLabel, fontBold], ["None", fontReg]]);
+  } else {
+    let currLine = [[treeLabel, fontBold]];
+    let currW = measureTextW(treeLabel, fontBold);
+    sortedTree.forEach((item, idx) => {
+      const delim = idx < sortedTree.length - 1 ? " | " : "";
+      const prefix = item.level ? `[Lvl ${item.level}] ` : "";
+      const name = item.name || String(item);
+      const uw = (prefix ? measureTextW(prefix, fontBold) : 0) + measureTextW(name + delim, fontReg);
+      if (currW + uw > maxW && currLine.length > 1) {
+        lines.push(currLine);
+        currLine = [["   ", fontReg]];
+        currW = measureTextW("   ", fontReg);
+      }
+      if (prefix) currLine.push([prefix, fontBold]);
+      currLine.push([name + delim, fontReg]);
+      currW += uw;
+    });
+    if (currLine.length) lines.push(currLine);
+  }
+  return layoutBannerCanvas(lines, totalWidth, 24);
+}
+
+function renderBuildCardCanvas(buildInfo) {
+  const fontTitle = makeFont(18, true);
+  const fontBold = makeFont(14, true);
+  const fontReg = makeFont(14, false);
+  const tactical = (buildInfo.tactical || "").trim() || "None";
+  const implants = buildInfo.implants || [];
+  const sortedTree = [...(buildInfo.tree_choices || [])].sort(
+    (a, b) => (Number(a.level) || 0) - (Number(b.level) || 0)
+  );
+
+  const cardW = 300;
+  let calcY = 55 + 24 + 35;
+  calcY += 24 + (implants.length ? implants.length * 22 : 24) + 10;
+  calcY += 24 + (sortedTree.length ? sortedTree.length * 22 : 24) + CFG.MIN_PADDING;
+
+  const c = document.createElement("canvas");
+  c.width = cardW;
+  c.height = calcY;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = CFG.BG_COLOR;
+  ctx.fillRect(0, 0, cardW, calcY);
+  ctx.textBaseline = "top";
+
+  ctx.font = fontTitle;
+  ctx.fillStyle = CFG.TEXT_COLOR;
+  ctx.fillText("BUILD & LOADOUT", CFG.MIN_PADDING, CFG.MIN_PADDING);
+  ctx.strokeStyle = "#b4b9c3";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(CFG.MIN_PADDING, 42); ctx.lineTo(cardW - CFG.MIN_PADDING, 42);
+  ctx.stroke();
+
+  let y = 55;
+  ctx.font = fontBold; ctx.fillStyle = CFG.TEXT_COLOR;
+  ctx.fillText("Tactical:", CFG.MIN_PADDING, y); y += 24;
+  ctx.font = fontReg; ctx.fillStyle = "#323741";
+  ctx.fillText(`- ${tactical}`, CFG.MIN_PADDING + 12, y); y += 35;
+
+  ctx.font = fontBold; ctx.fillStyle = CFG.TEXT_COLOR;
+  ctx.fillText("Implants:", CFG.MIN_PADDING, y); y += 24;
+  ctx.font = fontReg; ctx.fillStyle = "#323741";
+  if (!implants.length) {
+    ctx.fillText("- None", CFG.MIN_PADDING + 12, y); y += 24;
+  } else {
+    for (const im of implants) {
+      ctx.fillText(`- ${im}`, CFG.MIN_PADDING + 12, y); y += 22;
+    }
+    y += 10;
+  }
+
+  ctx.font = fontBold; ctx.fillStyle = CFG.TEXT_COLOR;
+  ctx.fillText("Key Tree Choices:", CFG.MIN_PADDING, y); y += 24;
+  if (!sortedTree.length) {
+    ctx.font = fontReg; ctx.fillStyle = "#323741";
+    ctx.fillText("- None", CFG.MIN_PADDING + 12, y);
+  } else {
+    for (const item of sortedTree) {
+      let x = CFG.MIN_PADDING + 12;
+      ctx.font = fontReg; ctx.fillStyle = "#323741";
+      ctx.fillText("- ", x, y);
+      x += ctx.measureText("- ").width;
+      if (item.level) {
+        const ls = `Lvl ${item.level}: `;
+        ctx.font = fontBold; ctx.fillStyle = CFG.TEXT_COLOR;
+        ctx.fillText(ls, x, y);
+        x += ctx.measureText(ls).width;
+      }
+      ctx.font = fontReg; ctx.fillStyle = "#323741";
+      ctx.fillText(item.name || String(item), x, y);
+      y += 22;
+    }
+  }
+  return c;
+}
+
+function renderNotesBannerCanvas(notes, totalWidth) {
+  const fontBold = makeFont(15, true);
+  const fontReg = makeFont(15, false);
+  const maxW = totalWidth - CFG.MIN_PADDING * 2;
+  const fullText = notes.map(n => n.trim()).filter(Boolean).join(" | ");
+  const lines = wrapLabeledRuns("NOTES: ", fullText, fontBold, fontReg, maxW);
+  return layoutBannerCanvas(lines, totalWidth, 22);
+}
+
+function renderNotesCardCanvas(notes, targetWidth = 300) {
+  const fontTitle = makeFont(18, true);
+  const fontReg = makeFont(14, false);
+  const maxTextW = targetWidth - CFG.MIN_PADDING * 2 - 20;
+  const grouped = [];
+
+  for (const note of notes) {
+    const words = note.trim().split(" ").filter(Boolean);
+    if (!words.length) continue;
+    const noteLines = [];
+    let curr = "";
+    for (const w of words) {
+      const next = curr ? `${curr} ${w}` : w;
+      if (measureTextW(next, fontReg) <= maxTextW || !curr) {
+        curr = next;
+      } else {
+        noteLines.push(curr);
+        curr = w;
+      }
+    }
+    if (curr) noteLines.push(curr);
+    grouped.push(noteLines);
+  }
+
+  const totalLines = grouped.reduce((acc, g) => acc + g.length, 0);
+  const cardH = Math.max(60 + totalLines * 22 + CFG.MIN_PADDING, 140);
+  const c = document.createElement("canvas");
+  c.width = targetWidth;
+  c.height = cardH;
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = CFG.BG_COLOR;
+  ctx.fillRect(0, 0, targetWidth, cardH);
+  ctx.textBaseline = "top";
+  ctx.font = fontTitle; ctx.fillStyle = CFG.TEXT_COLOR;
+  ctx.fillText("NOTES & TIPS", CFG.MIN_PADDING, CFG.MIN_PADDING);
+  ctx.strokeStyle = "#b4b9c3";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(CFG.MIN_PADDING, 42); ctx.lineTo(targetWidth - CFG.MIN_PADDING, 42);
+  ctx.stroke();
+
+  let y = 55;
+  ctx.font = fontReg;
+  for (const lines of grouped) {
+    lines.forEach((line, i) => {
+      if (i === 0) {
+        ctx.fillStyle = "#464b55";
+        ctx.fillText("-", CFG.MIN_PADDING, y);
+      }
+      ctx.fillStyle = "#323741";
+      ctx.fillText(line, CFG.MIN_PADDING + 14, y);
+      y += 22;
+    });
+  }
+  return c;
+}
+
+function renderPhaseCardCanvas(phase, faction, gridDirection, loadedImgs) {
+  const gridData = phase.grid_data || [];
+  const prioSections = phase.priority_sections || [];
+  const gridTitle = (phase.grid_title || "").trim();
+  const phaseName = (phase.phase_name || "").trim().toUpperCase();
+
+  const font = makeFont(16, false);
+  const fontLarge = makeFont(18, true);
+  const fontBanner = makeFont(20, true);
+
+  const bannerH = phaseName ? 40 : 0;
+  let gridStartY = bannerH + CFG.MIN_PADDING;
+  let maxGridW = 0;
+
+  if (gridTitle) {
+    maxGridW = measureTextW(gridTitle, fontLarge);
+    gridStartY += 30;
+  }
+
+  const gridCells = [];
+  let gridHeight = gridStartY;
+
+  if (gridDirection === "vertical") {
+    let maxColLen = 0;
+    gridData.forEach((col, cIdx) => {
+      const x = CFG.MIN_PADDING + cIdx * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+      col.forEach((cellKey, rIdx) => {
+        const y = gridStartY + rIdx * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+        gridCells.push([cellKey, x, y]);
+      });
+      if (col.length > maxColLen) maxColLen = col.length;
+    });
+    if (gridData.length) {
+      const colsW = gridData.length * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+      if (colsW > maxGridW) maxGridW = colsW;
+    }
+    if (maxColLen > 0) gridHeight = gridStartY + maxColLen * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+  } else {
+    gridData.forEach((row, rIdx) => {
+      let cx = CFG.MIN_PADDING;
+      const y = gridStartY + rIdx * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+      row.forEach(cellKey => {
+        gridCells.push([cellKey, cx, y]);
+        cx += CFG.ICON_SIZE + CFG.MIN_PADDING;
+      });
+      const rowW = cx - CFG.MIN_PADDING;
+      if (rowW > maxGridW) maxGridW = rowW;
+    });
+    if (gridData.length > 0) gridHeight = gridStartY + gridData.length * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+  }
+
+  const prioColWidths = [];
+  let maxPrioH = 0;
+  for (const [title, items] of prioSections) {
+    const titleW = measureTextW(title || "", fontLarge);
+    let maxItemW = 0;
+    for (const [, , note] of items || []) {
+      let iw = 25 + CFG.ICON_SIZE;
+      if (note) iw += 16 + measureTextW(note, font);
+      if (iw > maxItemW) maxItemW = iw;
+    }
+    prioColWidths.push(Math.max(titleW, maxItemW));
+    const colH = 35 + (items || []).length * CFG.LINE_HEIGHT;
+    if (colH > maxPrioH) maxPrioH = colH;
+  }
+
+  const totalPrioW = prioSections.length
+    ? prioColWidths.reduce((a, b) => a + b, 0) + (prioSections.length - 1) * CFG.PRIORITY_COL_GAP
+    : 0;
+
+  const cardW = Math.ceil(Math.max(CFG.MIN_PADDING + maxGridW + CFG.MIN_PADDING, CFG.MIN_PADDING + totalPrioW + CFG.MIN_PADDING, 450));
+  const cardH = Math.ceil(gridHeight + maxPrioH + CFG.MIN_PADDING + 10);
+
+  const c = document.createElement("canvas");
+  c.width = cardW;
+  c.height = cardH;
+  const ctx = c.getContext("2d");
+
+  ctx.fillStyle = CFG.BG_COLOR;
+  ctx.fillRect(0, 0, cardW, cardH);
+  ctx.textBaseline = "top";
+
+  if (phaseName) {
+    ctx.font = fontBanner;
+    ctx.fillStyle = CFG.TEXT_COLOR;
+    ctx.fillText(phaseName, CFG.MIN_PADDING, CFG.MIN_PADDING);
+    const lineY = CFG.MIN_PADDING + 26;
+    ctx.strokeStyle = "#b4b9c3";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(CFG.MIN_PADDING, lineY);
+    ctx.lineTo(cardW - CFG.MIN_PADDING, lineY);
+    ctx.stroke();
+  }
+
+  if (gridTitle) {
+    ctx.font = fontLarge;
+    ctx.fillStyle = CFG.TEXT_COLOR;
+    ctx.fillText(gridTitle, CFG.MIN_PADDING, bannerH + CFG.MIN_PADDING);
+  }
+
+  for (const [cellKey, x, y] of gridCells) {
+    drawSkillCellCanvas(ctx, cellKey, x, y, loadedImgs, faction);
+  }
+
+  let colX = CFG.MIN_PADDING;
+  const startY = gridHeight + 15;
+  prioSections.forEach(([title, items], idx) => {
+    let y = startY;
+    ctx.font = fontLarge;
+    ctx.fillStyle = CFG.TEXT_COLOR;
+    ctx.fillText(title || "", colX, y);
+    y += 35;
+
+    for (const [numLabel, skillKey, note] of items || []) {
+      ctx.font = fontLarge;
+      ctx.fillStyle = CFG.TEXT_COLOR;
+      ctx.fillText(numLabel || "", colX, y + 20);
+      const iconX = colX + 25;
+      drawSkillCellCanvas(ctx, skillKey, iconX, y, loadedImgs, faction);
+      if (note) {
+        ctx.font = font;
+        ctx.fillStyle = CFG.TEXT_COLOR;
+        ctx.fillText(note, iconX + CFG.ICON_SIZE + 16, y + 20);
+      }
+      y += CFG.LINE_HEIGHT;
+    }
+    colX += prioColWidths[idx] + CFG.PRIORITY_COL_GAP;
+  });
+
+  return c;
+}
+
+async function renderMasterChartToCanvas(canvas) {
+  const seq = ++renderSeq;
+  const spec = state.spec;
+  const faction = (spec.faction || "imp").toLowerCase();
+  const phases = spec.phases || [];
+  const buildInfo = spec.build_info || {};
+  const notes = (spec.notes || []).filter(n => n.trim());
+  const specTitle = (spec.spec_name || "").trim();
+
+  // Preload all icon URLs used in this chart in parallel
+  const urls = new Set();
+  for (const p of phases) {
+    for (const row of p.grid_data || []) {
+      for (const cell of row) {
+        for (const part of String(cell || "").split("+")) {
+          const u = resolveIconUrl(part, faction);
+          if (u) urls.add(u);
+        }
+      }
+    }
+    for (const [, items] of p.priority_sections || []) {
+      for (const [, sk] of items || []) {
+        for (const part of String(sk || "").split("+")) {
+          const u = resolveIconUrl(part, faction);
+          if (u) urls.add(u);
+        }
+      }
+    }
+  }
+
+  const loadedImgs = new Map();
+  await Promise.all([...urls].map(async u => loadedImgs.set(u, await loadImageCached(u))));
+  if (seq !== renderSeq) return; // superseded by newer edit
+
+  if (!phases.length) {
+    canvas.width = 450;
+    canvas.height = 200;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = CFG.BG_COLOR;
+    ctx.fillRect(0, 0, 450, 200);
+    document.getElementById("previewMeta").textContent = "450 × 200 px";
+    return;
+  }
+
+  const phaseCards = phases.map(p => renderPhaseCardCanvas(p, faction, state.gridDirection, loadedImgs));
+  const headerH = specTitle ? 60 : 0;
+  const hasBuild = Boolean((buildInfo.tactical || "").trim() || (buildInfo.implants || []).length || (buildInfo.tree_choices || []).length);
+
+  const drawMainHeader = (ctx, w) => {
+    if (!specTitle) return;
+    ctx.fillStyle = "#0f1219";
+    ctx.fillRect(0, 0, w, headerH);
+    ctx.font = makeFont(24, true);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(specTitle.toUpperCase(), w / 2, headerH / 2);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+  };
+
+  if (state.layoutMode === "stacked") {
+    const totalW = Math.max(520, ...phaseCards.map(c => c.width));
+    const buildBanner = hasBuild ? renderBuildBannerCanvas(buildInfo, totalW) : null;
+    const notesBanner = notes.length ? renderNotesBannerCanvas(notes, totalW) : null;
+    const totalH =
+      headerH +
+      (buildBanner ? buildBanner.height : 0) +
+      phaseCards.reduce((a, c) => a + c.height, 0) +
+      Math.max(0, phaseCards.length - 1) * CFG.PHASE_GAP +
+      (notesBanner ? notesBanner.height : 0) +
+      CFG.MIN_PADDING * 2;
+
+    canvas.width = totalW;
+    canvas.height = totalH;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = CFG.BG_COLOR;
+    ctx.fillRect(0, 0, totalW, totalH);
+    drawMainHeader(ctx, totalW);
+
+    let y = headerH;
+    if (buildBanner) {
+      ctx.drawImage(buildBanner, 0, y);
+      y += buildBanner.height;
+    }
+    y += CFG.MIN_PADDING;
+    for (const card of phaseCards) {
+      ctx.drawImage(card, 0, y);
+      y += card.height + CFG.PHASE_GAP;
+    }
+    if (notesBanner) {
+      ctx.drawImage(notesBanner, 0, totalH - notesBanner.height);
+    }
+  } else {
+    const buildCard = hasBuild ? renderBuildCardCanvas(buildInfo) : null;
+    const allCols = buildCard ? [buildCard, ...phaseCards] : [...phaseCards];
+    const totalW =
+      allCols.reduce((a, c) => a + c.width, 0) +
+      Math.max(0, allCols.length - 1) * CFG.PHASE_GAP +
+      CFG.MIN_PADDING * 2;
+
+    if (notes.length && state.notesStyle === "fill_shortest") {
+      let shortestIdx = 0;
+      for (let i = 1; i < allCols.length; i++) {
+        if (allCols[i].height < allCols[shortestIdx].height) shortestIdx = i;
+      }
+      const notesCard = renderNotesCardCanvas(notes, allCols[shortestIdx].width);
+      const maxColH = Math.max(
+        ...allCols.map((c, i) => c.height + (i === shortestIdx ? notesCard.height + CFG.PHASE_GAP : 0))
+      );
+      const totalH = headerH + maxColH + CFG.MIN_PADDING * 2;
+      canvas.width = totalW;
+      canvas.height = totalH;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = CFG.BG_COLOR;
+      ctx.fillRect(0, 0, totalW, totalH);
+      drawMainHeader(ctx, totalW);
+
+      let x = CFG.MIN_PADDING;
+      const y = headerH + CFG.MIN_PADDING;
+      allCols.forEach((card, i) => {
+        ctx.drawImage(card, x, y);
+        if (i === shortestIdx) ctx.drawImage(notesCard, x, y + card.height + CFG.PHASE_GAP);
+        x += card.width + CFG.PHASE_GAP;
+      });
+    } else {
+      const maxColH = Math.max(...allCols.map(c => c.height));
+      const notesBanner = notes.length ? renderNotesBannerCanvas(notes, totalW) : null;
+      const totalH = headerH + maxColH + (notesBanner ? notesBanner.height : 0) + CFG.MIN_PADDING * 2;
+      canvas.width = totalW;
+      canvas.height = totalH;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = CFG.BG_COLOR;
+      ctx.fillRect(0, 0, totalW, totalH);
+      drawMainHeader(ctx, totalW);
+
+      let x = CFG.MIN_PADDING;
+      const y = headerH + CFG.MIN_PADDING;
+      for (const card of allCols) {
+        ctx.drawImage(card, x, y);
+        x += card.width + CFG.PHASE_GAP;
+      }
+      if (notesBanner) ctx.drawImage(notesBanner, 0, totalH - notesBanner.height);
+    }
+  }
+
+  document.getElementById("previewMeta").textContent = `${canvas.width} × ${canvas.height} px`;
+}
+
+let renderTimer = null;
+function schedulePreviewRender() {
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(() => {
+    renderMasterChartToCanvas(document.getElementById("previewCanvas"));
+  }, 40);
+}
+
+// ==========================================
+// DATA LOADING & INITIALIZATION
+// ==========================================
+async function init() {
+  const [catRes, mapRes, specsRes] = await Promise.all([
+    fetch("./game_catalog.json"),
+    fetch("./ability_map.json").catch(() => null),
+    fetch("./specs/index.json").catch(() => null),
+  ]);
+
+  if (catRes && catRes.ok) state.catalog = await catRes.json();
+  if (mapRes && mapRes.ok) {
+    const m = await mapRes.json();
+    state.abilityMap = m.ability_map || {};
+  }
+  if (specsRes && specsRes.ok) {
+    const s = await specsRes.json();
+    state.builtinSpecs = s.specs || [];
+  }
+
+  populateDisciplineDropdown();
+  populateSavedSpecsDropdown();
+
+  const defaultDisc =
+    state.catalog.disciplines.find(d => d.id === "assassin/hatred") ||
+    state.catalog.disciplines[0];
+  if (defaultDisc) {
+    state.selectedDisciplineId = defaultDisc.id;
+    document.getElementById("disciplineSelect").value = defaultDisc.id;
+  }
+
+  if (state.builtinSpecs.length > 0) {
+    const preferred =
+      state.builtinSpecs.find(s => s.filename.includes("maliciousness")) ||
+      state.builtinSpecs[0];
+    await loadBuiltinSpec(preferred.filename);
+  } else {
+    renderAll();
+  }
+}
+
+function populateDisciplineDropdown() {
+  const sel = document.getElementById("disciplineSelect");
+  sel.innerHTML = '<option value="">-- Select Class / Discipline --</option>';
+
+  const groups = { imp: {}, pub: {} };
+  for (const d of state.catalog.disciplines) {
+    const fac = d.faction === "pub" ? "pub" : "imp";
+    if (!groups[fac][d.class_name]) groups[fac][d.class_name] = [];
+    groups[fac][d.class_name].push(d);
+  }
+
+  for (const [fac, label] of [["imp", "Imperial"], ["pub", "Republic"]]) {
+    for (const [clsName, list] of Object.entries(groups[fac])) {
+      const og = document.createElement("optgroup");
+      og.label = `${label} — ${clsName}`;
+      for (const d of list) {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.display_name;
+        og.appendChild(opt);
+      }
+      sel.appendChild(og);
+    }
+  }
+}
+
+function populateSavedSpecsDropdown(selectVal = "") {
+  const sel = document.getElementById("savedSpecsSelect");
+  sel.innerHTML = '<option value="">-- Load Profile --</option>';
+
+  const localMap = getLocalSpecsMap();
+  const localKeys = Object.keys(localMap).sort();
+  if (localKeys.length) {
+    const ogLocal = document.createElement("optgroup");
+    ogLocal.label = "Your Saved Profiles (Browser)";
+    for (const k of localKeys) {
+      const opt = document.createElement("option");
+      opt.value = `local:${k}`;
+      opt.textContent = `[${(localMap[k].faction || "imp").toUpperCase()}] ${k}`;
+      ogLocal.appendChild(opt);
+    }
+    sel.appendChild(ogLocal);
+  }
+
+  if (state.builtinSpecs.length) {
+    const ogBuilt = document.createElement("optgroup");
+    ogBuilt.label = "Built-in Presets";
+    for (const s of state.builtinSpecs) {
+      const opt = document.createElement("option");
+      opt.value = `preset:${s.filename}`;
+      opt.textContent = `[${(s.faction || "imp").toUpperCase()}] ${s.spec_name}`;
+      ogBuilt.appendChild(opt);
+    }
+    sel.appendChild(ogBuilt);
+  }
+
+  if (selectVal) sel.value = selectVal;
+}
+
+function applyLoadedSpec(data) {
+  state.spec = {
+    spec_name: data.spec_name || "Unnamed Spec",
+    faction: (data.faction || "imp").toLowerCase(),
+    build_info: {
+      tactical: data.build_info?.tactical || "",
+      implants: Array.isArray(data.build_info?.implants) ? [...data.build_info.implants] : [],
+      tree_choices: Array.isArray(data.build_info?.tree_choices)
+        ? data.build_info.tree_choices.map(t => (typeof t === "object" ? { ...t } : { level: "", name: String(t) }))
+        : [],
+    },
+    notes: Array.isArray(data.notes) ? [...data.notes] : [],
+    phases:
+      Array.isArray(data.phases) && data.phases.length > 0
+        ? data.phases
+        : [{ phase_name: "Normal Rotation", grid_title: "", grid_data: [[]], priority_sections: [] }],
+  };
+  state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
+  tryMatchDisciplineFromSpec();
+  renderAll();
+}
+
+async function loadBuiltinSpec(filename) {
+  const res = await fetch(`./specs/${encodeURIComponent(filename)}`);
+  if (!res.ok) {
+    showToast("Failed to load preset");
+    return;
+  }
+  const data = await res.json();
+  applyLoadedSpec(data);
+  document.getElementById("savedSpecsSelect").value = `preset:${filename}`;
+}
+
+function tryMatchDisciplineFromSpec() {
+  const titleLower = (state.spec.spec_name || "").toLowerCase();
+  const fac = state.spec.faction || "imp";
+  const match = state.catalog.disciplines.find(
+    d => d.faction === fac && (titleLower.includes(d.spec_name.toLowerCase()) || titleLower.includes(d.class_name.toLowerCase()))
+  );
+  if (match) {
+    state.selectedDisciplineId = match.id;
+    document.getElementById("disciplineSelect").value = match.id;
+  }
+}
+
+// ==========================================
+// RENDERING UI PANELS
+// ==========================================
+function renderAll() {
+  renderPalette();
+  renderTargetBanner();
+  renderEditor();
+  schedulePreviewRender();
+}
+
+function renderPalette() {
+  const grid = document.getElementById("abilityGrid");
+  const disc = getCurrentDiscipline();
+  const query = (document.getElementById("abilitySearch").value || "").trim().toLowerCase();
+  grid.innerHTML = "";
+
+  if (!disc) {
+    document.getElementById("paletteCount").textContent = "0 abilities";
+    grid.innerHTML = '<div class="muted-hint" style="grid-column:1/-1;">Pick a Class / Discipline above to see its abilities.</div>';
+    return;
+  }
+
+  const filtered = disc.abilities.filter(a => !query || a.name.toLowerCase().includes(query));
+  document.getElementById("paletteCount").textContent = `${filtered.length} abilities`;
+
+  for (const abl of filtered) {
+    const btn = document.createElement("button");
+    btn.className = "ability-item";
+    btn.title = `Click to add "${abl.name}"`;
+    btn.innerHTML = `
+      <img src="${abl.icon_url}" alt="" onerror="this.style.visibility='hidden'" />
+      <div class="ability-meta">
+        <div class="ability-name">${escapeHtml(abl.name)}</div>
+        ${abl.off_gcd ? '<span class="ability-tag">OFF-GCD</span>' : ""}
+      </div>
+    `;
+    btn.addEventListener("click", () => handlePaletteClick(abl.key));
+    grid.appendChild(btn);
+  }
+}
+
+function renderTargetBanner() {
+  const textEl = document.getElementById("targetText");
+  const doneBtn = document.getElementById("btnClearOffGcd");
+  const t = state.target;
+  const phase = state.spec.phases[t.phaseIdx];
+
+  if (!phase) {
+    textEl.textContent = "Click a row or priority list to target it";
+    doneBtn.style.display = "none";
+    return;
+  }
+
+  if (t.type === "offgcd") {
+    const cell = phase.grid_data?.[t.rowIdx]?.[t.cellIdx] || "";
+    textEl.textContent = `Stacking Off-GCD onto: ${prettyName(cell.split("+")[0])}`;
+    doneBtn.style.display = "inline-flex";
+  } else if (t.type === "prio") {
+    const prio = phase.priority_sections?.[t.prioIdx];
+    textEl.textContent = `Adding to Priority: ${prio ? prio[0] : "List"}`;
+    doneBtn.style.display = "none";
+  } else {
+    textEl.textContent = `Adding to: ${phase.phase_name || "Phase"} → Row ${t.rowIdx + 1}`;
+    doneBtn.style.display = "none";
+  }
+}
+
+function handlePaletteClick(skillKey) {
+  const t = state.target;
+  const phase = state.spec.phases[t.phaseIdx];
+  if (!phase) {
+    showToast("Add a phase first");
+    return;
+  }
+
+  if (t.type === "offgcd") {
+    const row = phase.grid_data[t.rowIdx];
+    if (row && row[t.cellIdx] !== undefined) {
+      const parts = row[t.cellIdx].split("+");
+      if (parts.length >= 6) {
+        showToast("Max 5 off-GCDs per cell");
+        return;
+      }
+      parts.push(skillKey);
+      row[t.cellIdx] = parts.join("+");
+    }
+  } else if (t.type === "prio") {
+    const prio = phase.priority_sections[t.prioIdx];
+    if (prio) {
+      prio[1].push([String(prio[1].length + 1), skillKey, ""]);
+    }
+  } else {
+    if (!phase.grid_data[t.rowIdx]) phase.grid_data[t.rowIdx] = [];
+    phase.grid_data[t.rowIdx].push(skillKey);
+  }
+
+  renderEditor();
+  renderTargetBanner();
+  schedulePreviewRender();
+}
+
+function renderEditor() {
+  document.getElementById("specNameInput").value = state.spec.spec_name || "";
+  document.getElementById("factionSelect").value = state.spec.faction || "imp";
+  renderPhases();
+  renderBuildSection();
+  renderNotesSection();
+}
+
+function createFallbackBadgeEl(text) {
+  const div = document.createElement("div");
+  div.className = "cell-badge-fallback";
+  div.innerHTML = `<span class="sub">PRIO</span><span>${escapeHtml(text)}</span>`;
+  return div;
+}
+
+function renderPhases() {
+  const container = document.getElementById("phasesContainer");
+  container.innerHTML = "";
+
+  state.spec.phases.forEach((phase, pIdx) => {
+    const card = document.createElement("div");
+    card.className = "section-card";
+
+    const header = document.createElement("div");
+    header.className = "field-row";
+    header.innerHTML = `
+      <input type="text" class="phase-name-in" value="${escapeAttr(phase.phase_name || "")}" placeholder="Phase Name (e.g. Normal Rotation)" style="font-weight:700;" />
+      <input type="text" class="grid-title-in" value="${escapeAttr(phase.grid_title || "")}" placeholder="Optional Grid Subtitle" />
+      <button class="small btn-move-up" title="Move phase up">&uarr;</button>
+      <button class="small btn-move-down" title="Move phase down">&darr;</button>
+      <button class="small danger btn-del-phase" title="Delete phase">&times;</button>
+    `;
+    header.querySelector(".phase-name-in").addEventListener("input", e => {
+      phase.phase_name = e.target.value;
+      renderTargetBanner();
+      schedulePreviewRender();
+    });
+    header.querySelector(".grid-title-in").addEventListener("input", e => {
+      phase.grid_title = e.target.value;
+      schedulePreviewRender();
+    });
+    header.querySelector(".btn-move-up").addEventListener("click", () => {
+      if (pIdx > 0) {
+        [state.spec.phases[pIdx - 1], state.spec.phases[pIdx]] = [state.spec.phases[pIdx], state.spec.phases[pIdx - 1]];
+        renderAll();
+      }
+    });
+    header.querySelector(".btn-move-down").addEventListener("click", () => {
+      if (pIdx < state.spec.phases.length - 1) {
+        [state.spec.phases[pIdx + 1], state.spec.phases[pIdx]] = [state.spec.phases[pIdx], state.spec.phases[pIdx + 1]];
+        renderAll();
+      }
+    });
+    header.querySelector(".btn-del-phase").addEventListener("click", () => {
+      state.spec.phases.splice(pIdx, 1);
+      state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
+      renderAll();
+    });
+    card.appendChild(header);
+
+    (phase.grid_data || []).forEach((row, rIdx) => {
+      const rowDiv = document.createElement("div");
+      const isTargetRow = state.target.type === "row" && state.target.phaseIdx === pIdx && state.target.rowIdx === rIdx;
+      rowDiv.className = "rot-row" + (isTargetRow ? " active-target" : "");
+      rowDiv.addEventListener("click", () => {
+        state.target = { type: "row", phaseIdx: pIdx, rowIdx: rIdx };
+        renderPhases();
+        renderTargetBanner();
+      });
+
+      const rHeader = document.createElement("div");
+      rHeader.className = "rot-row-header";
+      rHeader.innerHTML = `
+        <span>Row ${rIdx + 1} ${isTargetRow ? "<strong style='color:var(--accent);'>(Active — click abilities on left)</strong>" : "(click to select)"}</span>
+        <span><button class="small danger btn-del-row" title="Delete row">&times;</button></span>
+      `;
+      rHeader.querySelector(".btn-del-row").addEventListener("click", e => {
+        e.stopPropagation();
+        phase.grid_data.splice(rIdx, 1);
+        state.target = { type: "row", phaseIdx: pIdx, rowIdx: Math.max(0, rIdx - 1) };
+        renderAll();
+      });
+      rowDiv.appendChild(rHeader);
+
+      const cellsDiv = document.createElement("div");
+      cellsDiv.className = "rot-cells";
+      if (!row.length) {
+        cellsDiv.innerHTML = '<span class="muted-hint">Empty row — click abilities on the left to add them here.</span>';
+      }
+
+      row.forEach((cellKey, cIdx) => {
+        const parts = cellKey.split("+");
+        const mainKey = parts[0];
+        const offKeys = parts.slice(1);
+        const mainIcon = resolveIconUrl(mainKey, state.spec.faction);
+
+        const isOffTarget =
+          state.target.type === "offgcd" &&
+          state.target.phaseIdx === pIdx &&
+          state.target.rowIdx === rIdx &&
+          state.target.cellIdx === cIdx;
+
+        const cellEl = document.createElement("div");
+        cellEl.className = "skill-cell" + (isOffTarget ? " active-offgcd" : "");
+        cellEl.addEventListener("click", e => e.stopPropagation());
+
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "cell-icon-wrap";
+
+        if (mainIcon) {
+          const img = document.createElement("img");
+          img.className = "main-ico";
+          img.src = mainIcon;
+          img.alt = mainKey;
+          img.onerror = () => img.replaceWith(createFallbackBadgeEl(mainKey));
+          iconWrap.appendChild(img);
+        } else {
+          iconWrap.appendChild(createFallbackBadgeEl(mainKey));
+        }
+
+        if (offKeys.length) {
+          const stack = document.createElement("div");
+          stack.className = "offgcd-stack";
+          offKeys.forEach((ok, oIdx) => {
+            const oImg = document.createElement("img");
+            oImg.className = "offgcd-mini";
+            oImg.src = resolveIconUrl(ok, state.spec.faction);
+            oImg.title = `${prettyName(ok)} (click to remove off-GCD)`;
+            oImg.addEventListener("click", e => {
+              e.stopPropagation();
+              parts.splice(oIdx + 1, 1);
+              row[cIdx] = parts.join("+");
+              renderAll();
+            });
+            stack.appendChild(oImg);
+          });
+          iconWrap.appendChild(stack);
+        }
+
+        cellEl.appendChild(iconWrap);
+
+        const lbl = document.createElement("div");
+        lbl.className = "cell-label";
+        lbl.title = prettyName(cellKey);
+        lbl.textContent = prettyName(mainKey);
+        cellEl.appendChild(lbl);
+
+        const acts = document.createElement("div");
+        acts.className = "cell-actions";
+        acts.innerHTML = `
+          <button class="btn-left" title="Move left">&larr;</button>
+          <button class="btn-offgcd" title="Attach off-GCD ability">+OG</button>
+          <button class="btn-right" title="Move right">&rarr;</button>
+          <button class="btn-rm" title="Remove">&times;</button>
+        `;
+        acts.querySelector(".btn-left").addEventListener("click", () => {
+          if (cIdx > 0) {
+            [row[cIdx - 1], row[cIdx]] = [row[cIdx], row[cIdx - 1]];
+            renderAll();
+          }
+        });
+        acts.querySelector(".btn-right").addEventListener("click", () => {
+          if (cIdx < row.length - 1) {
+            [row[cIdx + 1], row[cIdx]] = [row[cIdx], row[cIdx + 1]];
+            renderAll();
+          }
+        });
+        acts.querySelector(".btn-offgcd").addEventListener("click", () => {
+          state.target = isOffTarget
+            ? { type: "row", phaseIdx: pIdx, rowIdx: rIdx }
+            : { type: "offgcd", phaseIdx: pIdx, rowIdx: rIdx, cellIdx: cIdx };
+          renderPhases();
+          renderTargetBanner();
+        });
+        acts.querySelector(".btn-rm").addEventListener("click", () => {
+          row.splice(cIdx, 1);
+          if (isOffTarget) state.target = { type: "row", phaseIdx: pIdx, rowIdx: rIdx };
+          renderAll();
+        });
+        cellEl.appendChild(acts);
+        cellsDiv.appendChild(cellEl);
+      });
+
+      rowDiv.appendChild(cellsDiv);
+      card.appendChild(rowDiv);
+    });
+
+    const phaseActions = document.createElement("div");
+    phaseActions.className = "field-row";
+    phaseActions.style.marginTop = "6px";
+    phaseActions.innerHTML = `
+      <button class="small btn-add-row">+ Add Row</button>
+      <button class="small btn-add-prio">+ Add Priority List</button>
+    `;
+    phaseActions.querySelector(".btn-add-row").addEventListener("click", () => {
+      phase.grid_data.push([]);
+      state.target = { type: "row", phaseIdx: pIdx, rowIdx: phase.grid_data.length - 1 };
+      renderAll();
+    });
+    phaseActions.querySelector(".btn-add-prio").addEventListener("click", () => {
+      phase.priority_sections.push(["M Priority", []]);
+      state.target = { type: "prio", phaseIdx: pIdx, prioIdx: phase.priority_sections.length - 1 };
+      renderAll();
+    });
+    card.appendChild(phaseActions);
+
+    (phase.priority_sections || []).forEach((prio, prIdx) => {
+      const isPrioTarget = state.target.type === "prio" && state.target.phaseIdx === pIdx && state.target.prioIdx === prIdx;
+      const pBox = document.createElement("div");
+      pBox.className = "prio-box" + (isPrioTarget ? " active-target" : "");
+      pBox.addEventListener("click", () => {
+        state.target = { type: "prio", phaseIdx: pIdx, prioIdx: prIdx };
+        renderPhases();
+        renderTargetBanner();
+      });
+
+      const pHead = document.createElement("div");
+      pHead.className = "field-row";
+      pHead.style.marginBottom = "4px";
+      pHead.innerHTML = `
+        <input type="text" class="prio-title-in" value="${escapeAttr(prio[0] || "")}" placeholder="Priority Title (e.g. M Priority)" />
+        <button class="small ${isPrioTarget ? "active-toggle" : ""} btn-target-prio">${isPrioTarget ? "Adding Here" : "+ Add From Palette"}</button>
+        <button class="small danger btn-del-prio">&times;</button>
+      `;
+      pHead.querySelector(".prio-title-in").addEventListener("input", e => {
+        prio[0] = e.target.value;
+        renderTargetBanner();
+        schedulePreviewRender();
+      });
+      pHead.querySelector(".btn-del-prio").addEventListener("click", e => {
+        e.stopPropagation();
+        phase.priority_sections.splice(prIdx, 1);
+        state.target = { type: "row", phaseIdx: pIdx, rowIdx: 0 };
+        renderAll();
+      });
+      pBox.appendChild(pHead);
+
+      (prio[1] || []).forEach((item, iIdx) => {
+        const iRow = document.createElement("div");
+        iRow.className = "prio-item-row";
+        iRow.addEventListener("click", e => e.stopPropagation());
+        const icoUrl = resolveIconUrl(item[1].split("+")[0], state.spec.faction);
+        iRow.innerHTML = `
+          <input type="text" class="lbl-in" value="${escapeAttr(item[0] || "")}" title="Label (e.g. 1, 2, 3)" />
+          <img src="${icoUrl}" alt="" onerror="this.style.visibility='hidden'" />
+          <span style="min-width:110px; font-weight:600;">${escapeHtml(prettyName(item[1]))}</span>
+          <input type="text" class="note-in" value="${escapeAttr(item[2] || "")}" placeholder="Optional note (e.g. on proc)" style="flex:1;" />
+          <button class="small danger btn-del-item">&times;</button>
+        `;
+        iRow.querySelector(".lbl-in").addEventListener("input", e => {
+          item[0] = e.target.value;
+          schedulePreviewRender();
+        });
+        iRow.querySelector(".note-in").addEventListener("input", e => {
+          item[2] = e.target.value;
+          schedulePreviewRender();
+        });
+        iRow.querySelector(".btn-del-item").addEventListener("click", () => {
+          prio[1].splice(iIdx, 1);
+          renderAll();
+        });
+        pBox.appendChild(iRow);
+      });
+
+      card.appendChild(pBox);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function renderBuildSection() {
+  const disc = getCurrentDiscipline();
+  const build = state.spec.build_info;
+
+  const tacSel = document.getElementById("tacticalSelect");
+  tacSel.innerHTML = '<option value="">-- Pick Tactical --</option>';
+  const specTacs = disc ? disc.tacticals : [];
+  if (specTacs.length) {
+    const og = document.createElement("optgroup");
+    og.label = `${disc.class_name} / Generic`;
+    specTacs.forEach(t => {
+      const o = document.createElement("option");
+      o.value = t; o.textContent = t; og.appendChild(o);
+    });
+    tacSel.appendChild(og);
+  }
+  const ogAllT = document.createElement("optgroup");
+  ogAllT.label = "All Tacticals";
+  state.catalog.all_tacticals.forEach(t => {
+    const o = document.createElement("option");
+    o.value = t; o.textContent = t; ogAllT.appendChild(o);
+  });
+  tacSel.appendChild(ogAllT);
+  tacSel.value = build.tactical || "";
+  document.getElementById("tacticalInput").value = build.tactical || "";
+
+  const impSel = document.getElementById("implantSelect");
+  impSel.innerHTML = '<option value="">-- Pick Implant --</option>';
+  const specImps = disc ? disc.implants : [];
+  if (specImps.length) {
+    const og = document.createElement("optgroup");
+    og.label = `${disc.class_name} / Generic`;
+    specImps.forEach(im => {
+      const o = document.createElement("option");
+      o.value = im; o.textContent = im; og.appendChild(o);
+    });
+    impSel.appendChild(og);
+  }
+  const ogAllI = document.createElement("optgroup");
+  ogAllI.label = "All Implants";
+  state.catalog.all_implants.forEach(im => {
+    const o = document.createElement("option");
+    o.value = im; o.textContent = im; ogAllI.appendChild(o);
+  });
+  impSel.appendChild(ogAllI);
+
+  const impChips = document.getElementById("implantChips");
+  impChips.innerHTML = "";
+  (build.implants || []).forEach((im, idx) => {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.innerHTML = `${escapeHtml(im)} <button title="Remove">&times;</button>`;
+    chip.querySelector("button").addEventListener("click", () => {
+      build.implants.splice(idx, 1);
+      renderBuildSection();
+      schedulePreviewRender();
+    });
+    impChips.appendChild(chip);
+  });
+
+  const treeDiv = document.getElementById("skillTreeContainer");
+  treeDiv.innerHTML = "";
+  if (disc && disc.skill_tree && disc.skill_tree.length) {
+    for (const tier of disc.skill_tree) {
+      const row = document.createElement("div");
+      row.className = "tree-tier";
+      const lvl = document.createElement("span");
+      lvl.className = "tree-lvl";
+      lvl.textContent = `Lvl ${tier.level}`;
+      row.appendChild(lvl);
+
+      for (const ch of tier.choices) {
+        const isSelected = (build.tree_choices || []).some(
+          tc => String(tc.level) === String(tier.level) && normKey(tc.name) === normKey(ch.name)
+        );
+        const btn = document.createElement("button");
+        btn.className = "tree-choice-btn" + (isSelected ? " selected" : "");
+        btn.innerHTML = `${ch.icon_url ? `<img src="${ch.icon_url}" alt="" onerror="this.style.display='none'" />` : ""}<span>${escapeHtml(ch.name)}</span>`;
+        btn.addEventListener("click", () => {
+          const existingIdx = build.tree_choices.findIndex(tc => String(tc.level) === String(tier.level));
+          if (isSelected) {
+            build.tree_choices.splice(existingIdx, 1);
+          } else {
+            if (existingIdx >= 0) build.tree_choices.splice(existingIdx, 1);
+            build.tree_choices.push({ level: tier.level, name: ch.name });
+            build.tree_choices.sort((a, b) => (Number(a.level) || 0) - (Number(b.level) || 0));
+          }
+          renderBuildSection();
+          schedulePreviewRender();
+        });
+        row.appendChild(btn);
+      }
+      treeDiv.appendChild(row);
+    }
+  } else {
+    treeDiv.innerHTML = '<div class="muted-hint">Select a discipline on the left to pick skill tree choices visually.</div>';
+  }
+
+  const treeChips = document.getElementById("selectedTreeChips");
+  treeChips.innerHTML = "";
+  (build.tree_choices || []).forEach((tc, idx) => {
+    const chip = document.createElement("span");
+    chip.className = "chip";
+    chip.innerHTML = `${tc.level ? `Lvl ${tc.level}: ` : ""}${escapeHtml(tc.name)} <button title="Remove">&times;</button>`;
+    chip.querySelector("button").addEventListener("click", () => {
+      build.tree_choices.splice(idx, 1);
+      renderBuildSection();
+      schedulePreviewRender();
+    });
+    treeChips.appendChild(chip);
+  });
+}
+
+function renderNotesSection() {
+  const container = document.getElementById("notesContainer");
+  container.innerHTML = "";
+  if (!state.spec.notes.length) {
+    container.innerHTML = '<div class="muted-hint">No notes yet. Click "+ Add Note" to add tips.</div>';
+    return;
+  }
+  state.spec.notes.forEach((note, idx) => {
+    const row = document.createElement("div");
+    row.className = "field-row";
+    row.innerHTML = `
+      <input type="text" value="${escapeAttr(note)}" placeholder="Enter note or tip..." />
+      <button class="small danger">&times;</button>
+    `;
+    row.querySelector("input").addEventListener("input", e => {
+      state.spec.notes[idx] = e.target.value;
+      schedulePreviewRender();
+    });
+    row.querySelector("button").addEventListener("click", () => {
+      state.spec.notes.splice(idx, 1);
+      renderNotesSection();
+      schedulePreviewRender();
+    });
+    container.appendChild(row);
+  });
+}
+
+// ==========================================
+// EVENT LISTENERS
+// ==========================================
+document.getElementById("disciplineSelect").addEventListener("change", e => {
+  state.selectedDisciplineId = e.target.value;
+  const disc = getCurrentDiscipline();
+  if (disc) {
+    state.spec.faction = disc.faction;
+    if (!state.spec.spec_name || state.spec.spec_name === "New Rotation") {
+      state.spec.spec_name = disc.display_name;
+    }
+  }
+  renderAll();
+});
+
+document.getElementById("abilitySearch").addEventListener("input", renderPalette);
+
+document.getElementById("btnClearOffGcd").addEventListener("click", () => {
+  if (state.target.type === "offgcd") {
+    state.target = { type: "row", phaseIdx: state.target.phaseIdx, rowIdx: state.target.rowIdx };
+    renderPhases();
+    renderTargetBanner();
+  }
+});
+
+document.querySelectorAll(".placeholder-chip").forEach(btn => {
+  btn.addEventListener("click", () => handlePaletteClick(btn.dataset.badge));
+});
+
+document.getElementById("btnCustomBadge").addEventListener("click", () => {
+  const txt = prompt("Enter badge label (e.g. M, F, AoE, 1):");
+  if (txt && txt.trim()) handlePaletteClick(txt.trim());
+});
+
+document.getElementById("specNameInput").addEventListener("input", e => {
+  state.spec.spec_name = e.target.value;
+  schedulePreviewRender();
+});
+
+document.getElementById("factionSelect").addEventListener("change", e => {
+  state.spec.faction = e.target.value;
+  renderPhases();
+  schedulePreviewRender();
+});
+
+document.getElementById("btnAddPhase").addEventListener("click", () => {
+  state.spec.phases.push({
+    phase_name: `Phase ${state.spec.phases.length + 1}`,
+    grid_title: "",
+    grid_data: [[]],
+    priority_sections: [],
+  });
+  state.target = { type: "row", phaseIdx: state.spec.phases.length - 1, rowIdx: 0 };
+  renderAll();
+});
+
+document.getElementById("tacticalSelect").addEventListener("change", e => {
+  state.spec.build_info.tactical = e.target.value;
+  document.getElementById("tacticalInput").value = e.target.value;
+  schedulePreviewRender();
+});
+
+document.getElementById("tacticalInput").addEventListener("input", e => {
+  state.spec.build_info.tactical = e.target.value;
+  schedulePreviewRender();
+});
+
+document.getElementById("btnAddImplantSelect").addEventListener("click", () => {
+  const val = document.getElementById("implantSelect").value;
+  if (val && !state.spec.build_info.implants.includes(val)) {
+    state.spec.build_info.implants.push(val);
+    renderBuildSection();
+    schedulePreviewRender();
+  }
+});
+
+document.getElementById("implantCustomInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") {
+    const val = e.target.value.trim();
+    if (val && !state.spec.build_info.implants.includes(val)) {
+      state.spec.build_info.implants.push(val);
+      e.target.value = "";
+      renderBuildSection();
+      schedulePreviewRender();
+    }
+  }
+});
+
+document.getElementById("btnAddCustomTree").addEventListener("click", () => {
+  const lvlRaw = document.getElementById("customTreeLvl").value.trim();
+  const name = document.getElementById("customTreeName").value.trim();
+  if (!name) return;
+  const lvl = lvlRaw && /^\d+$/.test(lvlRaw) ? Number(lvlRaw) : lvlRaw;
+  state.spec.build_info.tree_choices.push({ level: lvl, name });
+  state.spec.build_info.tree_choices.sort((a, b) => (Number(a.level) || 0) - (Number(b.level) || 0));
+  document.getElementById("customTreeLvl").value = "";
+  document.getElementById("customTreeName").value = "";
+  renderBuildSection();
+  schedulePreviewRender();
+});
+
+document.getElementById("btnClearBuild").addEventListener("click", () => {
+  state.spec.build_info = { tactical: "", implants: [], tree_choices: [] };
+  renderBuildSection();
+  schedulePreviewRender();
+});
+
+document.getElementById("btnAddNote").addEventListener("click", () => {
+  state.spec.notes.push("");
+  renderNotesSection();
+});
+
+// Preview toolbar toggles
+document.getElementById("btnLayoutStacked").addEventListener("click", () => {
+  state.layoutMode = "stacked";
+  document.getElementById("btnLayoutStacked").classList.add("active-toggle");
+  document.getElementById("btnLayoutSide").classList.remove("active-toggle");
+  schedulePreviewRender();
+});
+
+document.getElementById("btnLayoutSide").addEventListener("click", () => {
+  state.layoutMode = "side_by_side";
+  document.getElementById("btnLayoutSide").classList.add("active-toggle");
+  document.getElementById("btnLayoutStacked").classList.remove("active-toggle");
+  schedulePreviewRender();
+});
+
+document.getElementById("btnDirHorizontal").addEventListener("click", () => {
+  state.gridDirection = "horizontal";
+  document.getElementById("btnDirHorizontal").classList.add("active-toggle");
+  document.getElementById("btnDirVertical").classList.remove("active-toggle");
+  schedulePreviewRender();
+});
+
+document.getElementById("btnDirVertical").addEventListener("click", () => {
+  state.gridDirection = "vertical";
+  document.getElementById("btnDirVertical").classList.add("active-toggle");
+  document.getElementById("btnDirHorizontal").classList.remove("active-toggle");
+  schedulePreviewRender();
+});
+
+document.getElementById("btnNotesFooter").addEventListener("click", () => {
+  state.notesStyle = "footer";
+  document.getElementById("btnNotesFooter").classList.add("active-toggle");
+  document.getElementById("btnNotesFill").classList.remove("active-toggle");
+  schedulePreviewRender();
+});
+
+document.getElementById("btnNotesFill").addEventListener("click", () => {
+  state.notesStyle = "fill_shortest";
+  document.getElementById("btnNotesFill").classList.add("active-toggle");
+  document.getElementById("btnNotesFooter").classList.remove("active-toggle");
+  schedulePreviewRender();
+});
+
+document.getElementById("btnToggleZoom").addEventListener("click", () => {
+  state.actualSize = !state.actualSize;
+  document.getElementById("previewStage").classList.toggle("actual-size", state.actualSize);
+});
+
+// Header Actions
+document.getElementById("savedSpecsSelect").addEventListener("change", async e => {
+  const val = e.target.value;
+  if (!val) return;
+  if (val.startsWith("local:")) {
+    const key = val.slice(6);
+    const localMap = getLocalSpecsMap();
+    if (localMap[key]) {
+      applyLoadedSpec(localMap[key]);
+      showToast(`Loaded "${key}"`);
+    }
+  } else if (val.startsWith("preset:")) {
+    await loadBuiltinSpec(val.slice(7));
+    showToast(`Loaded preset`);
+  }
+});
+
+document.getElementById("btnNewSpec").addEventListener("click", () => {
+  state.spec = createBlankSpec();
+  const disc = getCurrentDiscipline();
+  if (disc) {
+    state.spec.faction = disc.faction;
+    state.spec.spec_name = disc.display_name;
+  }
+  state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
+  document.getElementById("savedSpecsSelect").value = "";
+  renderAll();
+  showToast("Started new blank chart");
+});
+
+document.getElementById("btnSaveLocal").addEventListener("click", () => {
+  const key = saveLocalSpec(state.spec);
+  populateSavedSpecsDropdown(`local:${key}`);
+  showToast(`Saved "${key}" in browser`);
+});
+
+document.getElementById("btnExportJson").addEventListener("click", () => {
+  const dlName = (state.spec.spec_name || "rotation_profile").replace(/[^a-zA-Z0-9._ -]+/g, "").trim().replace(/\s+/g, "_").toLowerCase() || "rotation_profile";
+  const blob = new Blob([JSON.stringify(state.spec, null, 4)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${dlName}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast(`Exported ${dlName}.json`);
+});
+
+document.getElementById("btnImportJson").addEventListener("click", () => {
+  document.getElementById("importFileInput").click();
+});
+
+document.getElementById("importFileInput").addEventListener("change", async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    applyLoadedSpec(data);
+    showToast(`Imported ${file.name}`);
+  } catch {
+    showToast("Invalid JSON file");
+  }
+  e.target.value = "";
+});
+
+document.getElementById("btnMirror").addEventListener("click", () => {
+  state.spec = generateMirrorSpec(state.spec, state.abilityMap);
+  const curr = getCurrentDiscipline();
+  if (curr) {
+    const targetFac = state.spec.faction;
+    const mirrorPairs = {
+      assassin: "shadow", shadow: "assassin",
+      sorcerer: "sage", sage: "sorcerer",
+      juggernaut: "guardian", guardian: "juggernaut",
+      marauder: "sentinel", sentinel: "marauder",
+      operative: "scoundrel", scoundrel: "operative",
+      sniper: "gunslinger", gunslinger: "sniper",
+      mercenary: "commando", commando: "mercenary",
+      powertech: "specialist", specialist: "powertech",
+    };
+    const mirrorClass = mirrorPairs[curr.class_key];
+    const candidates = state.catalog.disciplines.filter(d => d.faction === targetFac && d.class_key === mirrorClass);
+    if (candidates.length) {
+      const sameStyle = state.catalog.disciplines.filter(d => d.class_key === curr.class_key);
+      const idx = sameStyle.findIndex(d => d.id === curr.id);
+      const picked = candidates[idx] || candidates[0];
+      state.selectedDisciplineId = picked.id;
+      document.getElementById("disciplineSelect").value = picked.id;
+    }
+  }
+  renderAll();
+  showToast(`Mirrored to ${state.spec.faction.toUpperCase()}!`);
+});
+
+document.getElementById("btnCopyPng").addEventListener("click", async () => {
+  const canvas = document.getElementById("previewCanvas");
+  try {
+    const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    showToast("Copied PNG to clipboard!");
+  } catch {
+    showToast("Clipboard copy blocked — use Download PNG");
+  }
+});
+
+document.getElementById("btnDownloadPng").addEventListener("click", () => {
+  const canvas = document.getElementById("previewCanvas");
+  const dlName = (state.spec.spec_name || "rotation_chart").replace(/[^a-zA-Z0-9._ -]+/g, "").trim() || "rotation_chart";
+  canvas.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${dlName}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(`Downloaded ${dlName}.png`);
+  }, "image/png");
+});
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/'/g, "&#39;");
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && state.target.type === "offgcd") {
+    state.target = { type: "row", phaseIdx: state.target.phaseIdx, rowIdx: state.target.rowIdx };
+    renderPhases();
+    renderTargetBanner();
+  }
+});
+
+init();
+</script>
+</body>
+</html>

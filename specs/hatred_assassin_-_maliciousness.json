@@ -1,5 +1,33 @@
 {
     "spec_name": "Hatred Assassin - Maliciousness",
+    "faction": "imp",
+    "build_info": {
+        "tactical": "Two Time Trouble",
+        "implants": [
+            "Dynamic Force",
+            "Force Training"
+        ],
+        "tree_choices": [
+            {
+                "level": 23,
+                "name": "Pervasive Death"
+            },
+            {
+                "level": 39,
+                "name": "Befall"
+            },
+            {
+                "level": 43,
+                "name": "Maliciousness"
+            }
+        ]
+    },
+    "notes": [
+        "Lacerate spreads your dots.",
+        "Do not start the fight with Phantom Stride",
+        "If you can't be within 10 meters at pull, skip the 1st Eradicate.",
+        "If you are somehow high on force on Saber Strike gcd, use any other melee."
+    ],
     "phases": [
         {
             "phase_name": "Normal Rotation",
@@ -72,33 +100,5 @@
             ],
             "priority_sections": []
         }
-    ],
-    "build_info": {
-        "tactical": "Two Time Trouble",
-        "implants": [
-            "Dynamic Force",
-            "Force Training"
-        ],
-        "tree_choices": [
-            {
-                "level": 23,
-                "name": "Pervasive Death"
-            },
-            {
-                "level": 39,
-                "name": "Befall"
-            },
-            {
-                "level": 43,
-                "name": "Maliciousness"
-            }
-        ]
-    },
-    "notes": [
-        "Lacerate spreads your dots.",
-        "Do not start the fight with Phantom Stride",
-        "If you can't be within 10 meters at pull, skip the 1st Eradicate.",
-        "If you are somehow high on force on Saber Strike gcd, use any other melee."
-    ],
-    "faction": "imp"
+    ]
 }

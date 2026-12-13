@@ -33,25 +33,41 @@ def normalize_key(key: str) -> str:
 # ==========================================
 # ICON RESOLVER & ROUNDED CORNER ENGINE
 # ==========================================
+_ICON_INDEX_CACHE: dict[str, dict[str, str]] = {}
+_VALID_ICON_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
+
+
+def _build_icon_index(faction: str) -> dict[str, str]:
+    """Builds a normalized-key -> filepath index for a faction (faction overrides root)."""
+    index: dict[str, str] = {}
+    if not os.path.exists(ICONS_DIR):
+        return index
+
+    # Load shared root icons first, then let faction-specific icons override them
+    search_dirs = [ICONS_DIR, os.path.join(ICONS_DIR, faction)]
+    for search_dir in search_dirs:
+        if os.path.isdir(search_dir):
+            for fname in os.listdir(search_dir):
+                full_path = os.path.join(search_dir, fname)
+                if not os.path.isfile(full_path):
+                    continue
+                base_name, ext = os.path.splitext(fname)
+                if ext.lower() in _VALID_ICON_EXTS:
+                    index[normalize_key(base_name)] = full_path
+
+    return index
+
+
 def resolve_icon_path(key: str, faction: str = "imp") -> str | None:
-    """Looks for icons in icons/<faction>/ first, then falls back to icons/ root."""
-    if not key or not os.path.exists(ICONS_DIR):
+    """Looks up an icon in O(1) from a cached index (icons/<faction>/ overrides icons/)."""
+    if not key:
         return None
 
-    norm_target = normalize_key(key)
+    faction_key = (faction or "imp").strip().lower()
+    if faction_key not in _ICON_INDEX_CACHE:
+        _ICON_INDEX_CACHE[faction_key] = _build_icon_index(faction_key)
 
-    # Search paths in priority order (e.g. 'icons/pub/', then 'icons/')
-    search_dirs = [os.path.join(ICONS_DIR, faction), ICONS_DIR]
-
-    for search_dir in search_dirs:
-        if os.path.exists(search_dir):
-            for fname in os.listdir(search_dir):
-                base_name, ext = os.path.splitext(fname)
-                if ext.lower() in [".png", ".jpg", ".jpeg", ".webp"]:
-                    if normalize_key(base_name) == norm_target:
-                        return os.path.join(search_dir, fname)
-
-    return None
+    return _ICON_INDEX_CACHE[faction_key].get(normalize_key(key))
 
 
 def apply_rounded_corners(
@@ -618,7 +634,11 @@ def _render_banner_base(
 # ==========================================
 # PHASE & MASTER RENDERERS
 # ==========================================
-def render_phase_card(phase: dict, faction: str = "imp") -> Image.Image:
+def render_phase_card(
+    phase: dict,
+    faction: str = "imp",
+    grid_direction: Literal["horizontal", "vertical"] = "horizontal",
+) -> Image.Image:
     grid_data = phase.get("grid_data", [])
     priority_sections = phase.get("priority_sections", [])
     grid_title = phase.get("grid_title", "").strip()
@@ -647,26 +667,47 @@ def render_phase_card(phase: dict, faction: str = "imp") -> Image.Image:
 
     grid_cells = []
     max_grid_width = grid_title_width
+    cell_w = get_cell_width()
 
-    for r_idx, row in enumerate(grid_data):
-        curr_x = MIN_PADDING
-        y = grid_start_y + r_idx * (ICON_SIZE[1] + MIN_PADDING)
+    if grid_direction == "vertical":
+        max_col_len = 0
+        for c_idx, col in enumerate(grid_data):
+            x = MIN_PADDING + c_idx * (cell_w + MIN_PADDING)
+            for r_idx, cell_key in enumerate(col):
+                y = grid_start_y + r_idx * (ICON_SIZE[1] + MIN_PADDING)
+                grid_cells.append((cell_key, x, y))
+            if len(col) > max_col_len:
+                max_col_len = len(col)
 
-        for cell_key in row:
-            grid_cells.append((cell_key, curr_x, y))
-            cell_w = get_cell_width()
-            curr_x += cell_w + MIN_PADDING
+        if grid_data:
+            cols_w = len(grid_data) * (cell_w + MIN_PADDING)
+            if cols_w > max_grid_width:
+                max_grid_width = cols_w
 
-        row_w = curr_x - MIN_PADDING
-        if row_w > max_grid_width:
-            max_grid_width = row_w
+        grid_height = (
+            grid_start_y + max_col_len * (ICON_SIZE[1] + MIN_PADDING)
+            if max_col_len > 0
+            else grid_start_y
+        )
+    else:
+        for r_idx, row in enumerate(grid_data):
+            curr_x = MIN_PADDING
+            y = grid_start_y + r_idx * (ICON_SIZE[1] + MIN_PADDING)
 
-    grid_rows = len(grid_data)
-    grid_height = (
-        grid_start_y + grid_rows * (ICON_SIZE[1] + MIN_PADDING)
-        if grid_rows > 0
-        else grid_start_y
-    )
+            for cell_key in row:
+                grid_cells.append((cell_key, curr_x, y))
+                curr_x += cell_w + MIN_PADDING
+
+            row_w = curr_x - MIN_PADDING
+            if row_w > max_grid_width:
+                max_grid_width = row_w
+
+        grid_rows = len(grid_data)
+        grid_height = (
+            grid_start_y + grid_rows * (ICON_SIZE[1] + MIN_PADDING)
+            if grid_rows > 0
+            else grid_start_y
+        )
 
     priority_col_widths = []
     max_priority_height = 0
@@ -806,6 +847,7 @@ def create_master_spec_image(
     spec_data: dict,
     layout_mode: Literal["stacked", "side_by_side"] = "stacked",
     notes_style: Literal["footer", "fill_shortest"] = "footer",
+    grid_direction: Literal["horizontal", "vertical"] = "horizontal",
 ) -> Image.Image:
     phases = spec_data.get("phases", [])
     build_info = spec_data.get("build_info", {})
@@ -817,7 +859,8 @@ def create_master_spec_image(
         return Image.new("RGB", (450, 200), BG_COLOR)
 
     phase_cards = [
-        render_phase_card(phase, faction=faction) for phase in phases
+        render_phase_card(phase, faction=faction, grid_direction=grid_direction)
+        for phase in phases
     ]
     font_main_header = get_font("arialbd.ttf", 24)
     header_height = 60 if spec_title else 0
@@ -1595,33 +1638,49 @@ def generate_mirror_spec(spec_data: dict, mapping_data: dict) -> dict:
         normalize_key(k): v.title() for k, v in active_map.items()
     }
 
-    # Helper function to find & replace terms regardless of spaces, hyphens, or CamelCase
+    # Build a single longest-first word-boundary regex to prevent partial-word
+    # corruption and chained double-translations across the full ability map.
+    replacement_lookup: dict[str, str] = {}
+    for old_term, new_term in active_map.items():
+        if normalize_key(old_term) == normalize_key(new_term):
+            continue
+
+        clean_new_words = [
+            w.title() for w in new_term.replace("_", " ").split()
+        ]
+        old_words = old_term.replace("_", " ").strip().split()
+        if not old_words:
+            continue
+
+        variations = [
+            (" ".join(old_words), " ".join(clean_new_words)),  # Spaced
+            ("".join(old_words), "".join(clean_new_words)),  # CamelCase
+            ("_".join(old_words), "_".join(clean_new_words)),  # Snake_case
+            ("-".join(old_words), "-".join(clean_new_words)),  # Hyphenated
+        ]
+        for old_var, new_var in variations:
+            if old_var:
+                replacement_lookup.setdefault(old_var.lower(), new_var)
+
+    if replacement_lookup:
+        sorted_patterns = sorted(
+            replacement_lookup.keys(), key=len, reverse=True
+        )
+        combined_regex = re.compile(
+            r"(?<![a-zA-Z0-9])("
+            + "|".join(re.escape(p) for p in sorted_patterns)
+            + r")(?![a-zA-Z0-9])",
+            re.IGNORECASE,
+        )
+    else:
+        combined_regex = None
+
     def translate_text(text: str) -> str:
-        if not text:
+        if not text or combined_regex is None:
             return text
-        translated = text
-
-        for old_term, new_term in active_map.items():
-            clean_new_words = [
-                w.title() for w in new_term.replace("_", " ").split()
-            ]
-
-            old_base = old_term.replace("_", " ").strip()
-            old_words = old_base.split()
-
-            variations = [
-                (" ".join(old_words), " ".join(clean_new_words)),  # Spaced
-                ("".join(old_words), "".join(clean_new_words)),  # CamelCase
-                ("_".join(old_words), "_".join(clean_new_words)),  # Snake_case
-                ("-".join(old_words), "-".join(clean_new_words)),  # Hyphenated
-            ]
-
-            for old_var, new_var in variations:
-                if old_var:
-                    pattern = re.compile(re.escape(old_var), re.IGNORECASE)
-                    translated = pattern.sub(new_var, translated)
-
-        return translated
+        return combined_regex.sub(
+            lambda m: replacement_lookup[m.group(0).lower()], text
+        )
 
     # 3. Translate Build & Loadout Info (Tactical, Implants, Tree Choices)
     build_info = mirror_spec.get("build_info", {})
