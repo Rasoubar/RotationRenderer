@@ -710,7 +710,8 @@
     </div>
     <div class="preview-toolbar">
       <button id="btnLayoutStacked" class="small active-toggle">Stacked</button>
-      <button id="btnLayoutSide" class="small" title="Side-by-side column layout (Zhorrua style)">Zhorrua</button>
+      <button id="btnLayoutSide" class="small">Side-by-Side</button>
+      <button id="btnLayoutZhorrua" class="small" title="Compact numbered vertical columns with dividers, inline off-GCDs & right-side notes">Zhorrua</button>
       <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
       <button id="btnDirHorizontal" class="small active-toggle" title="Default row direction: left-to-right">Horiz</button>
       <button id="btnDirVertical" class="small" title="Default row direction: vertical columns">Vert</button>
@@ -722,7 +723,7 @@
       <button id="btnBadgeText" class="small" title="Render text tokens like Filler as plain text">Badges: Text</button>
       <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
       <button id="btnNotesFooter" class="small active-toggle">Footer Notes</button>
-      <button id="btnNotesFill" class="small" title="Place notes under the rightmost column (Zhorrua style)">Right Col</button>
+      <button id="btnNotesFill" class="small" title="Shortest column in Side-by-Side, or right column in Zhorrua">Shortest Col</button>
       <button id="btnDividers" class="small active-toggle" title="Draw vertical divider lines between columns">Dividers</button>
       <span style="flex:1;"></span>
       <button id="btnToggleZoom" class="small">Fit / 100%</button>
@@ -1521,12 +1522,18 @@ function renderNotesCardCanvas(notes, targetWidth = 340, loadedImgs, faction) {
   return c;
 }
 
-function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, compact = false) {
+function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, compact = false, defaultVerticalList = false) {
   const gridData = phase.grid_data || [];
   const prioSections = phase.priority_sections || [];
   const gridTitle = (phase.grid_title || "").trim();
   const phaseName = (phase.phase_name || "").trim();
-  const mode = phase.display_mode || (globalGridDirection === "vertical" ? "grid_v" : "grid_h");
+  const mode =
+    phase.display_mode ||
+    (defaultVerticalList
+      ? "vertical_list"
+      : globalGridDirection === "vertical"
+        ? "grid_v"
+        : "grid_h");
 
   const font = makeFont(16, false);
   const fontLarge = makeFont(18, true);
@@ -1709,11 +1716,11 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
     ctx.fillText(gridTitle, CFG.MIN_PADDING, bannerH + CFG.MIN_PADDING);
   }
 
-  // Draw thin vertical lines between vertical rows/columns within this phase
-  if (innerDividers.length > 0) {
+  // Draw thin vertical lines between vertical rows/columns within this phase (vertical modes only)
+  if ((mode === "vertical_list" || mode === "grid_v") && innerDividers.length > 0) {
     ctx.save();
-    ctx.strokeStyle = "#8c96a4";
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#525a66";
+    ctx.lineWidth = 1.25;
     for (const d of innerDividers) {
       ctx.beginPath();
       ctx.moveTo(Math.round(d.x) + 0.5, d.y1);
@@ -1821,9 +1828,10 @@ async function renderMasterChartToCanvas(canvas) {
     return;
   }
 
-  const isSideBySide = state.layoutMode === "side_by_side";
+  const isZhorrua = state.layoutMode === "zhorrua";
+  const isMultiCol = state.layoutMode === "side_by_side" || isZhorrua;
   const phaseCards = phases.map(p =>
-    renderPhaseCardCanvas(p, faction, state.gridDirection, loadedImgs, isSideBySide)
+    renderPhaseCardCanvas(p, faction, state.gridDirection, loadedImgs, isZhorrua, isZhorrua)
   );
   const headerH = specTitle ? 60 : 0;
   const hasBuild = Boolean((buildInfo.tactical || "").trim() || (buildInfo.implants || []).length || (buildInfo.tree_choices || []).length);
@@ -1841,7 +1849,7 @@ async function renderMasterChartToCanvas(canvas) {
     ctx.textBaseline = "top";
   };
 
-  if (!isSideBySide) {
+  if (!isMultiCol) {
     const totalW = Math.max(520, ...phaseCards.map(c => c.width));
     const buildBanner = hasBuild ? renderBuildBannerCanvas(buildInfo, totalW) : null;
     const notesBanner = notes.length ? renderNotesBannerCanvas(notes, totalW, loadedImgs, faction) : null;
@@ -1901,11 +1909,17 @@ async function renderMasterChartToCanvas(canvas) {
     };
 
     if (notes.length && state.notesStyle === "fill_shortest") {
-      // Place notes directly under the rightmost column (Zhorrua style)
-      const targetIdx = allCols.length - 1;
-      const notesW = Math.max(allCols[targetIdx].width, 320);
+      // Zhorrua places notes under the rightmost column; Side-by-Side places under the shortest column
+      let targetIdx = allCols.length - 1;
+      if (!isZhorrua) {
+        targetIdx = 0;
+        for (let i = 1; i < allCols.length; i++) {
+          if (allCols[i].height < allCols[targetIdx].height) targetIdx = i;
+        }
+      }
+      const notesW = Math.max(allCols[targetIdx].width, isZhorrua ? 320 : 240);
       const notesCard = renderNotesCardCanvas(notes, notesW, loadedImgs, faction);
-      const rightExtraW = Math.max(0, notesW - allCols[targetIdx].width);
+      const rightExtraW = targetIdx === allCols.length - 1 ? Math.max(0, notesW - allCols[targetIdx].width) : 0;
       const finalW = totalW + rightExtraW;
       const maxColH = Math.max(
         ...allCols.map((c, i) => c.height + (i === targetIdx ? notesCard.height + 12 : 0))
@@ -2945,18 +2959,41 @@ document.getElementById("btnAddNote").addEventListener("click", () => {
   renderNotesSection();
 });
 
+function syncToolbarActiveStates() {
+  document.getElementById("btnLayoutStacked").classList.toggle("active-toggle", state.layoutMode === "stacked");
+  document.getElementById("btnLayoutSide").classList.toggle("active-toggle", state.layoutMode === "side_by_side");
+  document.getElementById("btnLayoutZhorrua").classList.toggle("active-toggle", state.layoutMode === "zhorrua");
+  document.getElementById("btnDirHorizontal").classList.toggle("active-toggle", state.gridDirection === "horizontal");
+  document.getElementById("btnDirVertical").classList.toggle("active-toggle", state.gridDirection === "vertical");
+  document.getElementById("btnOgCorner").classList.toggle("active-toggle", state.offGcdStyle === "corner");
+  document.getElementById("btnOgInline").classList.toggle("active-toggle", state.offGcdStyle === "inline");
+  document.getElementById("btnBadgeBox").classList.toggle("active-toggle", state.badgeStyle === "box");
+  document.getElementById("btnBadgeText").classList.toggle("active-toggle", state.badgeStyle === "text");
+  document.getElementById("btnNotesFooter").classList.toggle("active-toggle", state.notesStyle === "footer");
+  document.getElementById("btnNotesFill").classList.toggle("active-toggle", state.notesStyle === "fill_shortest");
+  document.getElementById("btnDividers").classList.toggle("active-toggle", state.showDividers);
+}
+
 // Preview toolbar toggles
 document.getElementById("btnLayoutStacked").addEventListener("click", () => {
   state.layoutMode = "stacked";
-  document.getElementById("btnLayoutStacked").classList.add("active-toggle");
-  document.getElementById("btnLayoutSide").classList.remove("active-toggle");
+  syncToolbarActiveStates();
   schedulePreviewRender();
 });
 
 document.getElementById("btnLayoutSide").addEventListener("click", () => {
   state.layoutMode = "side_by_side";
-  document.getElementById("btnLayoutSide").classList.add("active-toggle");
-  document.getElementById("btnLayoutStacked").classList.remove("active-toggle");
+  syncToolbarActiveStates();
+  schedulePreviewRender();
+});
+
+document.getElementById("btnLayoutZhorrua").addEventListener("click", () => {
+  state.layoutMode = "zhorrua";
+  state.offGcdStyle = "inline";
+  state.badgeStyle = "text";
+  state.notesStyle = "fill_shortest";
+  state.showDividers = true;
+  syncToolbarActiveStates();
   schedulePreviewRender();
 });
 
