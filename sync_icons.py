@@ -349,6 +349,8 @@ def build_game_catalog(
                 abilities: list[dict] = []
 
                 def add_ability_fqn(fqn: str, from_tree: bool = False) -> None:
+                    if not fqn or fqn.strip().lower().startswith("tal."):
+                        return
                     r = by_fqn.get(fqn)
                     if not r:
                         return

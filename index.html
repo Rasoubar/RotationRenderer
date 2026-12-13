@@ -348,6 +348,36 @@
     box-shadow: 0 0 0 1px var(--accent-bg);
   }
 
+  .rot-row.drag-over-row {
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.08);
+    box-shadow: 0 0 0 2px var(--green-bg);
+  }
+
+  .skill-cell.drag-over-cell {
+    border-color: var(--blue);
+    background: rgba(59, 130, 246, 0.22);
+    box-shadow: 0 0 0 2px var(--blue);
+    transform: scale(1.04);
+  }
+
+  .prio-box.drag-over-prio {
+    border-color: var(--green);
+    background: rgba(34, 197, 94, 0.08);
+  }
+
+  .ability-item[draggable="true"],
+  .placeholder-chip[draggable="true"],
+  .skill-cell[draggable="true"] {
+    cursor: grab;
+  }
+
+  .ability-item[draggable="true"]:active,
+  .placeholder-chip[draggable="true"]:active,
+  .skill-cell[draggable="true"]:active {
+    cursor: grabbing;
+  }
+
   .rot-row-header {
     display: flex;
     align-items: center;
@@ -591,10 +621,10 @@
       </div>
       <div class="placeholder-bar">
         <span class="muted-hint" style="font-size:11px;">Badges:</span>
-        <button class="placeholder-chip" data-badge="M">M</button>
-        <button class="placeholder-chip" data-badge="F">F</button>
-        <button class="placeholder-chip" data-badge="Filler">Filler</button>
-        <button class="placeholder-chip" data-badge="A">A</button>
+        <button class="placeholder-chip" draggable="true" data-badge="M">M</button>
+        <button class="placeholder-chip" draggable="true" data-badge="F">F</button>
+        <button class="placeholder-chip" draggable="true" data-badge="Filler">Filler</button>
+        <button class="placeholder-chip" draggable="true" data-badge="A">A</button>
         <button class="small" id="btnCustomBadge">+ Custom</button>
       </div>
     </div>
@@ -680,7 +710,7 @@
     </div>
     <div class="preview-toolbar">
       <button id="btnLayoutStacked" class="small active-toggle">Stacked</button>
-      <button id="btnLayoutSide" class="small">Side-by-Side</button>
+      <button id="btnLayoutSide" class="small" title="Side-by-side column layout (Zhorrua style)">Zhorrua</button>
       <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
       <button id="btnDirHorizontal" class="small active-toggle" title="Default row direction: left-to-right">Horiz</button>
       <button id="btnDirVertical" class="small" title="Default row direction: vertical columns">Vert</button>
@@ -692,8 +722,8 @@
       <button id="btnBadgeText" class="small" title="Render text tokens like Filler as plain text">Badges: Text</button>
       <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
       <button id="btnNotesFooter" class="small active-toggle">Footer Notes</button>
-      <button id="btnNotesFill" class="small">Shortest Col</button>
-      <button id="btnDividers" class="small active-toggle" title="Draw vertical divider lines between side-by-side columns">Dividers</button>
+      <button id="btnNotesFill" class="small" title="Place notes under the rightmost column (Zhorrua style)">Right Col</button>
+      <button id="btnDividers" class="small active-toggle" title="Draw vertical divider lines between columns">Dividers</button>
       <span style="flex:1;"></span>
       <button id="btnToggleZoom" class="small">Fit / 100%</button>
     </div>
@@ -1448,12 +1478,11 @@ function renderNotesBannerCanvas(notes, totalWidth, loadedImgs, faction) {
   return c;
 }
 
-function renderNotesCardCanvas(notes, targetWidth = 300, loadedImgs, faction) {
-  const fontTitle = makeFont(18, true);
+function renderNotesCardCanvas(notes, targetWidth = 340, loadedImgs, faction) {
   const fontReg = makeFont(14, false);
-  const iconSz = 20;
+  const iconSz = 22;
   const lineH = 26;
-  const maxTextW = Math.max(120, targetWidth - CFG.MIN_PADDING * 2 - 18);
+  const maxTextW = Math.max(180, targetWidth - CFG.MIN_PADDING * 2);
   const grouped = [];
 
   for (const note of notes) {
@@ -1463,7 +1492,8 @@ function renderNotesCardCanvas(notes, targetWidth = 300, loadedImgs, faction) {
   }
 
   const totalLines = grouped.reduce((acc, g) => acc + g.length, 0);
-  const cardH = Math.max(60 + totalLines * lineH + CFG.MIN_PADDING, 140);
+  const noteGaps = Math.max(0, grouped.length - 1) * 8;
+  const cardH = Math.max(24 + totalLines * lineH + noteGaps + CFG.MIN_PADDING, 80);
   const c = document.createElement("canvas");
   c.width = targetWidth;
   c.height = cardH;
@@ -1471,28 +1501,23 @@ function renderNotesCardCanvas(notes, targetWidth = 300, loadedImgs, faction) {
 
   ctx.fillStyle = CFG.BG_COLOR;
   ctx.fillRect(0, 0, targetWidth, cardH);
-  ctx.textBaseline = "top";
-  ctx.font = fontTitle; ctx.fillStyle = CFG.TEXT_COLOR;
-  ctx.fillText("NOTES & TIPS", CFG.MIN_PADDING, CFG.MIN_PADDING);
-  ctx.strokeStyle = "#b4b9c3";
-  ctx.lineWidth = 2;
+
+  // Clean thin horizontal divider line above notes (Zhorrua style)
+  ctx.strokeStyle = "#1e232d";
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(CFG.MIN_PADDING, 42); ctx.lineTo(targetWidth - CFG.MIN_PADDING, 42);
+  ctx.moveTo(CFG.MIN_PADDING, 6);
+  ctx.lineTo(Math.min(targetWidth - CFG.MIN_PADDING, CFG.MIN_PADDING + 180), 6);
   ctx.stroke();
 
-  let y = 55;
-  for (const lines of grouped) {
-    lines.forEach((lineAtoms, i) => {
-      if (i === 0) {
-        ctx.font = fontReg;
-        ctx.fillStyle = "#464b55";
-        ctx.textBaseline = "middle";
-        ctx.fillText("-", CFG.MIN_PADDING, y + lineH / 2);
-      }
-      drawWrappedRichAtoms(ctx, lineAtoms, CFG.MIN_PADDING + 14, y, fontReg, "#323741", loadedImgs, faction, iconSz, lineH);
+  let y = 18;
+  grouped.forEach((lines, gIdx) => {
+    lines.forEach(lineAtoms => {
+      drawWrappedRichAtoms(ctx, lineAtoms, CFG.MIN_PADDING, y, fontReg, "#1e232d", loadedImgs, faction, iconSz, lineH);
       y += lineH;
     });
-  }
+    if (gIdx < grouped.length - 1) y += 8;
+  });
   return c;
 }
 
@@ -1518,18 +1543,20 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
   }
 
   const gridDrawOps = [];
+  const innerDividers = [];
   let gridHeight = gridStartY;
 
   if (mode === "vertical_list") {
     const stepIconSize = 54;
-    const stepGap = 12;
-    const numColW = 30;
+    const stepGap = 10;
+    const numColW = 34;
     const nonEmptyRows = gridData.filter(r => r && r.length > 0);
-    const colSpacing = 28;
+    const colSpacing = 26;
     let currColX = CFG.MIN_PADDING;
     let maxColBottom = gridStartY;
+    let runningStep = 1;
 
-    nonEmptyRows.forEach(row => {
+    nonEmptyRows.forEach((row, colIdx) => {
       let colMaxCellW = 0;
       row.forEach((cellKey, sIdx) => {
         const cw = measureSkillCell(cellKey, loadedImgs, faction, { iconSize: stepIconSize });
@@ -1537,16 +1564,22 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
         const y = gridStartY + sIdx * (stepIconSize + stepGap);
         gridDrawOps.push({
           type: "numbered_step",
-          numText: `${sIdx + 1}.`,
+          numText: `${runningStep}.`,
           cellKey,
-          numX: currColX,
+          numRightX: currColX + numColW - 6,
           cellX: currColX + numColW,
           y,
           iconSize: stepIconSize,
         });
+        runningStep += 1;
       });
       const colBottom = gridStartY + row.length * (stepIconSize + stepGap);
       if (colBottom > maxColBottom) maxColBottom = colBottom;
+
+      if (colIdx < nonEmptyRows.length - 1) {
+        const divX = currColX + numColW + colMaxCellW + colSpacing / 2;
+        innerDividers.push({ x: divX, y1: gridStartY, y2: colBottom - stepGap });
+      }
       currColX += numColW + colMaxCellW + colSpacing;
     });
 
@@ -1554,11 +1587,14 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
       const totalColsW = currColX - colSpacing - CFG.MIN_PADDING;
       if (totalColsW > maxGridW) maxGridW = totalColsW;
       gridHeight = maxColBottom;
+      // Extend inner thin dividers to full column height
+      for (const d of innerDividers) d.y2 = maxColBottom - stepGap;
     }
   } else if (mode === "grid_v") {
+    const colGapV = 22;
     let currColX = CFG.MIN_PADDING;
     let maxColLen = 0;
-    gridData.forEach(col => {
+    gridData.forEach((col, colIdx) => {
       let colMaxW = CFG.ICON_SIZE;
       col.forEach(cellKey => {
         const cw = measureSkillCell(cellKey, loadedImgs, faction);
@@ -1569,13 +1605,19 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
         gridDrawOps.push({ type: "cell", cellKey, x: currColX, y, iconSize: CFG.ICON_SIZE });
       });
       if (col.length > maxColLen) maxColLen = col.length;
-      currColX += colMaxW + CFG.MIN_PADDING;
+      if (colIdx < gridData.length - 1) {
+        innerDividers.push({ x: currColX + colMaxW + colGapV / 2, y1: gridStartY, y2: gridStartY });
+      }
+      currColX += colMaxW + colGapV;
     });
     if (gridData.length) {
-      const colsW = currColX - CFG.MIN_PADDING * 2;
+      const colsW = currColX - colGapV - CFG.MIN_PADDING;
       if (colsW > maxGridW) maxGridW = colsW;
     }
-    if (maxColLen > 0) gridHeight = gridStartY + maxColLen * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+    if (maxColLen > 0) {
+      gridHeight = gridStartY + maxColLen * (CFG.ICON_SIZE + CFG.MIN_PADDING);
+      for (const d of innerDividers) d.y2 = gridHeight - CFG.MIN_PADDING;
+    }
   } else {
     gridData.forEach((row, rIdx) => {
       let cx = CFG.MIN_PADDING;
@@ -1667,13 +1709,28 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
     ctx.fillText(gridTitle, CFG.MIN_PADDING, bannerH + CFG.MIN_PADDING);
   }
 
+  // Draw thin vertical lines between vertical rows/columns within this phase
+  if (innerDividers.length > 0) {
+    ctx.save();
+    ctx.strokeStyle = "#8c96a4";
+    ctx.lineWidth = 1;
+    for (const d of innerDividers) {
+      ctx.beginPath();
+      ctx.moveTo(Math.round(d.x) + 0.5, d.y1);
+      ctx.lineTo(Math.round(d.x) + 0.5, d.y2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   for (const op of gridDrawOps) {
     if (op.type === "numbered_step") {
       ctx.save();
       ctx.font = fontStepNum;
       ctx.fillStyle = CFG.TEXT_COLOR;
+      ctx.textAlign = "right";
       ctx.textBaseline = "middle";
-      ctx.fillText(op.numText, op.numX, op.y + op.iconSize / 2);
+      ctx.fillText(op.numText, op.numRightX, op.y + op.iconSize / 2);
       ctx.restore();
       drawSkillCellCanvas(ctx, op.cellKey, op.cellX, op.y, loadedImgs, faction, { iconSize: op.iconSize });
     } else {
@@ -1844,27 +1901,28 @@ async function renderMasterChartToCanvas(canvas) {
     };
 
     if (notes.length && state.notesStyle === "fill_shortest") {
-      let shortestIdx = 0;
-      for (let i = 1; i < allCols.length; i++) {
-        if (allCols[i].height < allCols[shortestIdx].height) shortestIdx = i;
-      }
-      const notesCard = renderNotesCardCanvas(notes, Math.max(allCols[shortestIdx].width, 240), loadedImgs, faction);
+      // Place notes directly under the rightmost column (Zhorrua style)
+      const targetIdx = allCols.length - 1;
+      const notesW = Math.max(allCols[targetIdx].width, 320);
+      const notesCard = renderNotesCardCanvas(notes, notesW, loadedImgs, faction);
+      const rightExtraW = Math.max(0, notesW - allCols[targetIdx].width);
+      const finalW = totalW + rightExtraW;
       const maxColH = Math.max(
-        ...allCols.map((c, i) => c.height + (i === shortestIdx ? notesCard.height + CFG.PHASE_GAP : 0))
+        ...allCols.map((c, i) => c.height + (i === targetIdx ? notesCard.height + 12 : 0))
       );
       const totalH = headerH + maxColH + CFG.MIN_PADDING * 2;
-      canvas.width = totalW;
+      canvas.width = finalW;
       canvas.height = totalH;
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = CFG.BG_COLOR;
-      ctx.fillRect(0, 0, totalW, totalH);
-      drawMainHeader(ctx, totalW);
+      ctx.fillRect(0, 0, finalW, totalH);
+      drawMainHeader(ctx, finalW);
 
       let x = CFG.MIN_PADDING;
       const y = headerH + CFG.MIN_PADDING;
       allCols.forEach((card, i) => {
         ctx.drawImage(card, x, y);
-        if (i === shortestIdx) ctx.drawImage(notesCard, x, y + card.height + CFG.PHASE_GAP);
+        if (i === targetIdx) ctx.drawImage(notesCard, x, y + card.height + 8);
         x += card.width + colGap;
       });
       drawColumnDividers(ctx, y);
@@ -2074,15 +2132,23 @@ function renderPalette() {
   for (const abl of filtered) {
     const btn = document.createElement("button");
     btn.className = "ability-item";
-    btn.title = `Click to add "${abl.name}"`;
+    btn.draggable = true;
+    btn.title = `Click to add "${abl.name}" — or drag onto a row (add) / cell (attach Off-GCD)`;
     btn.innerHTML = `
-      <img src="${abl.icon_url}" alt="" onerror="this.style.visibility='hidden'" />
+      <img src="${abl.icon_url}" alt="" draggable="false" onerror="this.style.visibility='hidden'" />
       <div class="ability-meta">
         <div class="ability-name">${escapeHtml(abl.name)}</div>
         ${abl.off_gcd ? '<span class="ability-tag">OFF-GCD</span>' : ""}
       </div>
     `;
     btn.addEventListener("click", () => handlePaletteClick(abl.key));
+    btn.addEventListener("dragstart", e => {
+      e.dataTransfer.effectAllowed = "copy";
+      e.dataTransfer.setData(
+        "application/json",
+        JSON.stringify({ source: "palette", skillKey: abl.key })
+      );
+    });
     grid.appendChild(btn);
   }
 }
@@ -2273,6 +2339,30 @@ function renderPhases() {
         renderPhases();
         renderTargetBanner();
       });
+      rowDiv.addEventListener("dragover", e => {
+        e.preventDefault();
+        rowDiv.classList.add("drag-over-row");
+      });
+      rowDiv.addEventListener("dragleave", () => {
+        rowDiv.classList.remove("drag-over-row");
+      });
+      rowDiv.addEventListener("drop", e => {
+        e.preventDefault();
+        rowDiv.classList.remove("drag-over-row");
+        let data;
+        try { data = JSON.parse(e.dataTransfer.getData("application/json")); } catch { return; }
+        if (!data) return;
+        if (data.source === "palette" && data.skillKey) {
+          phase.grid_data[rIdx].push(data.skillKey);
+          renderAll();
+        } else if (data.source === "cell") {
+          const srcRow = state.spec.phases[data.phaseIdx]?.grid_data?.[data.rowIdx];
+          if (!srcRow || srcRow[data.cellIdx] === undefined) return;
+          const [moved] = srcRow.splice(data.cellIdx, 1);
+          phase.grid_data[rIdx].push(moved);
+          renderAll();
+        }
+      });
 
       const rHeader = document.createElement("div");
       rHeader.className = "rot-row-header";
@@ -2314,7 +2404,60 @@ function renderPhases() {
 
         const cellEl = document.createElement("div");
         cellEl.className = "skill-cell" + (isOffTarget || isOrTarget ? " active-offgcd" : "");
+        cellEl.draggable = true;
+        cellEl.title = "Drag to move or drop another ability here to attach as Off-GCD";
         cellEl.addEventListener("click", e => e.stopPropagation());
+        cellEl.addEventListener("dragstart", e => {
+          e.stopPropagation();
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData(
+            "application/json",
+            JSON.stringify({ source: "cell", phaseIdx: pIdx, rowIdx: rIdx, cellIdx: cIdx, cellKey })
+          );
+        });
+        cellEl.addEventListener("dragover", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          cellEl.classList.add("drag-over-cell");
+        });
+        cellEl.addEventListener("dragleave", () => {
+          cellEl.classList.remove("drag-over-cell");
+        });
+        cellEl.addEventListener("drop", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          cellEl.classList.remove("drag-over-cell");
+          let data;
+          try { data = JSON.parse(e.dataTransfer.getData("application/json")); } catch { return; }
+          if (!data) return;
+
+          if (data.source === "palette" && data.skillKey) {
+            const pArr = row[cIdx].split("+");
+            if (pArr.length >= 6) {
+              showToast("Max 5 off-GCDs per cell");
+              return;
+            }
+            pArr.push(data.skillKey);
+            row[cIdx] = pArr.join("+");
+            renderAll();
+            showToast(`Attached ${prettyName(data.skillKey)} as Off-GCD`);
+          } else if (data.source === "cell") {
+            if (data.phaseIdx === pIdx && data.rowIdx === rIdx && data.cellIdx === cIdx) return;
+            const srcRow = state.spec.phases[data.phaseIdx]?.grid_data?.[data.rowIdx];
+            if (!srcRow || srcRow[data.cellIdx] === undefined) return;
+            const draggedMain = String(srcRow[data.cellIdx]).split("+")[0];
+            const pArr = row[cIdx].split("+");
+            if (pArr.length >= 6) {
+              showToast("Max 5 off-GCDs per cell");
+              return;
+            }
+            pArr.push(draggedMain);
+            row[cIdx] = pArr.join("+");
+            srcRow.splice(data.cellIdx, 1);
+            renderAll();
+            showToast(`Attached ${prettyName(draggedMain)} as Off-GCD`);
+          }
+        });
 
         const iconWrap = document.createElement("div");
         iconWrap.className = "cell-icon-wrap";
@@ -2432,6 +2575,23 @@ function renderPhases() {
         state.target = { type: "prio", phaseIdx: pIdx, prioIdx: prIdx };
         renderPhases();
         renderTargetBanner();
+      });
+      pBox.addEventListener("dragover", e => {
+        e.preventDefault();
+        pBox.classList.add("drag-over-prio");
+      });
+      pBox.addEventListener("dragleave", () => {
+        pBox.classList.remove("drag-over-prio");
+      });
+      pBox.addEventListener("drop", e => {
+        e.preventDefault();
+        pBox.classList.remove("drag-over-prio");
+        let data;
+        try { data = JSON.parse(e.dataTransfer.getData("application/json")); } catch { return; }
+        if (data && data.source === "palette" && data.skillKey) {
+          prio[1].push([`${prio[1].length + 1}.`, data.skillKey, ""]);
+          renderAll();
+        }
       });
 
       const pHead = document.createElement("div");
@@ -2693,6 +2853,13 @@ document.getElementById("btnClearOffGcd").addEventListener("click", () => {
 
 document.querySelectorAll(".placeholder-chip").forEach(btn => {
   btn.addEventListener("click", () => handlePaletteClick(btn.dataset.badge));
+  btn.addEventListener("dragstart", e => {
+    e.dataTransfer.effectAllowed = "copy";
+    e.dataTransfer.setData(
+      "application/json",
+      JSON.stringify({ source: "palette", skillKey: btn.dataset.badge })
+    );
+  });
 });
 
 document.getElementById("btnCustomBadge").addEventListener("click", () => {
