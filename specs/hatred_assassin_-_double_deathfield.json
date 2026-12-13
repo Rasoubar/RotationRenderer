@@ -1,0 +1,111 @@
+{
+    "spec_name": "Hatred Assassin - Double Deathfield",
+    "phases": [
+        {
+            "phase_name": "Opener",
+            "grid_title": "",
+            "grid_data": [
+                [
+                    "creeping_terror",
+                    "F",
+                    "eradicate",
+                    "death_field",
+                    "F",
+                    "F",
+                    "discharge",
+                    "F"
+                ]
+            ],
+            "priority_sections": []
+        },
+        {
+            "phase_name": "Main Rotation",
+            "grid_title": "",
+            "grid_data": [
+                [
+                    "eradicate",
+                    "F",
+                    "death_field",
+                    "F",
+                    "creeping_terror",
+                    "F"
+                ],
+                [
+                    "eradicate",
+                    "F",
+                    "death_field",
+                    "F",
+                    "discharge",
+                    "F"
+                ]
+            ],
+            "priority_sections": [
+                [
+                    "F Priority (Pre-Execute)",
+                    [
+                        [
+                            "1",
+                            "Leeching_Strike",
+                            "With 3 dots on the target"
+                        ],
+                        [
+                            "2",
+                            "Assassinate",
+                            ""
+                        ],
+                        [
+                            "3",
+                            "Thrash",
+                            ""
+                        ]
+                    ]
+                ],
+                [
+                    "F Priority (Execute / Sub 30)",
+                    [
+                        [
+                            "1",
+                            "Assassinate",
+                            ""
+                        ],
+                        [
+                            "2",
+                            "Leeching_Strike",
+                            ""
+                        ],
+                        [
+                            "3",
+                            "Thrash",
+                            ""
+                        ]
+                    ]
+                ]
+            ]
+        }
+    ],
+    "build_info": {
+        "tactical": "Two Time Trouble",
+        "implants": [
+            "Force Training",
+            "Berseker's Package"
+        ],
+        "tree_choices": [
+            {
+                "level": 23,
+                "name": "Deadly Fields"
+            },
+            {
+                "level": 39,
+                "name": "Befall"
+            },
+            {
+                "level": 43,
+                "name": "Hungering Force"
+            }
+        ]
+    },
+    "notes": [
+        "Use Recklessness on cooldown."
+    ],
+    "faction": "imp"
+}

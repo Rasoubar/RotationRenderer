@@ -1,0 +1,99 @@
+{
+    "spec_name": "Hatred Assassing - Hungering Force",
+    "phases": [
+        {
+            "phase_name": "Normal Rotation",
+            "grid_title": "",
+            "grid_data": [
+                [
+                    "Eradicate",
+                    "Creeping_Terror",
+                    "Discharge",
+                    "M",
+                    "Death_Field",
+                    "M"
+                ],
+                [
+                    "Eradicate",
+                    "M",
+                    "M",
+                    "M",
+                    "M",
+                    "M"
+                ]
+            ],
+            "priority_sections": [
+                [
+                    "M Priority",
+                    [
+                        [
+                            "1",
+                            "Leeching_Strike",
+                            ""
+                        ],
+                        [
+                            "2",
+                            "Assassinate",
+                            ""
+                        ],
+                        [
+                            "3",
+                            "Thrash",
+                            ""
+                        ]
+                    ]
+                ]
+            ]
+        },
+        {
+            "phase_name": "Execute Phase (Sub 30)",
+            "grid_title": "",
+            "grid_data": [
+                [
+                    "Eradicate",
+                    "Creeping_Terror",
+                    "Discharge",
+                    "Assassinate",
+                    "Death_Field",
+                    "Thrash"
+                ],
+                [
+                    "Eradicate",
+                    "Assassinate",
+                    "Leeching_Strike",
+                    "Thrash",
+                    "Thrash",
+                    "Assassinate"
+                ]
+            ],
+            "priority_sections": []
+        }
+    ],
+    "build_info": {
+        "tactical": "Two Time Trouble",
+        "implants": [
+            "Force Training",
+            "Berserker's Package"
+        ],
+        "tree_choices": [
+            {
+                "level": 23,
+                "name": "Pervasive Death"
+            },
+            {
+                "level": 39,
+                "name": "Befall"
+            },
+            {
+                "level": 43,
+                "name": "Hungering Force"
+            }
+        ]
+    },
+    "notes": [
+        "Lacerate spreads your dots. In addition, it deals half the damage of Thrash per target.",
+        "If you don't want to take Berserker's Package, go for Stimulated Package.",
+        "Use Recklessness on cooldown"
+    ],
+    "faction": "imp"
+}

@@ -1,0 +1,99 @@
+{
+    "spec_name": "Serenity Shadow - Longing Force",
+    "phases": [
+        {
+            "phase_name": "Normal Rotation",
+            "grid_title": "",
+            "grid_data": [
+                [
+                    "Squelch",
+                    "Sever_Force",
+                    "Force_breach",
+                    "M",
+                    "Force_in_Balance",
+                    "M"
+                ],
+                [
+                    "Squelch",
+                    "M",
+                    "M",
+                    "M",
+                    "M",
+                    "M"
+                ]
+            ],
+            "priority_sections": [
+                [
+                    "M Priority",
+                    [
+                        [
+                            "1",
+                            "Serenity_Strike",
+                            ""
+                        ],
+                        [
+                            "2",
+                            "Spinning_Strike",
+                            ""
+                        ],
+                        [
+                            "3",
+                            "Double_Strike",
+                            ""
+                        ]
+                    ]
+                ]
+            ]
+        },
+        {
+            "phase_name": "Execute Phase (Sub 30)",
+            "grid_title": "",
+            "grid_data": [
+                [
+                    "Squelch",
+                    "Sever_Force",
+                    "Force_breach",
+                    "Spinning_Strike",
+                    "Force_in_Balance",
+                    "Double_Strike"
+                ],
+                [
+                    "Squelch",
+                    "Spinning_Strike",
+                    "Serenity_Strike",
+                    "Double_Strike",
+                    "Double_Strike",
+                    "Spinning_Strike"
+                ]
+            ],
+            "priority_sections": []
+        }
+    ],
+    "build_info": {
+        "tactical": "Two Time Trouble",
+        "implants": [
+            "Force Training",
+            "Berserker's Package"
+        ],
+        "tree_choices": [
+            {
+                "level": 23,
+                "name": "Pervasive Balance"
+            },
+            {
+                "level": 39,
+                "name": "Ensue"
+            },
+            {
+                "level": 43,
+                "name": "Longing Force"
+            }
+        ]
+    },
+    "notes": [
+        "Whirling Blow spreads your dots. In addition, it deals half the damage of Double Strike per target.",
+        "If you don't want to take Berserker's Package, go for Stimulated Package.",
+        "Use Force Potency on cooldown"
+    ],
+    "faction": "pub"
+}
