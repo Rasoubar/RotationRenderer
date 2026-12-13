@@ -1719,13 +1719,10 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
   // Draw thin vertical lines between vertical rows/columns within this phase (vertical modes only)
   if ((mode === "vertical_list" || mode === "grid_v") && innerDividers.length > 0) {
     ctx.save();
-    ctx.strokeStyle = "#525a66";
-    ctx.lineWidth = 1.25;
+    ctx.fillStyle = "#7a8290";
     for (const d of innerDividers) {
-      ctx.beginPath();
-      ctx.moveTo(Math.round(d.x) + 0.5, d.y1);
-      ctx.lineTo(Math.round(d.x) + 0.5, d.y2);
-      ctx.stroke();
+      const ix = Math.round(d.x);
+      ctx.fillRect(ix, Math.round(d.y1), 2, Math.round(d.y2 - d.y1));
     }
     ctx.restore();
   }
@@ -1893,16 +1890,12 @@ async function renderMasterChartToCanvas(canvas) {
     const drawColumnDividers = (ctx, topY) => {
       if (!state.showDividers || allCols.length < 2) return;
       ctx.save();
-      ctx.strokeStyle = "#1e232d";
-      ctx.lineWidth = 2;
+      ctx.fillStyle = "#111827";
       let dx = CFG.MIN_PADDING;
       for (let i = 0; i < allCols.length - 1; i++) {
         dx += allCols[i].width + colGap / 2;
         const divH = Math.max(allCols[i].height, allCols[i + 1].height) - CFG.MIN_PADDING;
-        ctx.beginPath();
-        ctx.moveTo(dx, topY + 8);
-        ctx.lineTo(dx, topY + divH);
-        ctx.stroke();
+        ctx.fillRect(Math.round(dx) - 1, Math.round(topY + 8), 3, Math.round(divH - 8));
         dx += colGap / 2;
       }
       ctx.restore();
