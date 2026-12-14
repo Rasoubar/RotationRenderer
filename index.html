@@ -611,7 +611,27 @@
 
   .prio-box.active-target { border-color: var(--accent); }
 
-  .prio-item-row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .prio-item-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 4px 5px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: grab;
+  }
+  .prio-item-row:active { cursor: grabbing; }
+  .prio-item-row.drag-over-prio-item {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+  }
+  .prio-drag-handle {
+    color: var(--text-muted);
+    font-size: 13px;
+    user-select: none;
+    padding: 0 2px;
+  }
   .prio-item-row input.lbl-in { width: 38px; text-align: center; padding: 4px; }
   .prio-item-row img { width: 28px; height: 28px; border-radius: 5px; flex-shrink: 0; }
 
@@ -1012,11 +1032,6 @@
         <option value="">-- Select Class / Discipline --</option>
       </select>
       <input type="text" id="abilitySearch" placeholder="Filter abilities..." />
-      <div class="seg-control">
-        <button id="btnPalAll" class="active-toggle">All</button>
-        <button id="btnPalGcd">Abilities</button>
-        <button id="btnPalOffGcd">Off-GCDs</button>
-      </div>
       <div class="target-banner" id="targetBanner">
         <span id="targetText">Select a row to add abilities</span>
         <button id="btnClearOffGcd" class="small" style="display:none;">Done</button>
@@ -2892,16 +2907,11 @@ function renderPalette() {
     return;
   }
 
-  const filtered = disc.abilities.filter(a => {
-    if (query && !a.name.toLowerCase().includes(query)) return false;
-    if (state.paletteFilter === "gcd" && a.off_gcd) return false;
-    if (state.paletteFilter === "offgcd" && !a.off_gcd) return false;
-    return true;
-  });
+  const filtered = disc.abilities.filter(a => !query || a.name.toLowerCase().includes(query));
   document.getElementById("paletteCount").textContent = `${filtered.length} abilities`;
 
   // Placeholders / Fillers at the top of the ability grid
-  if (state.paletteFilter === "all") {
+  {
     const fillers = [
       { badge: "M", short: "M", label: "M" },
       { badge: "F", short: "F", label: "F" },
@@ -3465,7 +3475,39 @@ function renderPhases() {
       (prio[1] || []).forEach((item, iIdx) => {
         const iRow = document.createElement("div");
         iRow.className = "prio-item-row";
+        iRow.draggable = true;
         iRow.addEventListener("click", e => e.stopPropagation());
+        iRow.addEventListener("dragstart", e => {
+          e.stopPropagation();
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData(
+            "application/json",
+            JSON.stringify({ source: "prio_item", phaseIdx: pIdx, prioIdx: prIdx, itemIdx: iIdx })
+          );
+        });
+        iRow.addEventListener("dragover", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          iRow.classList.add("drag-over-prio-item");
+        });
+        iRow.addEventListener("dragleave", () => {
+          iRow.classList.remove("drag-over-prio-item");
+        });
+        iRow.addEventListener("drop", e => {
+          e.preventDefault();
+          e.stopPropagation();
+          iRow.classList.remove("drag-over-prio-item");
+          let data;
+          try { data = JSON.parse(e.dataTransfer.getData("application/json")); } catch { return; }
+          if (!data || data.source !== "prio_item") return;
+          if (data.phaseIdx === pIdx && data.prioIdx === prIdx && data.itemIdx === iIdx) return;
+          const srcItems = state.spec.phases[data.phaseIdx]?.priority_sections?.[data.prioIdx]?.[1];
+          if (!srcItems || srcItems[data.itemIdx] === undefined) return;
+          pushHistory();
+          const [moved] = srcItems.splice(data.itemIdx, 1);
+          prio[1].splice(iIdx, 0, moved);
+          renderAll();
+        });
         const hasSkill = Boolean((item[1] || "").trim());
         const icoUrl = hasSkill ? resolveIconUrl(item[1].split("+")[0].split("/")[0], state.spec.faction) : "";
         const isIconTarget =
@@ -3474,6 +3516,7 @@ function renderPhases() {
           state.target.prioIdx === prIdx &&
           state.target.itemIdx === iIdx;
         iRow.innerHTML = `
+          <span class="prio-drag-handle" title="Drag to reorder">&#8942;&#8942;</span>
           <input type="text" class="lbl-in" value="${escapeAttr(item[0] || "")}" title="Label (e.g. 1., 2., 3.)" />
           ${hasSkill ? `<img src="${icoUrl}" alt="" onerror="this.style.visibility='hidden'" /><span style="min-width:95px; font-weight:600;">${escapeHtml(prettyName(item[1]))}</span>` : ""}
           <input type="text" class="note-in" value="${escapeAttr(item[2] || "")}" placeholder="${hasSkill ? "Note (supports {Ability} icons)" : "Text rule (supports {Ability} icons)"}" style="flex:1;" />
@@ -3833,18 +3876,6 @@ document.getElementById("btnClearAll").addEventListener("click", () => {
 document.getElementById("tabBtnRotation").addEventListener("click", () => setActiveTab("rotation"));
 document.getElementById("tabBtnBuild").addEventListener("click", () => setActiveTab("build"));
 document.getElementById("tabBtnNotes").addEventListener("click", () => setActiveTab("notes"));
-
-// Palette Filter Pills
-function setPaletteFilter(mode) {
-  state.paletteFilter = mode;
-  document.getElementById("btnPalAll").classList.toggle("active-toggle", mode === "all");
-  document.getElementById("btnPalGcd").classList.toggle("active-toggle", mode === "gcd");
-  document.getElementById("btnPalOffGcd").classList.toggle("active-toggle", mode === "offgcd");
-  renderPalette();
-}
-document.getElementById("btnPalAll").addEventListener("click", () => setPaletteFilter("all"));
-document.getElementById("btnPalGcd").addEventListener("click", () => setPaletteFilter("gcd"));
-document.getElementById("btnPalOffGcd").addEventListener("click", () => setPaletteFilter("offgcd"));
 
 // Undo / Redo Buttons
 document.getElementById("btnUndo").addEventListener("click", performUndo);
