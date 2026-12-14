@@ -277,25 +277,32 @@
   }
 
   .placeholder-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
   }
 
-  .placeholder-chip {
-    background: #eef2f7;
-    color: #111827;
-    border: 1px solid #94a3b8;
-    font-weight: 700;
-    font-size: 11.5px;
-    padding: 3px 8px;
+  .filler-mini-icon {
+    width: 30px;
+    height: 30px;
     border-radius: 5px;
+    flex-shrink: 0;
+    background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 3px, #e2e8f0 3px, #e2e8f0 6px);
+    border: 1px solid #64748b;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 11px;
+    line-height: 1;
   }
 
-  .placeholder-chip:hover {
-    background: #fff;
-    border-color: var(--accent);
+  .filler-mini-icon.custom {
+    background: var(--bg-input);
+    border: 1px dashed var(--accent);
+    color: #fdba74;
+    font-size: 15px;
   }
 
   .ability-grid {
@@ -1015,14 +1022,24 @@
         <button id="btnClearOffGcd" class="small" style="display:none;">Done</button>
       </div>
       <div class="placeholder-bar">
-        <span class="muted-hint" style="font-size:11px;">Fillers:</span>
-        <button class="placeholder-chip" draggable="true" data-badge="M">M</button>
-        <button class="placeholder-chip" draggable="true" data-badge="F">F</button>
-        <button class="placeholder-chip" draggable="true" data-badge="Filler">Filler</button>
-        <button class="placeholder-chip" draggable="true" data-badge="A">A</button>
-        <button class="small" id="btnCustomBadge">+ Custom</button>
+        <button class="ability-item placeholder-chip" draggable="true" data-badge="M" title="Click or drag to add M placeholder">
+          <span class="filler-mini-icon">M</span>
+          <div class="ability-meta"><div class="ability-name">M (Melee)</div></div>
+        </button>
+        <button class="ability-item placeholder-chip" draggable="true" data-badge="F" title="Click or drag to add F placeholder">
+          <span class="filler-mini-icon">F</span>
+          <div class="ability-meta"><div class="ability-name">F (Force)</div></div>
+        </button>
+        <button class="ability-item placeholder-chip" draggable="true" data-badge="Filler" title="Click or drag to add Filler">
+          <span class="filler-mini-icon" style="font-size:9px;">Fill</span>
+          <div class="ability-meta"><div class="ability-name">Filler</div></div>
+        </button>
+        <button class="ability-item" id="btnCustomBadge" title="Create a custom placeholder badge">
+          <span class="filler-mini-icon custom">+</span>
+          <div class="ability-meta"><div class="ability-name">Custom...</div></div>
+        </button>
       </div>
-      <div class="palette-hint">Click to add &bull; Drag onto a cell for Off-GCD</div>
+      <div class="palette-hint">Click to add &bull; Drag onto cell for Off-GCD &bull; Drag cells to reorder</div>
     </div>
     <div class="panel-body">
       <div id="abilityGrid" class="ability-grid"></div>
@@ -3324,21 +3341,7 @@ function renderPhases() {
         acts.innerHTML = `
           <button class="btn-offgcd" title="Attach off-GCD ability">+OG</button>
           <button class="btn-or" title="Attach '/ OR' alternative ability">/OR</button>
-          <button class="btn-left" title="Move left">&larr;</button>
-          <button class="btn-right" title="Move right">&rarr;</button>
         `;
-        acts.querySelector(".btn-left").addEventListener("click", () => {
-          if (cIdx > 0) {
-            [row[cIdx - 1], row[cIdx]] = [row[cIdx], row[cIdx - 1]];
-            renderAll();
-          }
-        });
-        acts.querySelector(".btn-right").addEventListener("click", () => {
-          if (cIdx < row.length - 1) {
-            [row[cIdx + 1], row[cIdx]] = [row[cIdx], row[cIdx + 1]];
-            renderAll();
-          }
-        });
         acts.querySelector(".btn-offgcd").addEventListener("click", () => {
           state.target = isOffTarget
             ? { type: "row", phaseIdx: pIdx, rowIdx: rIdx }
