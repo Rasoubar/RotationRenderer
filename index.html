@@ -3351,7 +3351,9 @@ function renderPhases() {
         <button class="small btn-add-text-rule" title="Add text-only rule (supports {Ability} icons)">+ Text Rule</button>
         <button class="small danger btn-del-prio">&times;</button>
       `;
-      pHead.querySelector(".prio-title-in").addEventListener("input", e => {
+      const prioTitleIn = pHead.querySelector(".prio-title-in");
+      prioTitleIn.addEventListener("click", e => e.stopPropagation());
+      prioTitleIn.addEventListener("input", e => {
         prio[0] = e.target.value;
         renderTargetBanner();
         schedulePreviewRender();
