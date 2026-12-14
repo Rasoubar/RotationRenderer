@@ -4428,28 +4428,18 @@ document.getElementById("importFileInput").addEventListener("change", async e =>
 });
 
 document.getElementById("btnMirror").addEventListener("click", () => {
+  pushHistory();
   state.spec = generateMirrorSpec(state.spec, state.abilityMap);
   const curr = getCurrentDiscipline();
   if (curr) {
     const targetFac = state.spec.faction;
-    const mirrorPairs = {
-      assassin: "shadow", shadow: "assassin",
-      sorcerer: "sage", sage: "sorcerer",
-      juggernaut: "guardian", guardian: "juggernaut",
-      marauder: "sentinel", sentinel: "marauder",
-      operative: "scoundrel", scoundrel: "operative",
-      sniper: "gunslinger", gunslinger: "sniper",
-      mercenary: "commando", commando: "mercenary",
-      powertech: "specialist", specialist: "powertech",
-    };
-    const mirrorClass = mirrorPairs[curr.class_key];
+    const mirrorClass = CLASS_MIRROR_PAIRS[curr.class_key];
     const candidates = state.catalog.disciplines.filter(d => d.faction === targetFac && d.class_key === mirrorClass);
     if (candidates.length) {
       const sameStyle = state.catalog.disciplines.filter(d => d.class_key === curr.class_key);
       const idx = sameStyle.findIndex(d => d.id === curr.id);
       const picked = candidates[idx] || candidates[0];
-      state.selectedDisciplineId = picked.id;
-      document.getElementById("disciplineSelect").value = picked.id;
+      setDisciplineById(picked.id);
     }
   }
   renderAll();
