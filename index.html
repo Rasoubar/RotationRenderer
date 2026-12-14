@@ -2007,7 +2007,11 @@ function renderNotesCardCanvas(notes, targetWidth = 320, loadedImgs, faction, he
   return c;
 }
 
-function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, compact = false, defaultVerticalList = false) {
+function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, compact = false, defaultVerticalList = false, styleOverrides = {}) {
+  const cellOptsBase = {
+    offGcdStyle: styleOverrides.offGcdStyle || state.offGcdStyle,
+    badgeStyle: styleOverrides.badgeStyle || state.badgeStyle,
+  };
   const gridData = phase.grid_data || [];
   const prioSections = phase.priority_sections || [];
   const gridTitle = (phase.grid_title || "").trim();
@@ -2051,7 +2055,7 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
     nonEmptyRows.forEach((row, colIdx) => {
       let colMaxCellW = 0;
       row.forEach((cellKey, sIdx) => {
-        const cw = measureSkillCell(cellKey, loadedImgs, faction, { iconSize: stepIconSize });
+        const cw = measureSkillCell(cellKey, loadedImgs, faction, { ...cellOptsBase, iconSize: stepIconSize });
         if (cw > colMaxCellW) colMaxCellW = cw;
         const y = gridStartY + sIdx * (stepIconSize + stepGap);
         gridDrawOps.push({
@@ -2089,7 +2093,7 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
     gridData.forEach((col, colIdx) => {
       let colMaxW = CFG.ICON_SIZE;
       col.forEach(cellKey => {
-        const cw = measureSkillCell(cellKey, loadedImgs, faction);
+        const cw = measureSkillCell(cellKey, loadedImgs, faction, cellOptsBase);
         if (cw > colMaxW) colMaxW = cw;
       });
       col.forEach((cellKey, rIdx) => {
@@ -2115,7 +2119,7 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
       let cx = CFG.MIN_PADDING;
       const y = gridStartY + rIdx * (CFG.ICON_SIZE + CFG.MIN_PADDING);
       row.forEach(cellKey => {
-        const cw = measureSkillCell(cellKey, loadedImgs, faction);
+        const cw = measureSkillCell(cellKey, loadedImgs, faction, cellOptsBase);
         gridDrawOps.push({ type: "cell", cellKey, x: cx, y, iconSize: CFG.ICON_SIZE });
         cx += cw + CFG.MIN_PADDING;
       });
@@ -2138,7 +2142,7 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
       const lblW = Math.max(28, measureTextW((numLabel || "") + " ", fontLarge) + 4);
       let iw = lblW;
       if (skillKey && skillKey.trim()) {
-        iw += measureSkillCell(skillKey, loadedImgs, faction, { iconSize: prioIconSize });
+        iw += measureSkillCell(skillKey, loadedImgs, faction, { ...cellOptsBase, iconSize: prioIconSize });
         if (note) iw += 12 + measureRichTextLine(note, font, 24);
       } else if (note) {
         iw += measureRichTextLine(note, font, 26);
@@ -2221,9 +2225,9 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
       ctx.textBaseline = "middle";
       ctx.fillText(op.numText, op.numRightX, op.y + op.iconSize / 2);
       ctx.restore();
-      drawSkillCellCanvas(ctx, op.cellKey, op.cellX, op.y, loadedImgs, faction, { iconSize: op.iconSize });
+      drawSkillCellCanvas(ctx, op.cellKey, op.cellX, op.y, loadedImgs, faction, { ...cellOptsBase, iconSize: op.iconSize });
     } else {
-      drawSkillCellCanvas(ctx, op.cellKey, op.x, op.y, loadedImgs, faction, { iconSize: op.iconSize });
+      drawSkillCellCanvas(ctx, op.cellKey, op.x, op.y, loadedImgs, faction, { ...cellOptsBase, iconSize: op.iconSize });
     }
   }
 
@@ -2249,7 +2253,7 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
 
       const itemX = colX + lblW;
       if (skillKey && skillKey.trim()) {
-        const cellW = drawSkillCellCanvas(ctx, skillKey, itemX, y, loadedImgs, faction, { iconSize: prioIconSize });
+        const cellW = drawSkillCellCanvas(ctx, skillKey, itemX, y, loadedImgs, faction, { ...cellOptsBase, iconSize: prioIconSize });
         if (note) {
           drawRichTextLine(ctx, note, itemX + cellW + 12, y, font, CFG.TEXT_COLOR, loadedImgs, faction, 24, prioIconSize);
         }
@@ -2313,8 +2317,9 @@ async function renderMasterChartToCanvas(canvas) {
 
   const isZhorrua = state.layoutMode === "zhorrua";
   const isMultiCol = state.layoutMode === "side_by_side" || isZhorrua;
+  const phaseStyleOverrides = isZhorrua ? { offGcdStyle: "inline", badgeStyle: "text" } : {};
   const phaseCards = phases.map(p =>
-    renderPhaseCardCanvas(p, faction, state.gridDirection, loadedImgs, isZhorrua, isZhorrua)
+    renderPhaseCardCanvas(p, faction, state.gridDirection, loadedImgs, isZhorrua, isZhorrua, phaseStyleOverrides)
   );
   const headerH = specTitle ? 60 : 0;
   const hasBuild = spec.show_build !== false;
@@ -3815,10 +3820,6 @@ document.getElementById("btnLayoutSide").addEventListener("click", () => {
 
 document.getElementById("btnLayoutZhorrua").addEventListener("click", () => {
   state.layoutMode = "zhorrua";
-  state.offGcdStyle = "inline";
-  state.badgeStyle = "text";
-  state.notesStyle = "fill_shortest";
-  state.showDividers = true;
   syncToolbarActiveStates();
   schedulePreviewRender();
 });
