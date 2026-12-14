@@ -2393,9 +2393,18 @@ async function loadBuiltinSpec(filename) {
 function tryMatchDisciplineFromSpec() {
   const titleLower = (state.spec.spec_name || "").toLowerCase();
   const fac = state.spec.faction || "imp";
-  const match = state.catalog.disciplines.find(
-    d => d.faction === fac && (titleLower.includes(d.spec_name.toLowerCase()) || titleLower.includes(d.class_name.toLowerCase()))
-  );
+  const sameFac = state.catalog.disciplines.filter(d => d.faction === fac);
+
+  // Match spec_name first (e.g. "Hatred" before falling back to "Assassin" -> Darkness)
+  const match =
+    sameFac.find(
+      d =>
+        titleLower.includes(d.spec_name.toLowerCase()) &&
+        titleLower.includes(d.class_name.toLowerCase())
+    ) ||
+    sameFac.find(d => titleLower.includes(d.spec_name.toLowerCase())) ||
+    sameFac.find(d => titleLower.includes(d.class_name.toLowerCase()));
+
   if (match) {
     state.selectedDisciplineId = match.id;
     document.getElementById("disciplineSelect").value = match.id;
