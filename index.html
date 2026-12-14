@@ -155,6 +155,47 @@
     grid-template-columns: 310px minmax(420px, 1fr) 440px;
     flex: 1;
     overflow: hidden;
+    transition: grid-template-columns 0.15s ease;
+  }
+
+  .workspace.preview-collapsed {
+    grid-template-columns: 310px 1fr 40px;
+  }
+
+  .panel-preview.collapsed .panel-header,
+  .panel-preview.collapsed .preview-toolbar,
+  .panel-preview.collapsed .preview-stage {
+    display: none;
+  }
+
+  .preview-collapsed-strip {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 4px;
+    gap: 12px;
+    height: 100%;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: var(--bg-panel);
+  }
+
+  .preview-collapsed-strip:hover {
+    background: var(--bg-card-hover);
+    color: var(--text-main);
+  }
+
+  .panel-preview.collapsed .preview-collapsed-strip {
+    display: flex;
+  }
+
+  .preview-collapsed-label {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
   }
 
   @media (max-width: 1100px) {
@@ -1079,10 +1120,17 @@
   </section>
 
   <!-- RIGHT PANEL: LIVE CANVAS PREVIEW -->
-  <section class="panel">
+  <section class="panel panel-preview" id="previewPanel">
+    <div id="previewCollapsedStrip" class="preview-collapsed-strip" title="Expand Live Preview">
+      <span style="font-size:14px; font-weight:700;">&laquo;</span>
+      <span class="preview-collapsed-label">Live Preview</span>
+    </div>
     <div class="panel-header">
       <span>3. Live Preview</span>
-      <span id="previewMeta" class="muted-hint"></span>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <span id="previewMeta" class="muted-hint"></span>
+        <button id="btnCollapsePreview" class="small" title="Collapse Live Preview panel">&raquo;</button>
+      </div>
     </div>
     <div class="preview-toolbar">
       <div class="opt-group full-span">
@@ -4009,6 +4057,17 @@ function openLightbox() {
 function closeLightbox() {
   document.getElementById("lightbox").classList.remove("open");
 }
+
+document.getElementById("btnCollapsePreview").addEventListener("click", () => {
+  document.querySelector(".workspace").classList.add("preview-collapsed");
+  document.getElementById("previewPanel").classList.add("collapsed");
+});
+
+document.getElementById("previewCollapsedStrip").addEventListener("click", () => {
+  document.querySelector(".workspace").classList.remove("preview-collapsed");
+  document.getElementById("previewPanel").classList.remove("collapsed");
+  applyPreviewZoom();
+});
 
 document.getElementById("btnZoomFull").addEventListener("click", openLightbox);
 document.getElementById("previewCanvas").addEventListener("click", openLightbox);
