@@ -2978,7 +2978,7 @@ function renderPhases() {
       <input type="text" class="grid-title-in" value="${escapeAttr(phase.grid_title || "")}" placeholder="Optional Subtitle" style="flex:0.7; min-width:100px;" />
       <button class="small btn-move-up" title="Move phase up">&uarr;</button>
       <button class="small btn-move-down" title="Move phase down">&darr;</button>
-      <button class="small danger btn-del-phase" title="Delete phase">&times;</button>
+      <button class="small primary btn-del-phase" title="Delete phase">&times;</button>
     `;
     const modeSel = header.querySelector(".phase-mode-sel");
     modeSel.value = phase.display_mode || "";
