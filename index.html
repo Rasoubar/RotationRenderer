@@ -3264,8 +3264,8 @@ function renderPhases() {
     phaseActions.className = "field-row";
     phaseActions.style.marginTop = "6px";
     phaseActions.innerHTML = `
-      <button class="small btn-add-row">+ Add Row</button>
-      <button class="small btn-add-prio">+ Add Priority List</button>
+      <button class="small primary btn-add-row">+ Add Row</button>
+      <button class="small primary btn-add-prio">+ Add Priority List</button>
     `;
     phaseActions.querySelector(".btn-add-row").addEventListener("click", () => {
       phase.grid_data.push([]);
@@ -4025,7 +4025,7 @@ document.getElementById("btnTplGrid").addEventListener("click", () => {
         phase_name: "Normal Rotation",
         grid_title: "",
         grid_data: [[], [], []],
-        priority_sections: [["M Priority", []]],
+        priority_sections: [],
       },
       {
         phase_name: "Sub 30 Rotation",
