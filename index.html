@@ -488,6 +488,26 @@
 
   .offgcd-mini:hover { border-color: var(--red); transform: scale(1.1); }
 
+  .or-stack {
+    position: absolute;
+    bottom: -5px;
+    right: -6px;
+    display: flex;
+    gap: 2px;
+  }
+
+  .or-mini {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1.5px solid var(--accent);
+    cursor: pointer;
+    background: #0f172a;
+    object-fit: cover;
+  }
+
+  .or-mini:hover { border-color: var(--red); transform: scale(1.1); }
+
   .cell-label {
     font-size: 10px;
     color: var(--text-muted);
@@ -3004,6 +3024,7 @@ function renderPhases() {
             oImg.title = `${prettyName(ok)} (click to remove off-GCD)`;
             oImg.addEventListener("click", e => {
               e.stopPropagation();
+              pushHistory();
               parts.splice(oIdx + 1, 1);
               row[cIdx] = parts.join("+");
               renderAll();
@@ -3011,6 +3032,27 @@ function renderPhases() {
             stack.appendChild(oImg);
           });
           iconWrap.appendChild(stack);
+        }
+
+        if (mainAlts.length > 1) {
+          const orStack = document.createElement("div");
+          orStack.className = "or-stack";
+          mainAlts.slice(1).forEach((altKey, aIdx) => {
+            const aImg = document.createElement("img");
+            aImg.className = "or-mini";
+            aImg.src = resolveIconUrl(altKey, state.spec.faction);
+            aImg.title = `/ ${prettyName(altKey)} (click to remove OR option)`;
+            aImg.addEventListener("click", e => {
+              e.stopPropagation();
+              pushHistory();
+              mainAlts.splice(aIdx + 1, 1);
+              parts[0] = mainAlts.join("/");
+              row[cIdx] = parts.join("+");
+              renderAll();
+            });
+            orStack.appendChild(aImg);
+          });
+          iconWrap.appendChild(orStack);
         }
 
         cellEl.appendChild(iconWrap);
