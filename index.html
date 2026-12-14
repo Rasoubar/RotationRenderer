@@ -1674,8 +1674,7 @@ function renderNotesBannerCanvas(notes, totalWidth, loadedImgs, faction) {
   return c;
 }
 
-function renderNotesCardCanvas(notes, targetWidth = 320, loadedImgs, faction, withHeader = false) {
-  const fontTitle = makeFont(20, true);
+function renderNotesCardCanvas(notes, targetWidth = 320, loadedImgs, faction, headerMode = "line") {
   const fontReg = makeFont(14, false);
   const iconSz = 22;
   const lineH = 26;
@@ -1688,10 +1687,10 @@ function renderNotesCardCanvas(notes, targetWidth = 320, loadedImgs, faction, wi
     grouped.push(wrapRichText(trimmed, fontReg, maxTextW, iconSz));
   }
 
-  const headerOffset = withHeader ? 56 : 18;
+  const startY = headerMode === "line" ? 18 : CFG.MIN_PADDING;
   const totalLines = grouped.reduce((acc, g) => acc + g.length, 0);
   const noteGaps = Math.max(0, grouped.length - 1) * 10;
-  const cardH = Math.max(headerOffset + totalLines * lineH + noteGaps + CFG.MIN_PADDING, 120);
+  const cardH = Math.max(startY + totalLines * lineH + noteGaps + CFG.MIN_PADDING, 80);
   const c = document.createElement("canvas");
   c.width = targetWidth;
   c.height = cardH;
@@ -1700,19 +1699,7 @@ function renderNotesCardCanvas(notes, targetWidth = 320, loadedImgs, faction, wi
   ctx.fillStyle = CFG.BG_COLOR;
   ctx.fillRect(0, 0, targetWidth, cardH);
 
-  if (withHeader) {
-    ctx.textBaseline = "top";
-    ctx.font = fontTitle;
-    ctx.fillStyle = CFG.TEXT_COLOR;
-    ctx.fillText("Notes", CFG.MIN_PADDING, CFG.MIN_PADDING);
-    const lineY = CFG.MIN_PADDING + 26;
-    ctx.strokeStyle = "#1e232d";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(CFG.MIN_PADDING, lineY);
-    ctx.lineTo(CFG.MIN_PADDING + measureTextW("Notes", fontTitle) + 4, lineY);
-    ctx.stroke();
-  } else {
+  if (headerMode === "line") {
     ctx.strokeStyle = "#1e232d";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -1721,7 +1708,7 @@ function renderNotesCardCanvas(notes, targetWidth = 320, loadedImgs, faction, wi
     ctx.stroke();
   }
 
-  let y = headerOffset;
+  let y = startY;
   grouped.forEach((lines, gIdx) => {
     lines.forEach(lineAtoms => {
       drawWrappedRichAtoms(ctx, lineAtoms, CFG.MIN_PADDING, y, fontReg, "#1e232d", loadedImgs, faction, iconSz, lineH);
@@ -2071,14 +2058,14 @@ async function renderMasterChartToCanvas(canvas) {
         Math.max(0, allCols.length - 1) * colGap +
         CFG.MIN_PADDING * 2;
       const notesW = notes.length ? Math.max(allCols[rightIdx].width, 320) : 0;
-      notesCardUnder = notes.length ? renderNotesCardCanvas(notes, notesW, loadedImgs, faction, false) : null;
+      notesCardUnder = notes.length ? renderNotesCardCanvas(notes, notesW, loadedImgs, faction, "line") : null;
       const rightExtraW = notesCardUnder ? Math.max(0, notesW - allCols[rightIdx].width) : 0;
       finalW = Math.max(520, baseColsW + rightExtraW);
       maxColH = Math.max(
         ...allCols.map((c, i) => c.height + (i === rightIdx && notesCardUnder ? notesCardUnder.height + 12 : 0))
       );
     } else {
-      const notesCol = notes.length ? renderNotesCardCanvas(notes, 320, loadedImgs, faction, true) : null;
+      const notesCol = notes.length ? renderNotesCardCanvas(notes, 320, loadedImgs, faction, "none") : null;
       allCols = notesCol ? [...phaseCards, notesCol] : [...phaseCards];
       const baseColsW =
         allCols.reduce((a, c) => a + c.width, 0) +
