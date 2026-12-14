@@ -1021,24 +1021,6 @@
         <span id="targetText">Select a row to add abilities</span>
         <button id="btnClearOffGcd" class="small" style="display:none;">Done</button>
       </div>
-      <div class="placeholder-bar">
-        <button class="ability-item placeholder-chip" draggable="true" data-badge="M" title="Click or drag to add M">
-          <span class="filler-mini-icon">M</span>
-          <div class="ability-meta"><div class="ability-name">M</div></div>
-        </button>
-        <button class="ability-item placeholder-chip" draggable="true" data-badge="F" title="Click or drag to add F">
-          <span class="filler-mini-icon">F</span>
-          <div class="ability-meta"><div class="ability-name">F</div></div>
-        </button>
-        <button class="ability-item placeholder-chip" draggable="true" data-badge="Filler" title="Click or drag to add Filler">
-          <span class="filler-mini-icon" style="font-size:9px;">Fill</span>
-          <div class="ability-meta"><div class="ability-name">Filler</div></div>
-        </button>
-        <button class="ability-item" id="btnCustomBadge" title="Create a custom placeholder badge">
-          <span class="filler-mini-icon custom">+</span>
-          <div class="ability-meta"><div class="ability-name">Custom...</div></div>
-        </button>
-      </div>
       <div class="palette-hint">Click to add &bull; Drag onto cell for Off-GCD &bull; Drag cells to reorder</div>
     </div>
     <div class="panel-body">
@@ -2918,6 +2900,47 @@ function renderPalette() {
   });
   document.getElementById("paletteCount").textContent = `${filtered.length} abilities`;
 
+  // Placeholders / Fillers at the top of the ability grid
+  if (state.paletteFilter === "all") {
+    const fillers = [
+      { badge: "M", short: "M", label: "M" },
+      { badge: "F", short: "F", label: "F" },
+      { badge: "Filler", short: "Fill", label: "Filler", smallText: true },
+    ];
+    for (const f of fillers) {
+      if (query && !f.label.toLowerCase().includes(query)) continue;
+      const btn = document.createElement("button");
+      btn.className = "ability-item";
+      btn.draggable = true;
+      btn.title = `Click or drag to add "${f.label}"`;
+      btn.innerHTML = `
+        <span class="filler-mini-icon"${f.smallText ? ' style="font-size:9px;"' : ""}>${f.short}</span>
+        <div class="ability-meta"><div class="ability-name">${f.label}</div></div>
+      `;
+      btn.addEventListener("click", () => handlePaletteClick(f.badge));
+      btn.addEventListener("dragstart", e => {
+        e.dataTransfer.effectAllowed = "copy";
+        e.dataTransfer.setData("application/json", JSON.stringify({ source: "palette", skillKey: f.badge }));
+      });
+      grid.appendChild(btn);
+    }
+
+    if (!query || "custom".includes(query)) {
+      const btnC = document.createElement("button");
+      btnC.className = "ability-item";
+      btnC.title = "Create a custom placeholder badge";
+      btnC.innerHTML = `
+        <span class="filler-mini-icon custom">+</span>
+        <div class="ability-meta"><div class="ability-name">Custom...</div></div>
+      `;
+      btnC.addEventListener("click", () => {
+        const txt = prompt("Enter badge label (e.g. M, F, AoE, 1):");
+        if (txt && txt.trim()) handlePaletteClick(txt.trim());
+      });
+      grid.appendChild(btnC);
+    }
+  }
+
   for (const abl of filtered) {
     const btn = document.createElement("button");
     btn.className = "ability-item";
@@ -3757,22 +3780,6 @@ document.getElementById("btnClearOffGcd").addEventListener("click", () => {
   renderPhases();
   renderNotesSection();
   renderTargetBanner();
-});
-
-document.querySelectorAll(".placeholder-chip").forEach(btn => {
-  btn.addEventListener("click", () => handlePaletteClick(btn.dataset.badge));
-  btn.addEventListener("dragstart", e => {
-    e.dataTransfer.effectAllowed = "copy";
-    e.dataTransfer.setData(
-      "application/json",
-      JSON.stringify({ source: "palette", skillKey: btn.dataset.badge })
-    );
-  });
-});
-
-document.getElementById("btnCustomBadge").addEventListener("click", () => {
-  const txt = prompt("Enter badge label (e.g. M, F, AoE, 1):");
-  if (txt && txt.trim()) handlePaletteClick(txt.trim());
 });
 
 document.getElementById("specNameInput").addEventListener("input", e => {
