@@ -3437,8 +3437,17 @@ function renderPhases() {
         pBox.classList.remove("drag-over-prio");
         let data;
         try { data = JSON.parse(e.dataTransfer.getData("application/json")); } catch { return; }
-        if (data && data.source === "palette" && data.skillKey) {
+        if (!data) return;
+        if (data.source === "palette" && data.skillKey) {
+          pushHistory();
           prio[1].push([`${prio[1].length + 1}.`, data.skillKey, ""]);
+          renderAll();
+        } else if (data.source === "prio_item") {
+          const srcItems = state.spec.phases[data.phaseIdx]?.priority_sections?.[data.prioIdx]?.[1];
+          if (!srcItems || srcItems[data.itemIdx] === undefined) return;
+          pushHistory();
+          const [moved] = srcItems.splice(data.itemIdx, 1);
+          prio[1].push(moved);
           renderAll();
         }
       });
@@ -3478,6 +3487,10 @@ function renderPhases() {
         iRow.draggable = true;
         iRow.addEventListener("click", e => e.stopPropagation());
         iRow.addEventListener("dragstart", e => {
+          if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON")) {
+            e.preventDefault();
+            return;
+          }
           e.stopPropagation();
           e.dataTransfer.effectAllowed = "move";
           e.dataTransfer.setData(
@@ -3499,7 +3512,14 @@ function renderPhases() {
           iRow.classList.remove("drag-over-prio-item");
           let data;
           try { data = JSON.parse(e.dataTransfer.getData("application/json")); } catch { return; }
-          if (!data || data.source !== "prio_item") return;
+          if (!data) return;
+          if (data.source === "palette" && data.skillKey) {
+            pushHistory();
+            prio[1].splice(iIdx, 0, [`${iIdx + 1}.`, data.skillKey, ""]);
+            renderAll();
+            return;
+          }
+          if (data.source !== "prio_item") return;
           if (data.phaseIdx === pIdx && data.prioIdx === prIdx && data.itemIdx === iIdx) return;
           const srcItems = state.spec.phases[data.phaseIdx]?.priority_sections?.[data.prioIdx]?.[1];
           if (!srcItems || srcItems[data.itemIdx] === undefined) return;
@@ -3518,7 +3538,7 @@ function renderPhases() {
         iRow.innerHTML = `
           <span class="prio-drag-handle" title="Drag to reorder">&#8942;&#8942;</span>
           <input type="text" class="lbl-in" value="${escapeAttr(item[0] || "")}" title="Label (e.g. 1., 2., 3.)" />
-          ${hasSkill ? `<img src="${icoUrl}" alt="" onerror="this.style.visibility='hidden'" /><span style="min-width:95px; font-weight:600;">${escapeHtml(prettyName(item[1]))}</span>` : ""}
+          ${hasSkill ? `<img src="${icoUrl}" alt="" draggable="false" onerror="this.style.visibility='hidden'" /><span style="min-width:95px; font-weight:600;">${escapeHtml(prettyName(item[1]))}</span>` : ""}
           <input type="text" class="note-in" value="${escapeAttr(item[2] || "")}" placeholder="${hasSkill ? "Note (supports {Ability} icons)" : "Text rule (supports {Ability} icons)"}" style="flex:1;" />
           <button class="small ${isIconTarget ? "active-toggle" : ""} btn-prio-icon" title="Click an ability on left to insert {Icon} here">+ Icon</button>
           <button class="small btn-prio-up" title="Move up">&uarr;</button>
