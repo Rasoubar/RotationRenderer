@@ -1680,7 +1680,8 @@ function renderNotesBannerCanvas(notes, totalWidth, loadedImgs, faction) {
   return c;
 }
 
-function renderNotesCardCanvas(notes, targetWidth = 340, loadedImgs, faction) {
+function renderNotesCardCanvas(notes, targetWidth = 320, loadedImgs, faction, withHeader = false) {
+  const fontTitle = makeFont(20, true);
   const fontReg = makeFont(14, false);
   const iconSz = 22;
   const lineH = 26;
@@ -1693,9 +1694,10 @@ function renderNotesCardCanvas(notes, targetWidth = 340, loadedImgs, faction) {
     grouped.push(wrapRichText(trimmed, fontReg, maxTextW, iconSz));
   }
 
+  const headerOffset = withHeader ? 56 : 18;
   const totalLines = grouped.reduce((acc, g) => acc + g.length, 0);
-  const noteGaps = Math.max(0, grouped.length - 1) * 8;
-  const cardH = Math.max(24 + totalLines * lineH + noteGaps + CFG.MIN_PADDING, 80);
+  const noteGaps = Math.max(0, grouped.length - 1) * 10;
+  const cardH = Math.max(headerOffset + totalLines * lineH + noteGaps + CFG.MIN_PADDING, 120);
   const c = document.createElement("canvas");
   c.width = targetWidth;
   c.height = cardH;
@@ -1704,21 +1706,34 @@ function renderNotesCardCanvas(notes, targetWidth = 340, loadedImgs, faction) {
   ctx.fillStyle = CFG.BG_COLOR;
   ctx.fillRect(0, 0, targetWidth, cardH);
 
-  // Clean thin horizontal divider line above notes (Zhorrua style)
-  ctx.strokeStyle = "#1e232d";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(CFG.MIN_PADDING, 6);
-  ctx.lineTo(Math.min(targetWidth - CFG.MIN_PADDING, CFG.MIN_PADDING + 180), 6);
-  ctx.stroke();
+  if (withHeader) {
+    ctx.textBaseline = "top";
+    ctx.font = fontTitle;
+    ctx.fillStyle = CFG.TEXT_COLOR;
+    ctx.fillText("Notes", CFG.MIN_PADDING, CFG.MIN_PADDING);
+    const lineY = CFG.MIN_PADDING + 26;
+    ctx.strokeStyle = "#1e232d";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(CFG.MIN_PADDING, lineY);
+    ctx.lineTo(CFG.MIN_PADDING + measureTextW("Notes", fontTitle) + 4, lineY);
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = "#1e232d";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(CFG.MIN_PADDING, 6);
+    ctx.lineTo(Math.min(targetWidth - CFG.MIN_PADDING, CFG.MIN_PADDING + 180), 6);
+    ctx.stroke();
+  }
 
-  let y = 18;
+  let y = headerOffset;
   grouped.forEach((lines, gIdx) => {
     lines.forEach(lineAtoms => {
       drawWrappedRichAtoms(ctx, lineAtoms, CFG.MIN_PADDING, y, fontReg, "#1e232d", loadedImgs, faction, iconSz, lineH);
       y += lineH;
     });
-    if (gIdx < grouped.length - 1) y += 8;
+    if (gIdx < grouped.length - 1) y += 10;
   });
   return c;
 }
@@ -2048,25 +2063,19 @@ async function renderMasterChartToCanvas(canvas) {
   };
 
   if (isZhorrua) {
-    // Zhorrua preset: compact numbered vertical columns + bold phase dividers,
-    // notes under the rightmost column, and Build & Loadout as a full-width footer banner.
-    const allCols = [...phaseCards];
+    // Zhorrua preset: compact numbered vertical phase columns + dedicated Notes column on the right,
+    // bold dividers between columns, and Build & Loadout as a full-width footer banner.
+    const notesCol = notes.length ? renderNotesCardCanvas(notes, 320, loadedImgs, faction, true) : null;
+    const allCols = notesCol ? [...phaseCards, notesCol] : [...phaseCards];
     const colGap = 24;
     const baseColsW =
       allCols.reduce((a, c) => a + c.width, 0) +
       Math.max(0, allCols.length - 1) * colGap +
       CFG.MIN_PADDING * 2;
-
-    const rightIdx = allCols.length - 1;
-    const notesW = notes.length ? Math.max(allCols[rightIdx].width, 320) : 0;
-    const notesCard = notes.length ? renderNotesCardCanvas(notes, notesW, loadedImgs, faction) : null;
-    const rightExtraW = notesCard ? Math.max(0, notesW - allCols[rightIdx].width) : 0;
-    const finalW = Math.max(520, baseColsW + rightExtraW);
+    const finalW = Math.max(520, baseColsW);
 
     const buildBanner = hasBuild ? renderBuildBannerCanvas(buildInfo, finalW) : null;
-    const maxColH = Math.max(
-      ...allCols.map((c, i) => c.height + (i === rightIdx && notesCard ? notesCard.height + 12 : 0))
-    );
+    const maxColH = Math.max(...allCols.map(c => c.height));
     const totalH =
       headerH +
       maxColH +
@@ -2082,24 +2091,19 @@ async function renderMasterChartToCanvas(canvas) {
 
     let x = CFG.MIN_PADDING;
     const y = headerH + CFG.MIN_PADDING;
-    allCols.forEach((card, i) => {
+    for (const card of allCols) {
       ctx.drawImage(card, x, y);
-      if (i === rightIdx && notesCard) {
-        ctx.drawImage(notesCard, x, y + card.height + 8);
-      }
       x += card.width + colGap;
-    });
+    }
 
-    // Bold dividers between phases
+    // Bold dividers between all columns (including before Notes on the right)
     if (allCols.length >= 2) {
       ctx.save();
       ctx.fillStyle = "#111827";
       let dx = CFG.MIN_PADDING;
       for (let i = 0; i < allCols.length - 1; i++) {
         dx += allCols[i].width + colGap / 2;
-        const leftH = allCols[i].height;
-        const rightH = allCols[i + 1].height + (i + 1 === rightIdx && notesCard ? notesCard.height + 8 : 0);
-        const divH = Math.max(leftH, rightH) - CFG.MIN_PADDING;
+        const divH = Math.max(allCols[i].height, allCols[i + 1].height) - CFG.MIN_PADDING;
         ctx.fillRect(Math.round(dx) - 1, Math.round(y + 8), 3, Math.round(divH - 8));
         dx += colGap / 2;
       }
