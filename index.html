@@ -876,14 +876,6 @@
     <select id="savedSpecsSelect" title="Load a preset or browser-saved profile">
       <option value="">-- Load Profile --</option>
     </select>
-    <details id="newMenu" class="file-menu new-menu">
-      <summary>+ New &#9662;</summary>
-      <div class="file-menu-list">
-        <button id="btnNewSpec" title="Start a fresh blank rotation">+ Blank Chart</button>
-        <button id="btnTplGrid" title="Starter 2-phase grid with priority list">Template: 2-Phase Grid</button>
-        <button id="btnTplZhorrua" title="Starter Zhorrua layout (Opener, Rotation, Filler)">Template: Zhorrua</button>
-      </div>
-    </details>
     <button id="btnSaveLocal" class="success" title="Save profile in browser storage">Save</button>
     <details id="fileMenu" class="file-menu">
       <summary>JSON &#9662;</summary>
@@ -939,7 +931,16 @@
   <section class="panel">
     <div class="panel-header">
       <span>2. Chart Builder</span>
-      <div style="display:flex; gap:5px; align-items:center;">
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button id="btnNewSpec" class="small" title="Start a fresh blank chart" style="border-color:var(--blue); color:#bfdbfe;">+ New Blank</button>
+        <details id="newMenu" class="file-menu">
+          <summary style="padding:3px 8px; font-size:11.5px;">Templates &#9662;</summary>
+          <div class="file-menu-list">
+            <button id="btnTplGrid" title="Starter 2-phase grid with priority list">2-Phase Grid</button>
+            <button id="btnTplZhorrua" title="Starter Zhorrua layout (Opener, Rotation, Filler)">Zhorrua</button>
+          </div>
+        </details>
+        <span style="width:1px; height:14px; background:var(--border);"></span>
         <button id="btnUndo" class="small" title="Undo (Ctrl+Z)" disabled>&crarr; Undo</button>
         <button id="btnRedo" class="small" title="Redo (Ctrl+Y)" disabled>Redo</button>
       </div>
@@ -983,16 +984,12 @@
             <input type="text" id="tacticalInput" placeholder="Or type custom tactical..." />
           </div>
 
-          <div class="field-row">
-            <label>Implants</label>
-            <select id="implantSelect"></select>
-            <button id="btnAddImplantSelect" class="small">+ Add</button>
+          <div style="margin-bottom:10px;">
+            <div class="muted-hint" style="margin-bottom:6px;">
+              <strong>Implants</strong> (2 slots — click <code>+ OR</code> to add an alternative):
+            </div>
+            <div id="implantSlotsContainer"></div>
           </div>
-          <div class="field-row">
-            <label></label>
-            <input type="text" id="implantCustomInput" placeholder="Or type custom implant and press Enter..." />
-          </div>
-          <div id="implantChips" class="chip-list" style="margin-left:86px; margin-bottom:10px;"></div>
 
           <div style="margin-top:8px;">
             <div class="muted-hint" style="margin-bottom:6px;">
@@ -1761,7 +1758,8 @@ function renderBuildBannerCanvas(buildInfo, totalWidth) {
   const fontReg = makeFont(15, false);
   const maxW = totalWidth - CFG.MIN_PADDING * 2;
   const tactical = (buildInfo.tactical || "").trim() || "None";
-  const implantsStr = (buildInfo.implants || []).length ? buildInfo.implants.join(", ") : "None";
+  const implantsClean = (buildInfo.implants || []).map(s => String(s || "").trim()).filter(Boolean);
+  const implantsStr = implantsClean.length ? implantsClean.join(", ") : "None";
   const sortedTree = [...(buildInfo.tree_choices || [])].sort(
     (a, b) => (Number(a.level) || 0) - (Number(b.level) || 0)
   );
@@ -1801,7 +1799,7 @@ function renderBuildCardCanvas(buildInfo) {
   const fontBold = makeFont(14, true);
   const fontReg = makeFont(14, false);
   const tactical = (buildInfo.tactical || "").trim() || "None";
-  const implants = buildInfo.implants || [];
+  const implants = (buildInfo.implants || []).map(s => String(s || "").trim()).filter(Boolean);
   const sortedTree = [...(buildInfo.tree_choices || [])].sort(
     (a, b) => (Number(a.level) || 0) - (Number(b.level) || 0)
   );
@@ -3359,38 +3357,111 @@ function renderBuildSection() {
   tacSel.value = build.tactical || "";
   document.getElementById("tacticalInput").value = build.tactical || "";
 
-  const impSel = document.getElementById("implantSelect");
-  impSel.innerHTML = '<option value="">-- Pick Implant --</option>';
-  const specImps = disc ? disc.implants : [];
-  if (specImps.length) {
-    const og = document.createElement("optgroup");
-    og.label = `${disc.class_name} / Generic`;
-    specImps.forEach(im => {
-      const o = document.createElement("option");
-      o.value = im; o.textContent = im; og.appendChild(o);
-    });
-    impSel.appendChild(og);
-  }
-  const ogAllI = document.createElement("optgroup");
-  ogAllI.label = "All Implants";
-  state.catalog.all_implants.forEach(im => {
-    const o = document.createElement("option");
-    o.value = im; o.textContent = im; ogAllI.appendChild(o);
-  });
-  impSel.appendChild(ogAllI);
+  // Always maintain at least 2 implant slots (each supports "A / B" OR alternatives)
+  if (!Array.isArray(build.implants)) build.implants = ["", ""];
+  while (build.implants.length < 2) build.implants.push("");
 
-  const impChips = document.getElementById("implantChips");
-  impChips.innerHTML = "";
-  (build.implants || []).forEach((im, idx) => {
-    const chip = document.createElement("span");
-    chip.className = "chip";
-    chip.innerHTML = `${escapeHtml(im)} <button title="Remove">&times;</button>`;
-    chip.querySelector("button").addEventListener("click", () => {
-      build.implants.splice(idx, 1);
-      renderBuildSection();
-      schedulePreviewRender();
+  const buildImplantSelect = (currentVal, onChange) => {
+    const sel = document.createElement("select");
+    sel.innerHTML = '<option value="">-- Pick Implant --</option>';
+    const specImps = disc ? disc.implants : [];
+    if (specImps.length) {
+      const og = document.createElement("optgroup");
+      og.label = `${disc.class_name} / Generic`;
+      specImps.forEach(im => {
+        const o = document.createElement("option");
+        o.value = im; o.textContent = im; og.appendChild(o);
+      });
+      sel.appendChild(og);
+    }
+    const ogAllI = document.createElement("optgroup");
+    ogAllI.label = "All Implants";
+    state.catalog.all_implants.forEach(im => {
+      const o = document.createElement("option");
+      o.value = im; o.textContent = im; ogAllI.appendChild(o);
     });
-    impChips.appendChild(chip);
+    sel.appendChild(ogAllI);
+    sel.value = currentVal || "";
+    sel.addEventListener("change", e => onChange(e.target.value));
+    return sel;
+  };
+
+  const slotsContainer = document.getElementById("implantSlotsContainer");
+  slotsContainer.innerHTML = "";
+
+  build.implants.forEach((rawSlot, sIdx) => {
+    const alts = String(rawSlot || "")
+      .split("/")
+      .map(s => s.trim());
+    if (alts.length === 0) alts.push("");
+
+    const slotBox = document.createElement("div");
+    slotBox.style.marginBottom = "8px";
+
+    alts.forEach((altVal, aIdx) => {
+      const row = document.createElement("div");
+      row.className = "field-row";
+      row.style.marginBottom = "4px";
+
+      const lbl = document.createElement("label");
+      lbl.textContent = aIdx === 0 ? `Implant ${sIdx + 1}` : "   / OR";
+      if (aIdx > 0) lbl.style.color = "var(--accent)";
+      row.appendChild(lbl);
+
+      const updateAlt = newVal => {
+        alts[aIdx] = newVal;
+        const cleaned = alts.map(x => x.trim());
+        build.implants[sIdx] = cleaned.every(x => !x) ? "" : cleaned.join(" / ");
+        schedulePreviewRender();
+      };
+
+      const sel = buildImplantSelect(altVal, v => {
+        txt.value = v;
+        updateAlt(v);
+      });
+      row.appendChild(sel);
+
+      const txt = document.createElement("input");
+      txt.type = "text";
+      txt.value = altVal;
+      txt.placeholder = "Or custom implant...";
+      txt.addEventListener("input", e => {
+        sel.value = e.target.value;
+        updateAlt(e.target.value);
+      });
+      row.appendChild(txt);
+
+      if (aIdx === 0) {
+        const btnOr = document.createElement("button");
+        btnOr.className = "small";
+        btnOr.textContent = "+ OR";
+        btnOr.title = "Add an OR alternative for this implant slot";
+        btnOr.addEventListener("click", () => {
+          pushHistory();
+          alts.push("");
+          build.implants[sIdx] = alts.join(" / ");
+          renderBuildSection();
+        });
+        row.appendChild(btnOr);
+      } else {
+        const btnRmOr = document.createElement("button");
+        btnRmOr.className = "small danger";
+        btnRmOr.innerHTML = "&times;";
+        btnRmOr.title = "Remove OR alternative";
+        btnRmOr.addEventListener("click", () => {
+          pushHistory();
+          alts.splice(aIdx, 1);
+          build.implants[sIdx] = alts.map(x => x.trim()).filter(Boolean).join(" / ");
+          renderBuildSection();
+          schedulePreviewRender();
+        });
+        row.appendChild(btnRmOr);
+      }
+
+      slotBox.appendChild(row);
+    });
+
+    slotsContainer.appendChild(slotBox);
   });
 
   const treeDiv = document.getElementById("skillTreeContainer");
@@ -3600,27 +3671,6 @@ document.getElementById("tacticalSelect").addEventListener("change", e => {
 document.getElementById("tacticalInput").addEventListener("input", e => {
   state.spec.build_info.tactical = e.target.value;
   schedulePreviewRender();
-});
-
-document.getElementById("btnAddImplantSelect").addEventListener("click", () => {
-  const val = document.getElementById("implantSelect").value;
-  if (val && !state.spec.build_info.implants.includes(val)) {
-    state.spec.build_info.implants.push(val);
-    renderBuildSection();
-    schedulePreviewRender();
-  }
-});
-
-document.getElementById("implantCustomInput").addEventListener("keydown", e => {
-  if (e.key === "Enter") {
-    const val = e.target.value.trim();
-    if (val && !state.spec.build_info.implants.includes(val)) {
-      state.spec.build_info.implants.push(val);
-      e.target.value = "";
-      renderBuildSection();
-      schedulePreviewRender();
-    }
-  }
 });
 
 document.getElementById("btnAddCustomTree").addEventListener("click", () => {
