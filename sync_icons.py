@@ -21,25 +21,25 @@ import shutil
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
-DEFAULT_ICONS_SRC = PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / "live" / "icons"
+DEFAULT_ICONS_SRC = PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / "pts" / "icons"
 DEFAULT_CSV_PATH = (
     PROJECT_DIR.parent
     / "dedicatedswtorsextractor"
     / "data"
-    / "extracted_live"
+    / "extracted_pts"
     / "ability_data.csv"
 )
 DEFAULT_DEST_DIR = PROJECT_DIR / "icons" / "game"
 DEFAULT_ABILITY_MAP = PROJECT_DIR / "ability_map.json"
 DEFAULT_DISCIPLINES_DIR = (
-    PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / "live" / "disciplines"
+    PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / "pts" / "disciplines"
 )
 DEFAULT_GEAR_PATH = (
     PROJECT_DIR.parent
     / "SwtorSim"
     / "data"
     / "extractor"
-    / "live"
+    / "pts"
     / "gear_abilities_talents.json"
 )
 DEFAULT_CATALOG_PATH = PROJECT_DIR / "game_catalog.json"

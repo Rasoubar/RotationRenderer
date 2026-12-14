@@ -9,13 +9,6 @@
       "faction": "imp",
       "abilities": [
         {
-          "name": "Assassinate",
-          "key": "Assassinate",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/disorientingblow.png"
-        },
-        {
           "name": "Depredating Volts",
           "key": "Depredating_Volts",
           "off_gcd": false,
@@ -35,6 +28,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/taserjolt.png"
+        },
+        {
+          "name": "Execution",
+          "key": "Execution",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Force Pull",
@@ -379,8 +379,6 @@
         }
       ],
       "tacticals": [
-        "Ancient Tome of Exar Kun",
-        "Blade of the Elements",
         "Chant of Regeneration",
         "Friend of the Force",
         "Go to Sleep, Go to Sleep! ",
@@ -392,7 +390,6 @@
         "The Awakened Flame",
         "Traumatizer",
         "Two Cloaks",
-        "Two Time Trouble",
         "Ward of the Continuum",
         "A Breath of Fresh Air",
         "Biorhythm",
@@ -430,13 +427,6 @@
       "faction": "imp",
       "abilities": [
         {
-          "name": "Assassinate",
-          "key": "Assassinate",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/disorientingblow.png"
-        },
-        {
           "name": "Ball Lightning",
           "key": "Ball_Lightning",
           "off_gcd": false,
@@ -456,6 +446,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/taserjolt.png"
+        },
+        {
+          "name": "Execution",
+          "key": "Execution",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Force Slow",
@@ -772,8 +769,6 @@
         }
       ],
       "tacticals": [
-        "Ancient Tome of Exar Kun",
-        "Blade of the Elements",
         "Chant of Regeneration",
         "Friend of the Force",
         "Go to Sleep, Go to Sleep! ",
@@ -785,7 +780,6 @@
         "The Awakened Flame",
         "Traumatizer",
         "Two Cloaks",
-        "Two Time Trouble",
         "Ward of the Continuum",
         "A Breath of Fresh Air",
         "Biorhythm",
@@ -823,13 +817,6 @@
       "faction": "imp",
       "abilities": [
         {
-          "name": "Assassinate",
-          "key": "Assassinate",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/disorientingblow.png"
-        },
-        {
           "name": "Creeping Terror",
           "key": "Creeping_Terror",
           "off_gcd": false,
@@ -863,6 +850,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/drainingforce.png"
+        },
+        {
+          "name": "Execution",
+          "key": "Execution",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Force Slow",
@@ -1165,8 +1159,6 @@
         }
       ],
       "tacticals": [
-        "Ancient Tome of Exar Kun",
-        "Blade of the Elements",
         "Chant of Regeneration",
         "Friend of the Force",
         "Go to Sleep, Go to Sleep! ",
@@ -1178,7 +1170,6 @@
         "The Awakened Flame",
         "Traumatizer",
         "Two Cloaks",
-        "Two Time Trouble",
         "Ward of the Continuum",
         "A Breath of Fresh Air",
         "Biorhythm",
@@ -1255,7 +1246,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCharge.png"
+          "icon_url": "icons/game/forcecharge.png"
         },
         {
           "name": "Force Choke",
@@ -1363,6 +1354,13 @@
           "icon_url": "icons/game/throwexecute.png"
         },
         {
+          "name": "Blind to Pain",
+          "key": "Blind_to_Pain",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Disruption",
           "key": "Disruption",
           "off_gcd": true,
@@ -1382,13 +1380,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/rage.png"
-        },
-        {
-          "name": "Enraged Defense",
-          "key": "Enraged_Defense",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/identifyweakness.png"
         },
         {
           "name": "Furious Power",
@@ -1430,7 +1421,7 @@
           "key": "Threatening_Scream",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/intimidatingPresence.png"
+          "icon_url": "icons/game/intimidatingpresence.png"
         },
         {
           "name": "Unleash",
@@ -1580,14 +1571,12 @@
       ],
       "tacticals": [
         "A Vicious Cycle",
-        "Cut to Pieces",
         "Grit Teeth",
         "Hemophilic Slash",
         "Higher Focus",
         "Hord's Makashi Strike",
         "Jaw Breaker",
         "Joiner's Pressure",
-        "Leviathan's Hide",
         "Rancor's Tail",
         "Shielding Shadow",
         "Syn's Second Amulet",
@@ -1649,7 +1638,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCharge.png"
+          "icon_url": "icons/game/forcecharge.png"
         },
         {
           "name": "Force Choke",
@@ -1663,7 +1652,7 @@
           "key": "Force_Crush",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCrush.png"
+          "icon_url": "icons/game/forcecrush.png"
         },
         {
           "name": "Force Push",
@@ -1785,6 +1774,13 @@
           "icon_url": "icons/game/throwexecute.png"
         },
         {
+          "name": "Blind to Pain",
+          "key": "Blind_to_Pain",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Disruption",
           "key": "Disruption",
           "off_gcd": true,
@@ -1804,13 +1800,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/rage.png"
-        },
-        {
-          "name": "Enraged Defense",
-          "key": "Enraged_Defense",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/identifyweakness.png"
         },
         {
           "name": "Furious Power",
@@ -1845,7 +1834,7 @@
           "key": "Threatening_Scream",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/intimidatingPresence.png"
+          "icon_url": "icons/game/intimidatingpresence.png"
         },
         {
           "name": "Unleash",
@@ -1995,14 +1984,12 @@
       ],
       "tacticals": [
         "A Vicious Cycle",
-        "Cut to Pieces",
         "Grit Teeth",
         "Hemophilic Slash",
         "Higher Focus",
         "Hord's Makashi Strike",
         "Jaw Breaker",
         "Joiner's Pressure",
-        "Leviathan's Hide",
         "Rancor's Tail",
         "Shielding Shadow",
         "Syn's Second Amulet",
@@ -2064,7 +2051,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCharge.png"
+          "icon_url": "icons/game/forcecharge.png"
         },
         {
           "name": "Force Choke",
@@ -2186,6 +2173,13 @@
           "icon_url": "icons/game/slash.png"
         },
         {
+          "name": "Blind to Pain",
+          "key": "Blind_to_Pain",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Disruption",
           "key": "Disruption",
           "off_gcd": true,
@@ -2205,13 +2199,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/rage.png"
-        },
-        {
-          "name": "Enraged Defense",
-          "key": "Enraged_Defense",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/identifyweakness.png"
         },
         {
           "name": "Furious Power",
@@ -2246,7 +2233,7 @@
           "key": "Threatening_Scream",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/intimidatingPresence.png"
+          "icon_url": "icons/game/intimidatingpresence.png"
         },
         {
           "name": "Unleash",
@@ -2396,14 +2383,12 @@
       ],
       "tacticals": [
         "A Vicious Cycle",
-        "Cut to Pieces",
         "Grit Teeth",
         "Hemophilic Slash",
         "Higher Focus",
         "Hord's Makashi Strike",
         "Jaw Breaker",
         "Joiner's Pressure",
-        "Leviathan's Hide",
         "Rancor's Tail",
         "Shielding Shadow",
         "Syn's Second Amulet",
@@ -2486,7 +2471,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCharge.png"
+          "icon_url": "icons/game/forcecharge.png"
         },
         {
           "name": "Force Choke",
@@ -2619,7 +2604,7 @@
           "key": "Frenzy",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/frenzy.png"
+          "icon_url": "icons/game/abl_mar_annhi_frenzy_plus.png"
         },
         {
           "name": "Furious Power",
@@ -2680,7 +2665,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediKnight.png"
+              "icon_url": "icons/game/jediknight.png"
             },
             {
               "name": "Overwhelming Slashes",
@@ -2800,7 +2785,6 @@
         "Cauterized Coronary",
         "Defel Spliced Genes",
         "Enrage Crush",
-        "Fanged God Form",
         "Force Barter",
         "Frenzied Power",
         "Grievous Wounds",
@@ -2809,8 +2793,6 @@
         "Malmourral Mask",
         "No Time for Fools",
         "Perseverance",
-        "Shard of Mortis",
-        "Spiteful Saber",
         "The Prosecution",
         "Thirsty Blade",
         "Tome of Unyielding Blades",
@@ -2898,7 +2880,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCharge.png"
+          "icon_url": "icons/game/forcecharge.png"
         },
         {
           "name": "Force Choke",
@@ -3010,7 +2992,7 @@
           "key": "Frenzy",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/frenzy.png"
+          "icon_url": "icons/game/abl_mar_carn_frenzy_plus.png"
         },
         {
           "name": "Furious Power",
@@ -3071,7 +3053,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediKnight.png"
+              "icon_url": "icons/game/jediknight.png"
             },
             {
               "name": "Overwhelming Slashes",
@@ -3191,7 +3173,6 @@
         "Cauterized Coronary",
         "Defel Spliced Genes",
         "Enrage Crush",
-        "Fanged God Form",
         "Force Barter",
         "Frenzied Power",
         "Grievous Wounds",
@@ -3200,8 +3181,6 @@
         "Malmourral Mask",
         "No Time for Fools",
         "Perseverance",
-        "Shard of Mortis",
-        "Spiteful Saber",
         "The Prosecution",
         "Thirsty Blade",
         "Tome of Unyielding Blades",
@@ -3275,7 +3254,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCharge.png"
+          "icon_url": "icons/game/forcecharge.png"
         },
         {
           "name": "Force Choke",
@@ -3289,7 +3268,7 @@
           "key": "Force_Crush",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forceCrush.png"
+          "icon_url": "icons/game/forcecrush.png"
         },
         {
           "name": "Force Scream",
@@ -3415,7 +3394,7 @@
           "key": "Frenzy",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/frenzy.png"
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Furious Power",
@@ -3476,7 +3455,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediKnight.png"
+              "icon_url": "icons/game/jediknight.png"
             },
             {
               "name": "Overwhelming Slashes",
@@ -3596,7 +3575,6 @@
         "Cauterized Coronary",
         "Defel Spliced Genes",
         "Enrage Crush",
-        "Fanged God Form",
         "Force Barter",
         "Frenzied Power",
         "Grievous Wounds",
@@ -3605,8 +3583,6 @@
         "Malmourral Mask",
         "No Time for Fools",
         "Perseverance",
-        "Shard of Mortis",
-        "Spiteful Saber",
         "The Prosecution",
         "Thirsty Blade",
         "Tome of Unyielding Blades",
@@ -3837,6 +3813,13 @@
           "icon_url": "icons/game/energyshield.png"
         },
         {
+          "name": "Explosive Ventilation",
+          "key": "Explosive_Ventilation",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "High Velocity Supercharged Gas",
           "key": "High_Velocity_Supercharged_Gas",
           "off_gcd": true,
@@ -3884,13 +3867,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/electronics.png"
-        },
-        {
-          "name": "Vent Heat",
-          "key": "Vent_Heat",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/vent.png"
         }
       ],
       "skill_tree": [
@@ -4035,7 +4011,6 @@
         "Burning Bright",
         "Continuous Fire",
         "Cool Your Jets",
-        "Energized Charges",
         "Gyroscopic Stabilizers",
         "Jettison",
         "Kolto Vapors",
@@ -4043,8 +4018,6 @@
         "Magnetized Shrapnel",
         "Missile Backblast",
         "Power Cycle",
-        "Primed Ignition",
-        "Running Restoration",
         "SC-4 Treatment Scanner",
         "Thermonuclear Fusion",
         "A Breath of Fresh Air",
@@ -4294,6 +4267,13 @@
           "icon_url": "icons/game/energyshield.png"
         },
         {
+          "name": "Explosive Ventilation",
+          "key": "Explosive_Ventilation",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Hydraulic Overrides",
           "key": "Hydraulic_Overrides",
           "off_gcd": true,
@@ -4341,13 +4321,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/electronics.png"
-        },
-        {
-          "name": "Vent Heat",
-          "key": "Vent_Heat",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/vent.png"
         }
       ],
       "skill_tree": [
@@ -4492,7 +4465,6 @@
         "Burning Bright",
         "Continuous Fire",
         "Cool Your Jets",
-        "Energized Charges",
         "Gyroscopic Stabilizers",
         "Jettison",
         "Kolto Vapors",
@@ -4500,8 +4472,6 @@
         "Magnetized Shrapnel",
         "Missile Backblast",
         "Power Cycle",
-        "Primed Ignition",
-        "Running Restoration",
         "SC-4 Treatment Scanner",
         "Thermonuclear Fusion",
         "A Breath of Fresh Air",
@@ -4737,6 +4707,13 @@
           "icon_url": "icons/game/energyshield.png"
         },
         {
+          "name": "Explosive Ventilation",
+          "key": "Explosive_Ventilation",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Hydraulic Overrides",
           "key": "Hydraulic_Overrides",
           "off_gcd": true,
@@ -4784,13 +4761,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/electronics.png"
-        },
-        {
-          "name": "Vent Heat",
-          "key": "Vent_Heat",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/vent.png"
         }
       ],
       "skill_tree": [
@@ -4935,7 +4905,6 @@
         "Burning Bright",
         "Continuous Fire",
         "Cool Your Jets",
-        "Energized Charges",
         "Gyroscopic Stabilizers",
         "Jettison",
         "Kolto Vapors",
@@ -4943,8 +4912,6 @@
         "Magnetized Shrapnel",
         "Missile Backblast",
         "Power Cycle",
-        "Primed Ignition",
-        "Running Restoration",
         "SC-4 Treatment Scanner",
         "Thermonuclear Fusion",
         "A Breath of Fresh Air",
@@ -5187,6 +5154,13 @@
           "icon_url": "icons/game/evasion.png"
         },
         {
+          "name": "Experimental Stim",
+          "key": "Experimental_Stim",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Infiltrate",
           "key": "Infiltrate",
           "off_gcd": true,
@@ -5199,13 +5173,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/shieldprobe.png"
-        },
-        {
-          "name": "Stim Boost",
-          "key": "Stim_Boost",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/stimulants.png"
         },
         {
           "name": "Tactical Overdrive",
@@ -5361,17 +5328,14 @@
         }
       ],
       "tacticals": [
-        "Acid Lash",
         "Artistic Insights",
         "Augmented Holocomm",
         "Catalyzed Toxins",
         "Combat Medic Training",
         "Critical Surgery",
-        "Diagnostics Probe",
         "Explosive Cells",
         "Regenerative Waves",
         "Surgical Shiv",
-        "Synox Shots",
         "Viral Elements",
         "Volatile Strike",
         "A Breath of Fresh Air",
@@ -5616,6 +5580,13 @@
           "icon_url": "icons/game/evasion.png"
         },
         {
+          "name": "Experimental Stim",
+          "key": "Experimental_Stim",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Infiltrate",
           "key": "Infiltrate",
           "off_gcd": true,
@@ -5628,13 +5599,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/shieldprobe.png"
-        },
-        {
-          "name": "Stim Boost",
-          "key": "Stim_Boost",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/stimulants.png"
         },
         {
           "name": "Tactical Overdrive",
@@ -5790,17 +5754,14 @@
         }
       ],
       "tacticals": [
-        "Acid Lash",
         "Artistic Insights",
         "Augmented Holocomm",
         "Catalyzed Toxins",
         "Combat Medic Training",
         "Critical Surgery",
-        "Diagnostics Probe",
         "Explosive Cells",
         "Regenerative Waves",
         "Surgical Shiv",
-        "Synox Shots",
         "Viral Elements",
         "Volatile Strike",
         "A Breath of Fresh Air",
@@ -6059,6 +6020,13 @@
           "icon_url": "icons/game/evasion.png"
         },
         {
+          "name": "Experimental Stim",
+          "key": "Experimental_Stim",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Infiltrate",
           "key": "Infiltrate",
           "off_gcd": true,
@@ -6071,13 +6039,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/shieldprobe.png"
-        },
-        {
-          "name": "Stim Boost",
-          "key": "Stim_Boost",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/stimulants.png"
         },
         {
           "name": "Tactical Overdrive",
@@ -6233,17 +6194,14 @@
         }
       ],
       "tacticals": [
-        "Acid Lash",
         "Artistic Insights",
         "Augmented Holocomm",
         "Catalyzed Toxins",
         "Combat Medic Training",
         "Critical Surgery",
-        "Diagnostics Probe",
         "Explosive Cells",
         "Regenerative Waves",
         "Surgical Shiv",
-        "Synox Shots",
         "Viral Elements",
         "Volatile Strike",
         "A Breath of Fresh Air",
@@ -6446,6 +6404,20 @@
           "icon_url": "icons/game/sleepdart.png"
         },
         {
+          "name": "Personal Heavy Ordnance",
+          "key": "Personal_Heavy_Ordnance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/powerloaders.png"
+        },
+        {
+          "name": "Personal Heavy Ordnance Salvo",
+          "key": "Personal_Heavy_Ordnance_Salvo",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/abl_pt_ap_shoulder_cannon_plus.png"
+        },
+        {
           "name": "Power Yield",
           "key": "Power_Yield",
           "off_gcd": true,
@@ -6458,13 +6430,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/pistolwhip.png"
-        },
-        {
-          "name": "Shoulder Cannon",
-          "key": "Shoulder_Cannon",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/powerloaders.png"
         },
         {
           "name": "Sonic Missile",
@@ -6629,7 +6594,6 @@
       "tacticals": [
         "Energized Vambrace",
         "Explosive Weaponry",
-        "Flame Detonation",
         "Flame Dissipation",
         "Flying Fists",
         "Hotswap",
@@ -6638,8 +6602,6 @@
         "Powered Detonator",
         "Powerlode",
         "Second Contract",
-        "Superheated Fuel",
-        "Thermal Screen",
         "A Breath of Fresh Air",
         "Biorhythm",
         "Durasteel Wall",
@@ -6839,18 +6801,18 @@
           "icon_url": "icons/game/sleepdart.png"
         },
         {
+          "name": "Personal Heavy Ordnance",
+          "key": "Personal_Heavy_Ordnance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/abl_pt_pyro_shoulder_cannon_plus.png"
+        },
+        {
           "name": "Quell",
           "key": "Quell",
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/pistolwhip.png"
-        },
-        {
-          "name": "Shoulder Cannon",
-          "key": "Shoulder_Cannon",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/powerloaders.png"
         },
         {
           "name": "Sonic Missile",
@@ -7022,7 +6984,6 @@
       "tacticals": [
         "Energized Vambrace",
         "Explosive Weaponry",
-        "Flame Detonation",
         "Flame Dissipation",
         "Flying Fists",
         "Hotswap",
@@ -7031,8 +6992,6 @@
         "Powered Detonator",
         "Powerlode",
         "Second Contract",
-        "Superheated Fuel",
-        "Thermal Screen",
         "A Breath of Fresh Air",
         "Biorhythm",
         "Durasteel Wall",
@@ -7253,18 +7212,18 @@
           "icon_url": "icons/game/merc_pass_honed_lock.png"
         },
         {
+          "name": "Personal Heavy Ordnance",
+          "key": "Personal_Heavy_Ordnance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Quell",
           "key": "Quell",
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/pistolwhip.png"
-        },
-        {
-          "name": "Shoulder Cannon",
-          "key": "Shoulder_Cannon",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/powerloaders.png"
         },
         {
           "name": "Sonic Missile",
@@ -7429,7 +7388,6 @@
       "tacticals": [
         "Energized Vambrace",
         "Explosive Weaponry",
-        "Flame Detonation",
         "Flame Dissipation",
         "Flying Fists",
         "Hotswap",
@@ -7438,8 +7396,6 @@
         "Powered Detonator",
         "Powerlode",
         "Second Contract",
-        "Superheated Fuel",
-        "Thermal Screen",
         "A Breath of Fresh Air",
         "Biorhythm",
         "Durasteel Wall",
@@ -7618,6 +7574,13 @@
           "icon_url": "icons/game/antitoxinprobe.png"
         },
         {
+          "name": "Advanced Targeting System",
+          "key": "Advanced_Targeting_System",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Ballistic Shield",
           "key": "Ballistic_Shield",
           "off_gcd": true,
@@ -7679,13 +7642,6 @@
           "off_gcd": true,
           "from_tree": true,
           "icon_url": "icons/game/energycollectormodule.png"
-        },
-        {
-          "name": "Laze Target",
-          "key": "Laze_Target",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/lazetarget.png"
         },
         {
           "name": "Meticulous Preparation",
@@ -7855,15 +7811,12 @@
         }
       ],
       "tacticals": [
-        "Agitating Energies",
         "Airborne Agents",
         "B-0 Differential Targeting System",
         "CS-3 Velocity Holo-Dampener",
-        "Exploited Weakness",
         "Kolto Bombardment",
         "MG-2 Polygrade Dispersal Caps",
         "Refraction Point",
-        "Ruthless Interrogation",
         "Sniper Siege",
         "T0-R0 Ionic Discharge",
         "Technical Debt",
@@ -8066,6 +8019,13 @@
           "icon_url": "icons/game/sonicgrenade.png"
         },
         {
+          "name": "Double Tap Target",
+          "key": "Double_Tap_Target",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Entrench",
           "key": "Entrench",
           "off_gcd": true,
@@ -8092,13 +8052,6 @@
           "off_gcd": true,
           "from_tree": true,
           "icon_url": "icons/game/energycollectormodule.png"
-        },
-        {
-          "name": "Laze Target",
-          "key": "Laze_Target",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/lazetarget.png"
         },
         {
           "name": "Meticulous Preparation",
@@ -8275,15 +8228,12 @@
         }
       ],
       "tacticals": [
-        "Agitating Energies",
         "Airborne Agents",
         "B-0 Differential Targeting System",
         "CS-3 Velocity Holo-Dampener",
-        "Exploited Weakness",
         "Kolto Bombardment",
         "MG-2 Polygrade Dispersal Caps",
         "Refraction Point",
-        "Ruthless Interrogation",
         "Sniper Siege",
         "T0-R0 Ionic Discharge",
         "Technical Debt",
@@ -8521,13 +8471,6 @@
           "icon_url": "icons/game/energycollectormodule.png"
         },
         {
-          "name": "Laze Target",
-          "key": "Laze_Target",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/lazetarget.png"
-        },
-        {
           "name": "Meticulous Preparation",
           "key": "Meticulous_Preparation",
           "off_gcd": true,
@@ -8554,6 +8497,13 @@
           "off_gcd": true,
           "from_tree": true,
           "icon_url": "icons/game/assassinate.png"
+        },
+        {
+          "name": "Targeted Outbreak",
+          "key": "Targeted_Outbreak",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -8695,15 +8645,12 @@
         }
       ],
       "tacticals": [
-        "Agitating Energies",
         "Airborne Agents",
         "B-0 Differential Targeting System",
         "CS-3 Velocity Holo-Dampener",
-        "Exploited Weakness",
         "Kolto Bombardment",
         "MG-2 Polygrade Dispersal Caps",
         "Refraction Point",
-        "Ruthless Interrogation",
         "Sniper Siege",
         "T0-R0 Ionic Discharge",
         "Technical Debt",
@@ -8794,13 +8741,6 @@
           "icon_url": "icons/game/rescue.png"
         },
         {
-          "name": "Force Lightning",
-          "key": "Force_Lightning",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/sithsorcerer.png"
-        },
-        {
           "name": "Force Slow",
           "key": "Force_Slow",
           "off_gcd": false,
@@ -8813,6 +8753,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/forceStorm.png"
+        },
+        {
+          "name": "Force Torrent",
+          "key": "Force_Torrent",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/abl_sorc_cor_force_lightning_plus.png"
         },
         {
           "name": "Innervate",
@@ -9136,12 +9083,9 @@
         "Elemental Convection",
         "Endless Barrier",
         "Eyrin's Haste",
-        "Killing Field",
         "Mystic's Ruthless Blade",
-        "One for All",
         "Slow Mercy",
         "Storm's Succor",
-        "Stormwatch",
         "Tempest of Rho",
         "The Rushdown",
         "Ticking Force-Bomb",
@@ -9238,13 +9182,6 @@
           "icon_url": "icons/game/abl_si_so_storm_brewing.png"
         },
         {
-          "name": "Force Lightning",
-          "key": "Force_Lightning",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/sithsorcerer.png"
-        },
-        {
           "name": "Force Slow",
           "key": "Force_Slow",
           "off_gcd": false,
@@ -9278,6 +9215,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/abl_si_so_lightning_flash.png"
+        },
+        {
+          "name": "Lightning Torrent",
+          "key": "Lightning_Torrent",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/abl_sorc_lightning_force_lightning_plus.png"
         },
         {
           "name": "Mark of Power",
@@ -9566,12 +9510,9 @@
         "Elemental Convection",
         "Endless Barrier",
         "Eyrin's Haste",
-        "Killing Field",
         "Mystic's Ruthless Blade",
-        "One for All",
         "Slow Mercy",
         "Storm's Succor",
-        "Stormwatch",
         "Tempest of Rho",
         "The Rushdown",
         "Ticking Force-Bomb",
@@ -9682,13 +9623,6 @@
           "icon_url": "icons/game/abl_si_so_force_leech.png"
         },
         {
-          "name": "Force Lightning",
-          "key": "Force_Lightning",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/sithsorcerer.png"
-        },
-        {
           "name": "Force Slow",
           "key": "Force_Slow",
           "off_gcd": false,
@@ -9701,6 +9635,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/forceStorm.png"
+        },
+        {
+          "name": "Maddening Torrent",
+          "key": "Maddening_Torrent",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/abl_sorc_madness_force_lightning_plus.png"
         },
         {
           "name": "Mark of Power",
@@ -9989,12 +9930,9 @@
         "Elemental Convection",
         "Endless Barrier",
         "Eyrin's Haste",
-        "Killing Field",
         "Mystic's Ruthless Blade",
-        "One for All",
         "Slow Mercy",
         "Storm's Succor",
-        "Stormwatch",
         "Tempest of Rho",
         "The Rushdown",
         "Ticking Force-Bomb",
@@ -10245,13 +10183,6 @@
           "icon_url": "icons/game/carbonitereinforcedshield.png"
         },
         {
-          "name": "Recharge Cells",
-          "key": "Recharge_Cells",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/blastermagazine2.png"
-        },
-        {
           "name": "Reserve Powercell",
           "key": "Reserve_Powercell",
           "off_gcd": true,
@@ -10285,6 +10216,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/tenacity.png"
+        },
+        {
+          "name": "Unthrottled Recharge",
+          "key": "Unthrottled_Recharge",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -10369,7 +10307,7 @@
             },
             {
               "name": "Tenacious Defense",
-              "icon_url": "icons/game/heavyArmors.png"
+              "icon_url": "icons/game/heavyarmors.png"
             }
           ]
         },
@@ -10429,7 +10367,6 @@
         "Burning Bright",
         "Continuous Fire",
         "Cool Your Jets",
-        "Energized Charges",
         "Gyroscopic Stabilizers",
         "Jettison",
         "Kolto Vapors",
@@ -10437,8 +10374,6 @@
         "Magnetized Shrapnel",
         "Missile Backblast",
         "Power Cycle",
-        "Primed Ignition",
-        "Running Restoration",
         "SC-4 Treatment Scanner",
         "Thermonuclear Fusion",
         "A Breath of Fresh Air",
@@ -10702,13 +10637,6 @@
           "icon_url": "icons/game/carbonitereinforcedshield.png"
         },
         {
-          "name": "Recharge Cells",
-          "key": "Recharge_Cells",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/blastermagazine2.png"
-        },
-        {
           "name": "Reserve Powercell",
           "key": "Reserve_Powercell",
           "off_gcd": true,
@@ -10742,6 +10670,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/tenacity.png"
+        },
+        {
+          "name": "Unthrottled Recharge",
+          "key": "Unthrottled_Recharge",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -10826,7 +10761,7 @@
             },
             {
               "name": "Tenacious Defense",
-              "icon_url": "icons/game/heavyArmors.png"
+              "icon_url": "icons/game/heavyarmors.png"
             }
           ]
         },
@@ -10886,7 +10821,6 @@
         "Burning Bright",
         "Continuous Fire",
         "Cool Your Jets",
-        "Energized Charges",
         "Gyroscopic Stabilizers",
         "Jettison",
         "Kolto Vapors",
@@ -10894,8 +10828,6 @@
         "Magnetized Shrapnel",
         "Missile Backblast",
         "Power Cycle",
-        "Primed Ignition",
-        "Running Restoration",
         "SC-4 Treatment Scanner",
         "Thermonuclear Fusion",
         "A Breath of Fresh Air",
@@ -11145,13 +11077,6 @@
           "icon_url": "icons/game/carbonitereinforcedshield.png"
         },
         {
-          "name": "Recharge Cells",
-          "key": "Recharge_Cells",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/blastermagazine2.png"
-        },
-        {
           "name": "Reserve Powercell",
           "key": "Reserve_Powercell",
           "off_gcd": true,
@@ -11178,6 +11103,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/tenacity.png"
+        },
+        {
+          "name": "Unthrottled Recharge",
+          "key": "Unthrottled_Recharge",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -11262,7 +11194,7 @@
             },
             {
               "name": "Tenacious Defense",
-              "icon_url": "icons/game/heavyArmors.png"
+              "icon_url": "icons/game/heavyarmors.png"
             }
           ]
         },
@@ -11322,7 +11254,6 @@
         "Burning Bright",
         "Continuous Fire",
         "Cool Your Jets",
-        "Energized Charges",
         "Gyroscopic Stabilizers",
         "Jettison",
         "Kolto Vapors",
@@ -11330,8 +11261,6 @@
         "Magnetized Shrapnel",
         "Missile Backblast",
         "Power Cycle",
-        "Primed Ignition",
-        "Running Restoration",
         "SC-4 Treatment Scanner",
         "Thermonuclear Fusion",
         "A Breath of Fresh Air",
@@ -11501,7 +11430,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediKnight.png"
+          "icon_url": "icons/game/jediknight.png"
         },
         {
           "name": "Strike",
@@ -11539,13 +11468,6 @@
           "icon_url": "icons/game/drainingpresence.png"
         },
         {
-          "name": "Focused Defense",
-          "key": "Focused_Defense",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/coolhead.png"
-        },
-        {
           "name": "Force Clarity",
           "key": "Force_Clarity",
           "off_gcd": true,
@@ -11564,7 +11486,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Saber Reflect",
@@ -11586,6 +11508,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/taunt.png"
+        },
+        {
+          "name": "Tranquil Endurance",
+          "key": "Tranquil_Endurance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Warding Call",
@@ -11694,7 +11623,7 @@
             },
             {
               "name": "Second Wind",
-              "icon_url": "icons/game/unwaveringResolve.png"
+              "icon_url": "icons/game/unwaveringresolve.png"
             }
           ]
         },
@@ -11735,14 +11664,12 @@
       ],
       "tacticals": [
         "A Vicious Cycle",
-        "Cut to Pieces",
         "Grit Teeth",
         "Hemophilic Slash",
         "Higher Focus",
         "Hord's Makashi Strike",
         "Jaw Breaker",
         "Joiner's Pressure",
-        "Leviathan's Hide",
         "Rancor's Tail",
         "Shielding Shadow",
         "Syn's Second Amulet",
@@ -11916,7 +11843,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediKnight.png"
+          "icon_url": "icons/game/jediknight.png"
         },
         {
           "name": "Strike",
@@ -11930,7 +11857,7 @@
           "key": "Sundering_Strike",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/penetrateDefenses.png"
+          "icon_url": "icons/game/penetratedefenses.png"
         },
         {
           "name": "Zealous Leap",
@@ -11961,13 +11888,6 @@
           "icon_url": "icons/game/drainingpresence.png"
         },
         {
-          "name": "Focused Defense",
-          "key": "Focused_Defense",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/coolhead.png"
-        },
-        {
           "name": "Force Clarity",
           "key": "Force_Clarity",
           "off_gcd": true,
@@ -11986,7 +11906,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Saber Reflect",
@@ -12008,6 +11928,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/taunt.png"
+        },
+        {
+          "name": "Tranquil Endurance",
+          "key": "Tranquil_Endurance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -12109,7 +12036,7 @@
             },
             {
               "name": "Second Wind",
-              "icon_url": "icons/game/unwaveringResolve.png"
+              "icon_url": "icons/game/unwaveringresolve.png"
             }
           ]
         },
@@ -12150,14 +12077,12 @@
       ],
       "tacticals": [
         "A Vicious Cycle",
-        "Cut to Pieces",
         "Grit Teeth",
         "Hemophilic Slash",
         "Higher Focus",
         "Hord's Makashi Strike",
         "Jaw Breaker",
         "Joiner's Pressure",
-        "Leviathan's Hide",
         "Rancor's Tail",
         "Shielding Shadow",
         "Syn's Second Amulet",
@@ -12310,7 +12235,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediKnight.png"
+          "icon_url": "icons/game/jediknight.png"
         },
         {
           "name": "Strike",
@@ -12324,7 +12249,7 @@
           "key": "Sundering_Strike",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/penetrateDefenses.png"
+          "icon_url": "icons/game/penetratedefenses.png"
         },
         {
           "name": "Vigilant Thrust",
@@ -12362,13 +12287,6 @@
           "icon_url": "icons/game/drainingpresence.png"
         },
         {
-          "name": "Focused Defense",
-          "key": "Focused_Defense",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/coolhead.png"
-        },
-        {
           "name": "Force Clarity",
           "key": "Force_Clarity",
           "off_gcd": true,
@@ -12387,7 +12305,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Saber Reflect",
@@ -12409,6 +12327,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/taunt.png"
+        },
+        {
+          "name": "Tranquil Endurance",
+          "key": "Tranquil_Endurance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -12510,7 +12435,7 @@
             },
             {
               "name": "Second Wind",
-              "icon_url": "icons/game/unwaveringResolve.png"
+              "icon_url": "icons/game/unwaveringresolve.png"
             }
           ]
         },
@@ -12551,14 +12476,12 @@
       ],
       "tacticals": [
         "A Vicious Cycle",
-        "Cut to Pieces",
         "Grit Teeth",
         "Hemophilic Slash",
         "Higher Focus",
         "Hord's Makashi Strike",
         "Jaw Breaker",
         "Joiner's Pressure",
-        "Leviathan's Hide",
         "Rancor's Tail",
         "Shielding Shadow",
         "Syn's Second Amulet",
@@ -12819,11 +12742,11 @@
           "icon_url": "icons/game/ballisticshield.png"
         },
         {
-          "name": "Smuggler's Luck",
-          "key": "Smuggler's_Luck",
+          "name": "Snake Eyes",
+          "key": "Snake_Eyes",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/smuggler'sluck.png"
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Surrender",
@@ -12973,21 +12896,18 @@
             },
             {
               "name": "Heads Up",
-              "icon_url": "icons/game/forceCharge.png"
+              "icon_url": "icons/game/forcecharge.png"
             }
           ]
         }
       ],
       "tacticals": [
-        "Agitating Energies",
         "Airborne Agents",
         "B-0 Differential Targeting System",
         "CS-3 Velocity Holo-Dampener",
-        "Exploited Weakness",
         "Kolto Bombardment",
         "MG-2 Polygrade Dispersal Caps",
         "Refraction Point",
-        "Ruthless Interrogation",
         "Sniper Siege",
         "T0-R0 Ionic Discharge",
         "Technical Debt",
@@ -13253,11 +13173,11 @@
           "icon_url": "icons/game/ballisticshield.png"
         },
         {
-          "name": "Smuggler's Luck",
-          "key": "Smuggler's_Luck",
+          "name": "Snake Eyes",
+          "key": "Snake_Eyes",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/smuggler'sluck.png"
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Surrender",
@@ -13407,21 +13327,18 @@
             },
             {
               "name": "Heads Up",
-              "icon_url": "icons/game/forceCharge.png"
+              "icon_url": "icons/game/forcecharge.png"
             }
           ]
         }
       ],
       "tacticals": [
-        "Agitating Energies",
         "Airborne Agents",
         "B-0 Differential Targeting System",
         "CS-3 Velocity Holo-Dampener",
-        "Exploited Weakness",
         "Kolto Bombardment",
         "MG-2 Polygrade Dispersal Caps",
         "Refraction Point",
-        "Ruthless Interrogation",
         "Sniper Siege",
         "T0-R0 Ionic Discharge",
         "Technical Debt",
@@ -13680,11 +13597,11 @@
           "icon_url": "icons/game/ballisticshield.png"
         },
         {
-          "name": "Smuggler's Luck",
-          "key": "Smuggler's_Luck",
+          "name": "Snake Eyes",
+          "key": "Snake_Eyes",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/smuggler'sluck.png"
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Surrender",
@@ -13834,21 +13751,18 @@
             },
             {
               "name": "Heads Up",
-              "icon_url": "icons/game/forceCharge.png"
+              "icon_url": "icons/game/forcecharge.png"
             }
           ]
         }
       ],
       "tacticals": [
-        "Agitating Energies",
         "Airborne Agents",
         "B-0 Differential Targeting System",
         "CS-3 Velocity Holo-Dampener",
-        "Exploited Weakness",
         "Kolto Bombardment",
         "MG-2 Polygrade Dispersal Caps",
         "Refraction Point",
-        "Ruthless Interrogation",
         "Sniper Siege",
         "T0-R0 Ionic Discharge",
         "Technical Debt",
@@ -13974,6 +13888,13 @@
           "icon_url": "icons/game/pileofrubble.png"
         },
         {
+          "name": "Psychokinetic Channel",
+          "key": "Psychokinetic_Channel",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Rejuvenate",
           "key": "Rejuvenate",
           "off_gcd": false,
@@ -14021,13 +13942,6 @@
           "off_gcd": false,
           "from_tree": true,
           "icon_url": "icons/game/Telekinetic_Blitz_6_0.png"
-        },
-        {
-          "name": "Telekinetic Throw",
-          "key": "Telekinetic_Throw",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/jediconsular.png"
         },
         {
           "name": "Vanquish",
@@ -14083,7 +13997,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Force Potency",
@@ -14267,12 +14181,9 @@
         "Elemental Convection",
         "Endless Barrier",
         "Eyrin's Haste",
-        "Killing Field",
         "Mystic's Ruthless Blade",
-        "One for All",
         "Slow Mercy",
         "Storm's Succor",
-        "Stormwatch",
         "Tempest of Rho",
         "The Rushdown",
         "Ticking Force-Bomb",
@@ -14332,6 +14243,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/forcearmor.png"
+        },
+        {
+          "name": "Force Channel",
+          "key": "Force_Channel",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/jediconsular.png"
         },
         {
           "name": "Force Lift",
@@ -14460,13 +14378,6 @@
           "icon_url": "icons/game/Telekinetic_Blitz_6_0.png"
         },
         {
-          "name": "Telekinetic Throw",
-          "key": "Telekinetic_Throw",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/jediconsular.png"
-        },
-        {
           "name": "Vindicate",
           "key": "Vindicate",
           "off_gcd": false,
@@ -14520,7 +14431,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Force Potency",
@@ -14704,12 +14615,9 @@
         "Elemental Convection",
         "Endless Barrier",
         "Eyrin's Haste",
-        "Killing Field",
         "Mystic's Ruthless Blade",
-        "One for All",
         "Slow Mercy",
         "Storm's Succor",
-        "Stormwatch",
         "Tempest of Rho",
         "The Rushdown",
         "Ticking Force-Bomb",
@@ -14813,6 +14721,13 @@
           "icon_url": "icons/game/forcequake.png"
         },
         {
+          "name": "Kinetic Channel",
+          "key": "Kinetic_Channel",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Meditation",
           "key": "Meditation",
           "off_gcd": false,
@@ -14890,13 +14805,6 @@
           "icon_url": "icons/game/abl_jc_sa_telekinetic_gust.png"
         },
         {
-          "name": "Telekinetic Throw",
-          "key": "Telekinetic_Throw",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/jediconsular.png"
-        },
-        {
           "name": "Turbulence",
           "key": "Turbulence",
           "off_gcd": false,
@@ -14950,7 +14858,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Force Potency",
@@ -15134,12 +15042,9 @@
         "Elemental Convection",
         "Endless Barrier",
         "Eyrin's Haste",
-        "Killing Field",
         "Mystic's Ruthless Blade",
-        "One for All",
         "Slow Mercy",
         "Storm's Succor",
-        "Stormwatch",
         "Tempest of Rho",
         "The Rushdown",
         "Ticking Force-Bomb",
@@ -15397,13 +15302,6 @@
           "icon_url": "icons/game/Spinning_Blaster_6_0.png"
         },
         {
-          "name": "Pugnacity",
-          "key": "Pugnacity",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/combattechnique.png"
-        },
-        {
           "name": "Smuggle",
           "key": "Smuggle",
           "off_gcd": true,
@@ -15423,6 +15321,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/surrender.png"
+        },
+        {
+          "name": "Truculence",
+          "key": "Truculence",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -15564,17 +15469,14 @@
         }
       ],
       "tacticals": [
-        "Acid Lash",
         "Artistic Insights",
         "Augmented Holocomm",
         "Catalyzed Toxins",
         "Combat Medic Training",
         "Critical Surgery",
-        "Diagnostics Probe",
         "Explosive Cells",
         "Regenerative Waves",
         "Surgical Shiv",
-        "Synox Shots",
         "Viral Elements",
         "Volatile Strike",
         "A Breath of Fresh Air",
@@ -15847,13 +15749,6 @@
           "icon_url": "icons/game/Spinning_Blaster_6_0.png"
         },
         {
-          "name": "Pugnacity",
-          "key": "Pugnacity",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/combattechnique.png"
-        },
-        {
           "name": "Smuggle",
           "key": "Smuggle",
           "off_gcd": true,
@@ -15873,6 +15768,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/surrender.png"
+        },
+        {
+          "name": "Truculence",
+          "key": "Truculence",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -16014,17 +15916,14 @@
         }
       ],
       "tacticals": [
-        "Acid Lash",
         "Artistic Insights",
         "Augmented Holocomm",
         "Catalyzed Toxins",
         "Combat Medic Training",
         "Critical Surgery",
-        "Diagnostics Probe",
         "Explosive Cells",
         "Regenerative Waves",
         "Surgical Shiv",
-        "Synox Shots",
         "Viral Elements",
         "Volatile Strike",
         "A Breath of Fresh Air",
@@ -16283,13 +16182,6 @@
           "icon_url": "icons/game/Spinning_Blaster_6_0.png"
         },
         {
-          "name": "Pugnacity",
-          "key": "Pugnacity",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/combattechnique.png"
-        },
-        {
           "name": "Smuggle",
           "key": "Smuggle",
           "off_gcd": true,
@@ -16309,6 +16201,13 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/surrender.png"
+        },
+        {
+          "name": "Truculence",
+          "key": "Truculence",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         }
       ],
       "skill_tree": [
@@ -16450,17 +16349,14 @@
         }
       ],
       "tacticals": [
-        "Acid Lash",
         "Artistic Insights",
         "Augmented Holocomm",
         "Catalyzed Toxins",
         "Combat Medic Training",
         "Critical Surgery",
-        "Diagnostics Probe",
         "Explosive Cells",
         "Regenerative Waves",
         "Surgical Shiv",
-        "Synox Shots",
         "Viral Elements",
         "Volatile Strike",
         "A Breath of Fresh Air",
@@ -16635,6 +16531,13 @@
           "icon_url": "icons/game/quickkick.png"
         },
         {
+          "name": "Frenzy",
+          "key": "Frenzy",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Guarded by the Force",
           "key": "Guarded_by_the_Force",
           "off_gcd": true,
@@ -16667,7 +16570,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Saber Ward",
@@ -16682,13 +16585,6 @@
           "off_gcd": true,
           "from_tree": true,
           "icon_url": "icons/game/promulgator.png"
-        },
-        {
-          "name": "Valorous Call",
-          "key": "Valorous_Call",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/auraofcertainty.png"
         },
         {
           "name": "Zen",
@@ -16721,7 +16617,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediKnight.png"
+              "icon_url": "icons/game/jediknight.png"
             },
             {
               "name": "Debilitating Slashes",
@@ -16841,7 +16737,6 @@
         "Cauterized Coronary",
         "Defel Spliced Genes",
         "Enrage Crush",
-        "Fanged God Form",
         "Force Barter",
         "Frenzied Power",
         "Grievous Wounds",
@@ -16850,8 +16745,6 @@
         "Malmourral Mask",
         "No Time for Fools",
         "Perseverance",
-        "Shard of Mortis",
-        "Spiteful Saber",
         "The Prosecution",
         "Thirsty Blade",
         "Tome of Unyielding Blades",
@@ -16995,7 +16888,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediKnight.png"
+          "icon_url": "icons/game/jediknight.png"
         },
         {
           "name": "Strike",
@@ -17024,6 +16917,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/momentousblow.png"
+        },
+        {
+          "name": "Enlightenment",
+          "key": "Enlightenment",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Force Camouflage",
@@ -17072,7 +16972,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Saber Ward",
@@ -17087,13 +16987,6 @@
           "off_gcd": true,
           "from_tree": true,
           "icon_url": "icons/game/promulgator.png"
-        },
-        {
-          "name": "Valorous Call",
-          "key": "Valorous_Call",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/auraofcertainty.png"
         },
         {
           "name": "Zen",
@@ -17126,7 +17019,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediKnight.png"
+              "icon_url": "icons/game/jediknight.png"
             },
             {
               "name": "Debilitating Slashes",
@@ -17246,7 +17139,6 @@
         "Cauterized Coronary",
         "Defel Spliced Genes",
         "Enrage Crush",
-        "Fanged God Form",
         "Force Barter",
         "Frenzied Power",
         "Grievous Wounds",
@@ -17255,8 +17147,6 @@
         "Malmourral Mask",
         "No Time for Fools",
         "Perseverance",
-        "Shard of Mortis",
-        "Spiteful Saber",
         "The Prosecution",
         "Thirsty Blade",
         "Tome of Unyielding Blades",
@@ -17400,7 +17290,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediKnight.png"
+          "icon_url": "icons/game/jediknight.png"
         },
         {
           "name": "Strike",
@@ -17422,6 +17312,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/momentousblow.png"
+        },
+        {
+          "name": "Enlightenment",
+          "key": "Enlightenment",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Force Camouflage",
@@ -17477,7 +17374,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Saber Ward",
@@ -17492,13 +17389,6 @@
           "off_gcd": true,
           "from_tree": true,
           "icon_url": "icons/game/promulgator.png"
-        },
-        {
-          "name": "Valorous Call",
-          "key": "Valorous_Call",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/auraofcertainty.png"
         },
         {
           "name": "Zen",
@@ -17531,7 +17421,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediKnight.png"
+              "icon_url": "icons/game/jediknight.png"
             },
             {
               "name": "Debilitating Slashes",
@@ -17651,7 +17541,6 @@
         "Cauterized Coronary",
         "Defel Spliced Genes",
         "Enrage Crush",
-        "Fanged God Form",
         "Force Barter",
         "Frenzied Power",
         "Grievous Wounds",
@@ -17660,8 +17549,6 @@
         "Malmourral Mask",
         "No Time for Fools",
         "Perseverance",
-        "Shard of Mortis",
-        "Spiteful Saber",
         "The Prosecution",
         "Thirsty Blade",
         "Tome of Unyielding Blades",
@@ -17808,18 +17695,18 @@
           "icon_url": "icons/game/lunge.png"
         },
         {
-          "name": "Spinning Strike",
-          "key": "Spinning_Strike",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/twirl.png"
-        },
-        {
           "name": "Stealth",
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/shadowwalk.png"
+        },
+        {
+          "name": "Strike Down",
+          "key": "Strike_Down",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Vaulting Slash",
@@ -17861,7 +17748,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Force Potency",
@@ -18045,8 +17932,6 @@
         }
       ],
       "tacticals": [
-        "Ancient Tome of Exar Kun",
-        "Blade of the Elements",
         "Chant of Regeneration",
         "Friend of the Force",
         "Go to Sleep, Go to Sleep! ",
@@ -18058,7 +17943,6 @@
         "The Awakened Flame",
         "Traumatizer",
         "Two Cloaks",
-        "Two Time Trouble",
         "Ward of the Continuum",
         "A Breath of Fresh Air",
         "Biorhythm",
@@ -18229,18 +18113,18 @@
           "icon_url": "icons/game/spinningKick.png"
         },
         {
-          "name": "Spinning Strike",
-          "key": "Spinning_Strike",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/twirl.png"
-        },
-        {
           "name": "Stealth",
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/shadowwalk.png"
+        },
+        {
+          "name": "Strike Down",
+          "key": "Strike_Down",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Whirling Blow",
@@ -18275,7 +18159,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Force Potency",
@@ -18466,8 +18350,6 @@
         }
       ],
       "tacticals": [
-        "Ancient Tome of Exar Kun",
-        "Blade of the Elements",
         "Chant of Regeneration",
         "Friend of the Force",
         "Go to Sleep, Go to Sleep! ",
@@ -18479,7 +18361,6 @@
         "The Awakened Flame",
         "Traumatizer",
         "Two Cloaks",
-        "Two Time Trouble",
         "Ward of the Continuum",
         "A Breath of Fresh Air",
         "Biorhythm",
@@ -18622,13 +18503,6 @@
           "icon_url": "icons/game/ass_phantom_stride.png"
         },
         {
-          "name": "Spinning Strike",
-          "key": "Spinning_Strike",
-          "off_gcd": false,
-          "from_tree": false,
-          "icon_url": "icons/game/twirl.png"
-        },
-        {
           "name": "Squelch",
           "key": "Squelch",
           "off_gcd": false,
@@ -18641,6 +18515,13 @@
           "off_gcd": false,
           "from_tree": false,
           "icon_url": "icons/game/shadowwalk.png"
+        },
+        {
+          "name": "Strike Down",
+          "key": "Strike_Down",
+          "off_gcd": false,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
         },
         {
           "name": "Whirling Blow",
@@ -18675,7 +18556,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringResolve.png"
+          "icon_url": "icons/game/unwaveringresolve.png"
         },
         {
           "name": "Force Potency",
@@ -18859,8 +18740,6 @@
         }
       ],
       "tacticals": [
-        "Ancient Tome of Exar Kun",
-        "Blade of the Elements",
         "Chant of Regeneration",
         "Friend of the Force",
         "Go to Sleep, Go to Sleep! ",
@@ -18872,7 +18751,6 @@
         "The Awakened Flame",
         "Traumatizer",
         "Two Cloaks",
-        "Two Time Trouble",
         "Ward of the Continuum",
         "A Breath of Fresh Air",
         "Biorhythm",
@@ -19064,6 +18942,13 @@
           "icon_url": "icons/game/sleepdart.png"
         },
         {
+          "name": "Personal Heavy Ordnance",
+          "key": "Personal_Heavy_Ordnance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Reactive Shield",
           "key": "Reactive_Shield",
           "off_gcd": true,
@@ -19090,13 +18975,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/battlefrenzy.png"
-        },
-        {
-          "name": "Shoulder Cannon",
-          "key": "Shoulder_Cannon",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/powerloaders.png"
         },
         {
           "name": "Sonic Round",
@@ -19254,7 +19132,6 @@
       "tacticals": [
         "Energized Vambrace",
         "Explosive Weaponry",
-        "Flame Detonation",
         "Flame Dissipation",
         "Flying Fists",
         "Hotswap",
@@ -19263,8 +19140,6 @@
         "Powered Detonator",
         "Powerlode",
         "Second Contract",
-        "Superheated Fuel",
-        "Thermal Screen",
         "A Breath of Fresh Air",
         "Biorhythm",
         "Durasteel Wall",
@@ -19464,6 +19339,13 @@
           "icon_url": "icons/game/sleepdart.png"
         },
         {
+          "name": "Personal Heavy Ordnance",
+          "key": "Personal_Heavy_Ordnance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Reactive Shield",
           "key": "Reactive_Shield",
           "off_gcd": true,
@@ -19497,13 +19379,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/battlefrenzy.png"
-        },
-        {
-          "name": "Shoulder Cannon",
-          "key": "Shoulder_Cannon",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/powerloaders.png"
         },
         {
           "name": "Sonic Round",
@@ -19661,7 +19536,6 @@
       "tacticals": [
         "Energized Vambrace",
         "Explosive Weaponry",
-        "Flame Detonation",
         "Flame Dissipation",
         "Flying Fists",
         "Hotswap",
@@ -19670,8 +19544,6 @@
         "Powered Detonator",
         "Powerlode",
         "Second Contract",
-        "Superheated Fuel",
-        "Thermal Screen",
         "A Breath of Fresh Air",
         "Biorhythm",
         "Durasteel Wall",
@@ -19864,6 +19736,20 @@
           "icon_url": "icons/game/sleepdart.png"
         },
         {
+          "name": "Personal Heavy Ordnance",
+          "key": "Personal_Heavy_Ordnance",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/powerloaders.png"
+        },
+        {
+          "name": "Personal Heavy Ordnance Volley",
+          "key": "Personal_Heavy_Ordnance_Volley",
+          "off_gcd": true,
+          "from_tree": false,
+          "icon_url": "icons/game/poisonmeat.png"
+        },
+        {
           "name": "Reactive Shield",
           "key": "Reactive_Shield",
           "off_gcd": true,
@@ -19890,13 +19776,6 @@
           "off_gcd": true,
           "from_tree": false,
           "icon_url": "icons/game/battlefrenzy.png"
-        },
-        {
-          "name": "Shoulder Cannon",
-          "key": "Shoulder_Cannon",
-          "off_gcd": true,
-          "from_tree": false,
-          "icon_url": "icons/game/powerloaders.png"
         },
         {
           "name": "Sonic Round",
@@ -20054,7 +19933,6 @@
       "tacticals": [
         "Energized Vambrace",
         "Explosive Weaponry",
-        "Flame Detonation",
         "Flame Dissipation",
         "Flying Fists",
         "Hotswap",
@@ -20063,8 +19941,6 @@
         "Powered Detonator",
         "Powerlode",
         "Second Contract",
-        "Superheated Fuel",
-        "Thermal Screen",
         "A Breath of Fresh Air",
         "Biorhythm",
         "Durasteel Wall",
@@ -20099,18 +19975,14 @@
     "A Breath of Fresh Air",
     "A Healing Hand",
     "A Vicious Cycle",
-    "Acid Lash",
-    "Agitating Energies",
     "Airborne Agents",
     "All for One",
     "An Explosive Return",
-    "Ancient Tome of Exar Kun",
     "Andeddu's Malevolence",
     "Artistic Insights",
     "Augmented Holocomm",
     "B-0 Differential Targeting System",
     "Biorhythm",
-    "Blade of the Elements",
     "Burning Bright",
     "CS-3 Velocity Holo-Dampener",
     "Catalyzed Toxins",
@@ -20121,21 +19993,15 @@
     "Continuous Fire",
     "Cool Your Jets",
     "Critical Surgery",
-    "Cut to Pieces",
     "Defel Spliced Genes",
-    "Diagnostics Probe",
     "Durasteel Wall",
     "Elemental Convection",
     "Endless Barrier",
-    "Energized Charges",
     "Energized Vambrace",
     "Enrage Crush",
-    "Exploited Weakness",
     "Explosive Cells",
     "Explosive Weaponry",
     "Eyrin's Haste",
-    "Fanged God Form",
-    "Flame Detonation",
     "Flame Dissipation",
     "Flying Fists",
     "Force Barter",
@@ -20155,11 +20021,9 @@
     "Jerra's Persistence",
     "Jettison",
     "Joiner's Pressure",
-    "Killing Field",
     "Kolto Bombardment",
     "Kolto Vapors",
     "Krall's Accord",
-    "Leviathan's Hide",
     "Luck Always Changes",
     "MG-2 Polygrade Dispersal Caps",
     "Magnetic Resonance",
@@ -20171,37 +20035,28 @@
     "Neural Trigger",
     "No Time for Fools",
     "Oil Fire",
-    "One for All",
     "Overwhelming Offense",
     "Perseverance",
     "Personal Stairconditioner",
     "Power Cycle",
     "Powered Detonator",
     "Powerlode",
-    "Primed Ignition",
     "Quick Escalation",
     "Rancor's Tail",
     "Refraction Point",
     "Regenerative Waves",
     "Reliquary of Time",
     "Rolling Boil",
-    "Running Restoration",
-    "Ruthless Interrogation",
     "SC-4 Treatment Scanner",
     "Second Contract",
     "Severance Pay",
-    "Shard of Mortis",
     "Shielding Shadow",
     "Shroud of a Shadow",
     "Slow Mercy",
     "Sniper Siege",
-    "Spiteful Saber",
     "Storm's Succor",
-    "Stormwatch",
-    "Superheated Fuel",
     "Surgical Shiv",
     "Syn's Second Amulet",
-    "Synox Shots",
     "T0-R0 Ionic Discharge",
     "Technical Debt",
     "Tempest of Rho",
@@ -20209,7 +20064,6 @@
     "The Life Warden",
     "The Prosecution",
     "The Rushdown",
-    "Thermal Screen",
     "Thermonuclear Fusion",
     "Thirsty Blade",
     "Throwing Arm",
@@ -20217,7 +20071,6 @@
     "Tome of Unyielding Blades",
     "Traumatizer",
     "Two Cloaks",
-    "Two Time Trouble",
     "Ultraviolet Blast",
     "Undying Cloak",
     "Unknowing Ancient Text",
@@ -20321,12 +20174,14 @@
       "explosiveprobe": "icons/game/abl_sm_gs_extra_shrapnel.png",
       "interrogationprobe": "icons/game/sonicprobe.png",
       "plasmaprobe": "icons/game/plasmaprobe.png",
+      "advancedtargetingsystem": "icons/game/poisonmeat.png",
       "corrosiveassault": "icons/game/abl_ag_op_corrosive_assault.png",
       "corrosivegrenade": "icons/game/stickygrenade.png",
       "lethalstrike": "icons/game/abl_ag_op_lethal_strike.png",
       "toxicblast": "icons/game/abl_ag_op_toxic_blast.png",
       "ambush": "icons/game/ambush.png",
       "followthrough": "icons/game/followthrough.png",
+      "doubletaptarget": "icons/game/poisonmeat.png",
       "penetratingblasts": "icons/game/abl_ag_sn_penetrating_blast.png",
       "snipervolley": "icons/game/abl_ag_sn_SniperVolley.png",
       "koltoinjection": "icons/game/koltoinfusion.png",
@@ -20336,11 +20191,13 @@
       "toxichaze": "icons/game/abl_sp_toxic_haze.png",
       "cull": "icons/game/abl_ag_sn_Cull.png",
       "lethalshot": "icons/game/abl_ag_sn_lethal_shot.png",
+      "targetedoutbreak": "icons/game/poisonmeat.png",
       "weakeningblast": "icons/game/defensivecommand.png",
       "sleepdart": "icons/game/sleepdart.png",
       "snipe": "icons/game/snipe.png",
       "stealth": "icons/game/stealth.png",
       "stimboost": "icons/game/stimulants.png",
+      "experimentalstim": "icons/game/poisonmeat.png",
       "suppressivefire": "icons/game/barrage.png",
       "tacticaloverdrive": "icons/game/Unstable_Stimpack_6_0.png",
       "tacticalsuperiority": "icons/game/uti_imp_rep_crit_chance_raid_buff.png",
@@ -20392,12 +20249,15 @@
       "magneticblast": "icons/game/abl_bh_pt_magnetic_blast.png",
       "poweryield": "icons/game/Orange_Energy_6_0.png",
       "retractableblade": "icons/game/retractableblade.png",
+      "personalheavyordnancesalvo": "icons/game/abl_pt_ap_shoulder_cannon_plus.png",
+      "personalheavyordnance": "icons/game/powerloaders.png",
       "thermaldetonator": "icons/game/thermaldetonator.png",
       "blazingbolts": "icons/game/abl_bh_me_blazing_bolts.png",
       "heatseekermissiles": "icons/game/heatseekermissiles.png",
       "primingshot": "icons/game/abl_bh_me_tracing_shot.png",
       "highvelocitysuperchargedgas": "icons/game/mercom_sg_arsenal_imp.png",
       "tracermissile": "icons/game/unexplodedmortarshell.png",
+      "explosiveventilation": "icons/game/poisonmeat.png",
       "healingscan": "icons/game/healingscan.png",
       "koltomissile": "icons/game/sonicmissle.png",
       "koltoshell": "icons/game/koltoshell.png",
@@ -20469,10 +20329,12 @@
       "severingslash": "icons/game/Severing_Slash_6_0.png",
       "shock": "icons/game/shock.png",
       "darkinfusion": "icons/game/darkInfusion.png",
+      "forcetorrent": "icons/game/abl_sorc_cor_force_lightning_plus.png",
       "innervate": "icons/game/drainingpresence.png",
       "rally": "icons/game/sorcsage_rally.png",
       "revivification": "icons/game/darkaffliction.png",
       "roamingmend": "icons/game/abl_si_so_roaming_mend.png",
+      "execution": "icons/game/poisonmeat.png",
       "darkward": "icons/game/swchildoftheempire.png",
       "depredatingvolts": "icons/game/abl_si_as_depredating_volts.png",
       "forcepull": "icons/game/forcePull.png",
@@ -20484,6 +20346,7 @@
       "eradicate": "icons/game/drainingforce.png",
       "leechingstrike": "icons/game/abl_si_as_leeching_strike.png",
       "chainlightning": "icons/game/chainLightning.png",
+      "lightningtorrent": "icons/game/abl_sorc_lightning_force_lightning_plus.png",
       "lightningbolt": "icons/game/abl_si_so_lightning_bolt.png",
       "lightningflash": "icons/game/abl_si_so_lightning_flash.png",
       "haltedoffensive": "icons/game/ass_pass_dark_bastion.png",
@@ -20493,6 +20356,7 @@
       "deathfield": "icons/game/deathfield.png",
       "demolish": "icons/game/abl_si_as_demolish.png",
       "forceleech": "icons/game/abl_si_so_force_leech.png",
+      "maddeningtorrent": "icons/game/abl_sorc_madness_force_lightning_plus.png",
       "deathbrand": "icons/game/sorcsage_death_brand_imp.png",
       "overloadedstrike": "icons/game/sorcsage_overloaded_strike_imp.png",
       "spike": "icons/game/spike.png",
@@ -20515,7 +20379,7 @@
       "enrage": "icons/game/rage.png",
       "enrageddefense": "icons/game/identifyweakness.png",
       "forcecamouflage": "icons/game/abl_sw_ma_force_camouflage.png",
-      "forcecharge": "icons/game/forceCharge.png",
+      "forcecharge": "icons/game/forcecharge.png",
       "forcechoke": "icons/game/choke.png",
       "forcepush": "icons/game/forcethrow.png",
       "forcescream": "icons/game/forcestream.png",
@@ -20532,20 +20396,24 @@
       "saberthrow": "icons/game/saberthrowsith.png",
       "saberward": "icons/game/lightsaberReflection.png",
       "annihilate": "icons/game/execute.png",
+      "rabidhealing": "icons/game/abl_mar_annhi_frenzy_plus.png",
       "deadlysaber": "icons/game/vengefulstrike.png",
       "forcerend": "icons/game/abl_sw_ma_force_gash.png",
       "forcefracture": "icons/game/warknight_force_lash_7_0_imp.png",
       "rupture": "icons/game/rupture.png",
+      "rabid": "icons/game/berserk.png",
       "devastatingblast": "icons/game/abl_sw_ma_devastating_blast.png",
       "ferocity": "icons/game/abl_sw_ma_ferocity.png",
       "gore": "icons/game/abl_sw_ma_gore.png",
       "massacre": "icons/game/overpower.png",
       "drivinggore": "icons/game/abl_sw_ma_gore.png",
+      "rabidprojection": "icons/game/poisonmeat.png",
       "aegisassault": "icons/game/abl_sw_ju_aegis_strike.png",
       "backhand": "icons/game/backhand.png",
       "crushingblow": "icons/game/crushingblow.png",
+      "blindtopain": "icons/game/poisonmeat.png",
       "invincible": "icons/game/cloakofpain.png",
-      "forcecrush": "icons/game/forceCrush.png",
+      "forcecrush": "icons/game/forcecrush.png",
       "furiousstrike": "icons/game/abl_sw_ju_furious_strike.png",
       "obliterate": "icons/game/saberstorm.png",
       "ragingburst": "icons/game/abl_sw_ju_raging_burst2.png",
@@ -20558,7 +20426,7 @@
       "sunderingassault": "icons/game/sunderingassault.png",
       "sweepingslash": "icons/game/whirlingassault.png",
       "taunt": "icons/game/taunt.png",
-      "threateningscream": "icons/game/intimidatingPresence.png",
+      "threateningscream": "icons/game/intimidatingpresence.png",
       "undyingrage": "icons/game/shadowcloak.png",
       "unleash": "icons/game/unleash.png",
       "unnaturalmight": "icons/game/swsithpureblood.png",
@@ -20676,7 +20544,7 @@
       "poweredinsulators": "icons/game/armortechupgrade2.png",
       "surgicalprecisionsystem": "icons/game/cyberneticexperiement.png",
       "warden": "icons/game/souterrimpirate.png",
-      "burnout": "icons/game/forceCrush.png",
+      "burnout": "icons/game/forcecrush.png",
       "firebug": "icons/game/elementaloverload.png",
       "flamesuit": "icons/game/rangedtankunlock.png",
       "heatedtools": "icons/game/toolbox.png",
@@ -20739,7 +20607,7 @@
       "darkbastion": "icons/game/ass_pass_dark_bastion.png",
       "darkbulwark": "icons/game/handdeflect.png",
       "electrify": "icons/game/lightningstrike.png",
-      "swellingshadows": "icons/game/forceCharge.png",
+      "swellingshadows": "icons/game/forcecharge.png",
       "torment": "icons/game/abl_si_as_torment.png",
       "ampedvoltage": "icons/game/ass_pass_amped_voltage.png",
       "assassinsmark": "icons/game/linetheshot.png",
@@ -20757,7 +20625,7 @@
       "fanaticism": "icons/game/frenzy.png",
       "forcedread": "icons/game/forcehorrors.png",
       "imbibe": "icons/game/venomsackrecolor.png",
-      "inevitabledemise": "icons/game/forceCrush.png",
+      "inevitabledemise": "icons/game/forcecrush.png",
       "leechinghunger": "icons/game/abl_si_as_sinister_succor.png",
       "nefariousmethods": "icons/game/lightningstorm.png",
       "profusehorror": "icons/game/abl_si_as_profuse_horror.png",
@@ -20766,7 +20634,7 @@
       "reverberatingforce": "icons/game/energyrebounder.png",
       "stormbrewing": "icons/game/abl_si_so_storm_brewing.png",
       "darkthunder": "icons/game/Volt_Flux_6_0.png",
-      "creepingdeath": "icons/game/forceCrush.png",
+      "creepingdeath": "icons/game/forcecrush.png",
       "devour": "icons/game/suffocate.png",
       "disintegration": "icons/game/crushingdarkness.png",
       "forcehorrors": "icons/game/forcehorrors.png",
@@ -20808,7 +20676,7 @@
       "enragedrend": "icons/game/abl_sw_ju_gushing_veins.png",
       "hastenedrend": "icons/game/sithescape.png",
       "hemorrhagingsmash": "icons/game/abl_sw_ma_hemorrhaging_smash.png",
-      "indefatigableonslaught": "icons/game/intimidatingPresence.png",
+      "indefatigableonslaught": "icons/game/intimidatingpresence.png",
       "juyomastery": "icons/game/abl_tr_co_forced_march.png",
       "swiftdemise": "icons/game/abl_sw_ma_swift_demise.png",
       "atarumastery": "icons/game/vicioussaber.png",
@@ -20862,8 +20730,10 @@
       "ruin": "icons/game/massivesmash.png",
       "vengeance": "icons/game/swsithpureblood.png",
       "acidblade": "icons/game/acidblade.png",
+      "acidlash": "icons/game/poisonmeat.png",
       "calculatedfrenzy": "icons/game/opportunity.png",
       "collateralstrike": "icons/game/stockstrike.png",
+      "criticalstims": "icons/game/poisonmeat.png",
       "culling": "icons/game/aimboost.png",
       "advancedstealth": "icons/game/agesmu_advanced_stealth_imp.png",
       "tacticalcritical": "icons/game/agesmu_taccrit_7_0_imp.png",
@@ -20891,9 +20761,11 @@
       "calculatedmeasures": "icons/game/upgrade_build_energy.png",
       "criticalinterrogation": "icons/game/upgrade_critChance.png",
       "shockingblast": "icons/game/upgrade_damageSustained.png",
+      "ruthlessinterrogation": "icons/game/poisonmeat.png",
       "scatterbombs": "icons/game/scatterbombs.png",
       "systemsupgrade": "icons/game/Black_Panel_Buttons_6_0.png",
       "combatstims": "icons/game/stimulants.png",
+      "corrosiveshots": "icons/game/poisonmeat.png",
       "fatality": "icons/game/focusedsights.png",
       "lethalpurpose": "icons/game/assassinstraining.png",
       "tacticaloffense": "icons/game/agesmu_tac_stims_imp.png",
@@ -20906,6 +20778,7 @@
       "corrosiverefund": "icons/game/upgrade_lessCost_energy.png",
       "criticalgrenade": "icons/game/upgrade_critChance.png",
       "quickening": "icons/game/trenchhealer.png",
+      "corrosivefollowthrough": "icons/game/poisonmeat.png",
       "doublelaze": "icons/game/rifleflashguard.png",
       "finishthejob": "icons/game/abl_ag_sn_finish_the_job.png",
       "honedshots": "icons/game/abl_agsm_sngs_honed_shot.png",
@@ -20924,6 +20797,7 @@
       "curativejolt": "icons/game/abl_ag_op_curative_swell.png",
       "incisiveaction": "icons/game/cyberneticexperiement.png",
       "medicalengineering": "icons/game/luminescentcells1.png",
+      "doubledose": "icons/game/poisonmeat.png",
       "stimburst": "icons/game/agesmu_stim_burst_7_0_imp.png",
       "tacticaleffectiveness": "icons/game/agesmu_tac_stims_imp.png",
       "clevercountermeasures": "icons/game/evasion.png",
@@ -20935,6 +20809,7 @@
       "nanotechstim": "icons/game/upgrade_cooldown.png",
       "patientstudies": "icons/game/imperialdatapad.png",
       "surgicalprecision": "icons/game/surveyorskit.png",
+      "tacticalprobe": "icons/game/poisonmeat.png",
       "toxscreen": "icons/game/cyborgveteran.png",
       "curbingstrategies": "icons/game/abl_ag_op_noxious_knives.png",
       "shattersnipe": "icons/game/snipe.png",
@@ -20946,9 +20821,11 @@
       "evasiveimperative": "icons/game/sprint.png",
       "infiltrator": "icons/game/stealth.png",
       "medshield": "icons/game/medshield.png",
+      "revitalizers": "icons/game/reanimation.png",
       "snapshot": "icons/game/rifles.png",
       "vitalregulators": "icons/game/rapidscan.png",
       "corrosivemine": "icons/game/corrosivemine.png",
+      "exploitedweakness": "icons/game/poisonmeat.png",
       "lethaltakedown": "icons/game/cannonheal.png",
       "integratedtoxins": "icons/game/Tech_Bracer_2_6_0.png",
       "criticalcompounds": "icons/game/agesmu_crit_compounds_imp.png",
@@ -20965,6 +20842,7 @@
       "manhunter": "icons/game/frenzy.png",
       "energyburn": "icons/game/pt_pass_energy_burn.png",
       "energyrebounder": "icons/game/absorbtionfield.png",
+      "flamedetonation": "icons/game/abl_pt_ap_passive_flame_detonation.png",
       "highenergygascylinder": "icons/game/armorpiercingclip.png",
       "advancedshielding": "icons/game/adv_shielding_imp.png",
       "advancedyield": "icons/game/abl_bh_pt_override_pressure_limiters.png",
@@ -20981,6 +20859,7 @@
       "sonicdefense": "icons/game/assaulttech.png",
       "barrage": "icons/game/rioteer.png",
       "blowback": "icons/game/abl_bhtr_meco_blowback.png",
+      "burningshot": "icons/game/poisonmeat.png",
       "highvelocitygascylinder": "icons/game/piercingshot.png",
       "hunterkillerdamagereduction": "icons/game/easy_prey_imp.png",
       "terminalvelocity": "icons/game/armorpiercingclip.png",
@@ -20998,6 +20877,7 @@
       "shellshield": "icons/game/merc_comm_uti_supercharged_defense.png",
       "splashingshells": "icons/game/mercom_splashing_shells_imp.png",
       "proactivemedicine": "icons/game/armament3.png",
+      "runningrestoration": "icons/game/poisonmeat.png",
       "automateddefenses": "icons/game/adrenelinerush.png",
       "chargedgauntlets": "icons/game/linetheshot.png",
       "consumingflames": "icons/game/abl_bh_pt_firestorm.png",
@@ -21012,7 +20892,9 @@
       "primedrailshot": "icons/game/merc_uti_adhesive_supplements.png",
       "whistlingbirds": "icons/game/missilefan.png",
       "superheatedflamethrower": "icons/game/bountyhunter.png",
+      "superheatedfuel": "icons/game/abl_pt_pyro_passive_superheated_fuel.png",
       "earlyignition": "icons/game/abl_bh_me_anticipatory_ignition.png",
+      "energizer": "icons/game/poisonmeat.png",
       "innovativeparticleaccelerator": "icons/game/terminate.png",
       "impactexplosives": "icons/game/shockround.png",
       "relentlessordnance": "icons/game/Colliding_Bolts_6_0.png",
@@ -21034,6 +20916,7 @@
       "heatrelease": "icons/game/electronics.png",
       "shieldenhancers": "icons/game/abl_bhtr_ptvg_shield_enhancers.png",
       "shieldvents": "icons/game/droideye.png",
+      "thermalscreen": "icons/game/abl_pt_shield_passive_thermal_screen.png",
       "afterburners": "icons/game/jetboost.png",
       "gyroscopicalignmentjets": "icons/game/determination.png",
       "hitman": "icons/game/pistolwhip.png",
@@ -21062,6 +20945,7 @@
       "corruptedbastion": "icons/game/sorcsage_corrupted_defense_imp.png",
       "darkresurgence": "icons/game/smugglerrecuperate.png",
       "polarizing": "icons/game/polarityCharge.png",
+      "oneforall": "icons/game/abl_sorc_corr_passive_oneforall.png",
       "renewal": "icons/game/abl_sijc_sosa_renewal.png",
       "purity": "icons/game/casting.png",
       "sustainingdarkness": "icons/game/abl_si_so_forbidding_fervor.png",
@@ -21082,11 +20966,13 @@
       "twilightward": "icons/game/upgrade_damageDirect_force.png",
       "mountingdarkness": "icons/game/abl_si_sa_MountingDarkness.png",
       "premonition": "icons/game/drain_life.png",
+      "redirectedwrath": "icons/game/poisonmeat.png",
       "shroudofdarkness": "icons/game/abl_si_as_shroud_darkness.png",
       "darkswell": "icons/game/disappear.png",
       "duplicity": "icons/game/sunderingassault.png",
       "electricambush": "icons/game/chargedgauntlets.png",
       "entropicfield": "icons/game/highenergyclip.png",
+      "highvoltage": "icons/game/poisonmeat.png",
       "induction": "icons/game/force_crush.png",
       "lightningcritical": "icons/game/sinshad_light_critical_imp.png",
       "lightningengine": "icons/game/sinshad_light_engine_imp.png",
@@ -21111,6 +20997,7 @@
       "eradicationray": "icons/game/upgrade_damageAdd_kinetic.png",
       "raze": "icons/game/rupture.png",
       "recklesshatred": "icons/game/assassinstraining.png",
+      "thrashingterror": "icons/game/poisonmeat.png",
       "chargedreaction": "icons/game/abl_si_so_charged_reaction.png",
       "conduction": "icons/game/swchildoftheempire.png",
       "convection": "icons/game/lightningstrike.png",
@@ -21128,10 +21015,12 @@
       "insulatingblast": "icons/game/abl_si_so_enlivening_entropy.png",
       "offbalance": "icons/game/sorc_sage_uti_dizzying_force.png",
       "thunderandlightning": "icons/game/abl_si_so_tempest_mastery.png",
+      "stormwatch": "icons/game/abl_sorc_lightning_passive_stormwatch.png",
       "subversion": "icons/game/lastresort.png",
       "darkecho": "icons/game/abl_si_so_death_ripple.png",
       "deathmark": "icons/game/alienskull.png",
       "fulminatingcurrent": "icons/game/sorc_pass_fulminating_current.png",
+      "killingfield": "icons/game/abl_sorc_madness_passive_killing_field.png",
       "lightningburns": "icons/game/crushed.png",
       "corrupteddefense": "icons/game/abl_sw_ju_consuming_power.png",
       "sustainedcorruption": "icons/game/suffocate.png",
@@ -21178,11 +21067,13 @@
       "bloodwave": "icons/game/upgrade_addAOE.png",
       "rupturingrage": "icons/game/upgrade_debuff.png",
       "pulverize": "icons/game/jumpingstrike.png",
+      "vicioussaber": "icons/game/poisonmeat.png",
       "ataruform": "icons/game/ataru.png",
       "bloodfrenzy": "icons/game/cc_attack.png",
       "execute": "icons/game/abl_si_as_shroud_madness.png",
       "forcevigor": "icons/game/chargedupforce.png",
       "frenziedsabers": "icons/game/reflection.png",
+      "fangofmortis": "icons/game/II_Lightsabers_Red_6_0.png",
       "quickness": "icons/game/warknight_quickness_7_0_imp.png",
       "swiftness": "icons/game/warknight_swiftness_7_0_imp.png",
       "berserkgore": "icons/game/upgrade_critChance.png",
@@ -21206,8 +21097,10 @@
       "obliteration": "icons/game/upgrade_increaseTargets.png",
       "seethingdefense": "icons/game/upgrade_buff.png",
       "rout": "icons/game/meleedpsunlock.png",
+      "shiichoobliteration": "icons/game/abl_mar_fury_passive_obliterate.png",
       "bladebarricade": "icons/game/hailofbolts.png",
       "defensiveslashes": "icons/game/jugg_pass_defensive_slashes.png",
+      "leviathanshide": "icons/game/poisonmeat.png",
       "warmachine": "icons/game/warknight_crit_defense_7_0_imp.png",
       "markedfordeath": "icons/game/warknight_marked_focus_7_0_imp.png",
       "unrelentingfocus": "icons/game/sw_jk_blade_barrage.png",
@@ -21223,7 +21116,7 @@
       "soresuform": "icons/game/soresu.png",
       "overwhelmingslashes": "icons/game/sw_jk_blade_barrage.png",
       "projectedscream": "icons/game/whirling_blow.png",
-      "snaringslash": "icons/game/jediKnight.png",
+      "snaringslash": "icons/game/jediknight.png",
       "battlecry": "icons/game/nightmare.png",
       "cascadingpower": "icons/game/elementaloverload.png",
       "dominate": "icons/game/thunder.png",
@@ -21235,6 +21128,7 @@
       "rageengine": "icons/game/upgrade_cooldown.png",
       "overpower": "icons/game/meleedpsunlock.png",
       "shockwave": "icons/game/riflegrenade.png",
+      "unknowingrage": "icons/game/poisonmeat.png",
       "cloakofretribution": "icons/game/standoff.png",
       "crushingfist": "icons/game/smash.png",
       "extendingroar": "icons/game/abl_sw_ju_extending_ire.png",
@@ -21252,6 +21146,7 @@
       "unyielding": "icons/game/chargedgauntlets.png",
       "warmaster": "icons/game/rampage.png",
       "warmonger": "icons/game/guard_uti_ardent_advocate.png",
+      "bloodyvengeance": "icons/game/poisonmeat.png",
       "destroyer": "icons/game/throwexecute.png",
       "drainingscream": "icons/game/forcestream.png",
       "eviscerate": "icons/game/sithwarrior.png",
@@ -21285,7 +21180,7 @@
       "forceempowerment": "icons/game/uti_imp_rep_power_raid_buff.png",
       "forcelift": "icons/game/skydrop.png",
       "forcemend": "icons/game/prioritymedevac2.png",
-      "forceofwill": "icons/game/unwaveringResolve.png",
+      "forceofwill": "icons/game/unwaveringresolve.png",
       "forcepotency": "icons/game/agonizingsaber.png",
       "forceslow": "icons/game/movementslowed.png",
       "forcespeed": "icons/game/forcespeed.png",
@@ -21315,11 +21210,13 @@
       "shiftedbalance": "icons/game/abl_jc_sh_prolific_justice.png",
       "destructivewave": "icons/game/sonicboom.png",
       "severforce": "icons/game/sacrifice.png",
+      "psychokineticchannel": "icons/game/poisonmeat.png",
       "vanquish": "icons/game/abl_jc_sh_vanquish.png",
       "cascadingdebris": "icons/game/abl_jc_sh_cascading_debris.png",
       "forcepull": "icons/game/forcePull.png",
       "kineticward": "icons/game/abl_jc_sh_KineticWard.png",
       "slowtime": "icons/game/attackslowed.png",
+      "strikedown": "icons/game/poisonmeat.png",
       "clairvoyantstrike": "icons/game/inspiringstrike.png",
       "lowslash": "icons/game/lowslash.png",
       "psychokineticblast": "icons/game/abl_jc_sh_psychokinetic_blast.png",
@@ -21328,6 +21225,7 @@
       "healingtrance": "icons/game/rejuvinate.png",
       "keeperofpeace": "icons/game/sorcsage_rally.png",
       "salvation": "icons/game/onewiththeforce.png",
+      "forcechannel": "icons/game/jediconsular.png",
       "wanderingmend": "icons/game/abl_jc_sa_wandering_mend.png",
       "serenitystrike": "icons/game/abl_jc_sh_serenity_strike.png",
       "squelch": "icons/game/empathy.png",
@@ -21335,6 +21233,7 @@
       "forcefulretribution": "icons/game/sorcsage_overloaded_strike_rep.png",
       "telekineticburst": "icons/game/abl_jc_sa_telekinetic_burst.png",
       "telekineticgust": "icons/game/abl_jc_sa_telekinetic_gust.png",
+      "kineticchannel": "icons/game/poisonmeat.png",
       "telekineticwave": "icons/game/telekineticblast.png",
       "turbulence": "icons/game/turbulence.png",
       "spinningkick": "icons/game/spinningKick.png",
@@ -21370,7 +21269,7 @@
       "legslash": "icons/game/legslash.png",
       "pacify": "icons/game/empathy.png",
       "rebuke": "icons/game/auraofvalor.png",
-      "resolute": "icons/game/unwaveringResolve.png",
+      "resolute": "icons/game/unwaveringresolve.png",
       "riposte": "icons/game/abl_jk_gu_Riposte.png",
       "saberreflect": "icons/game/saberreflectjuggernaut.png",
       "saberthrow": "icons/game/saberthrow.png",
@@ -21380,7 +21279,11 @@
       "lance": "icons/game/abl_jk_se_lance.png",
       "drivinglance": "icons/game/abl_jk_se_lance.png",
       "precision": "icons/game/twinarcs.png",
+      "frenzy": "icons/game/poisonmeat.png",
       "zen": "icons/game/jkmiralukansurvivor.png",
+      "enlightenment": "icons/game/poisonmeat.png",
+      "enlightenedprojection": "icons/game/poisonmeat.png",
+      "tranquilendurance": "icons/game/poisonmeat.png",
       "guardianslash": "icons/game/flourish.png",
       "hiltbash": "icons/game/hiltstrike.png",
       "wardingcall": "icons/game/auraofinvincibility.png",
@@ -21399,8 +21302,9 @@
       "mercilessslash": "icons/game/cannonball.png",
       "forcefracture": "icons/game/warknight_force_lash_7_0_rep.png",
       "overloadsaber": "icons/game/vengefulstrike.png",
-      "slash": "icons/game/jediKnight.png",
-      "sunderingstrike": "icons/game/penetrateDefenses.png",
+      "enlightenedhealing": "icons/game/abl_sent_watch_zen_plus.png",
+      "slash": "icons/game/jediknight.png",
+      "sunderingstrike": "icons/game/penetratedefenses.png",
       "forcesweep": "icons/game/cycloneattack.png",
       "taunt": "icons/game/taunt.png",
       "transcendence": "icons/game/promulgator.png",
@@ -21435,12 +21339,14 @@
       "legshot": "icons/game/cripplingfire.png",
       "luckyshots": "icons/game/scorelliannomad.png",
       "pugnacity": "icons/game/combattechnique.png",
+      "truculence": "icons/game/poisonmeat.png",
       "pulsedetonator": "icons/game/concussionmissiles.png",
       "quickshot": "icons/game/hammershot.png",
       "quickdraw": "icons/game/quickDraw.png",
       "recuperate": "icons/game/smugglerrecuperate.png",
       "scamper": "icons/game/newrollscoundrel.png",
       "scramblingfield": "icons/game/ballisticshield.png",
+      "snakeeyes": "icons/game/poisonmeat.png",
       "dirtyblast": "icons/game/abl_sm_gs_dirty_blast.png",
       "hemorrhagingblast": "icons/game/abl_sm_sc_let_loose.png",
       "shrapbomb": "icons/game/fraggrenade.png",
@@ -21517,6 +21423,7 @@
       "riotstrike": "icons/game/battlefrenzy.png",
       "shouldercannon": "icons/game/powerloaders.png",
       "magbolt": "icons/game/abl_tr_co_mag_bolt.png",
+      "unthrottledrecharge": "icons/game/poisonmeat.png",
       "serratedbolt": "icons/game/abl_tr_co_serrated_bolt.png",
       "advancedmedicalprobe": "icons/game/advancedmedicalprobe.png",
       "koltobomb": "icons/game/healbomb.png",
@@ -21535,6 +21442,7 @@
       "plasmaflare": "icons/game/abl_tr_va_PlasmaFlare.png",
       "plasmatize": "icons/game/abl_tr_vg_plasmatize.png",
       "shockstrike": "icons/game/abl_tr_vg_shockstrike.png",
+      "personalheavyordnance": "icons/game/poisonmeat.png",
       "energyblast": "icons/game/inspiringcommand.png",
       "impactcharge": "icons/game/meleedpsunlock.png",
       "ionstorm": "icons/game/abl_tr_vg_ion_storm.png",
@@ -21548,6 +21456,7 @@
       "cellburst": "icons/game/abl_si_as_demolish.png",
       "gut": "icons/game/retractableblade.png",
       "balmorranadvancedweaponry": "icons/game/armament2.png",
+      "personalheavyordnancevolley": "icons/game/poisonmeat.png",
       "tacticalsurge": "icons/game/abl_tr_vg_tactical_surge.png",
       "sonicround": "icons/game/sonicgrenade.png",
       "suppressiondroid": "icons/game/probedroid.png",
@@ -21558,7 +21467,7 @@
       "superchargedcell": "icons/game/mercom_sg_io_rep.png",
       "techoverride": "icons/game/complexaccesscard.png",
       "tenacity": "icons/game/tenacity.png",
-      "appliedforce": "icons/game/penetrateDefenses.png",
+      "appliedforce": "icons/game/penetratedefenses.png",
       "criticalkinesis": "icons/game/railshot.png",
       "drainthoughts": "icons/game/drainingforce.png",
       "focusedinsight": "icons/game/salvation.png",
@@ -21589,7 +21498,7 @@
       "amnesty": "icons/game/sharedbenevolence.png",
       "clairvoyance": "icons/game/drainingpresence.png",
       "eruditemender": "icons/game/sage_pass_erudite_mender.png",
-      "forceshelter": "icons/game/mediumArmors.png",
+      "forceshelter": "icons/game/mediumarmors.png",
       "foresight": "icons/game/bhoutlaw.png",
       "immutableforce": "icons/game/comm_pass_frontline_medic.png",
       "preservation": "icons/game/forcearmor.png",
@@ -21661,7 +21570,7 @@
       "saberstrength": "icons/game/forceleap_old.png",
       "shiichomastery": "icons/game/abl_jk_gu_ShiiChoMastery.png",
       "swellingwinds": "icons/game/cycloneattack.png",
-      "swiftslash": "icons/game/jediKnight.png",
+      "swiftslash": "icons/game/jediknight.png",
       "singlesabermastery": "icons/game/juyo.png",
       "ardor": "icons/game/abl_jk_se_force_aegis.png",
       "contemplation": "icons/game/jkforcesensitiveorphan.png",
@@ -21670,7 +21579,7 @@
       "jedienforcer": "icons/game/auraofvalor.png",
       "jediwarden": "icons/game/cloudmind.png",
       "reiningreach": "icons/game/abl_jk_se_just_persuit.png",
-      "secondwind": "icons/game/unwaveringResolve.png",
+      "secondwind": "icons/game/unwaveringresolve.png",
       "stoic": "icons/game/sitwilekrenegade.png",
       "throughpeace": "icons/game/mindtrick.png",
       "trailblazer": "icons/game/abl_jk_gu_trailblazer.png",
@@ -21689,7 +21598,7 @@
       "burningsweep": "icons/game/abl_jk_se_burning_sweep.png",
       "focusedmelt": "icons/game/abl_bh_me_collateral_damage.png",
       "hastenedmelt": "icons/game/sithescape.png",
-      "inexhaustiblezeal": "icons/game/intimidatingPresence.png",
+      "inexhaustiblezeal": "icons/game/intimidatingpresence.png",
       "juyomastery": "icons/game/shrapround.png",
       "repellingblows": "icons/game/slash.png",
       "searingsaber": "icons/game/explosivefuel.png",
@@ -21755,7 +21664,7 @@
       "compoundingimpact": "icons/game/abl_sm_gs_compounding_impact.png",
       "cripplingdiversion": "icons/game/abl_agsm_sngs_crippling_diversion.png",
       "efficientammo": "icons/game/abl_sm_gs_efficient_ammo.png",
-      "headsup": "icons/game/forceCharge.png",
+      "headsup": "icons/game/forcecharge.png",
       "holdyourground": "icons/game/cover.png",
       "holedup": "icons/game/mirilanyouthleader.png",
       "hotpursuit": "icons/game/desperatecommand.png",
@@ -21854,7 +21763,7 @@
       "smotheringslag": "icons/game/abl_tr_va_smothering_slag.png",
       "sonicrebounder": "icons/game/abl_tr_vg_sonic_rebounder.png",
       "strategicsupremacy": "icons/game/tacticalmap.png",
-      "tenaciousdefense": "icons/game/heavyArmors.png",
+      "tenaciousdefense": "icons/game/heavyarmors.png",
       "traumastabilizers": "icons/game/abl_tr_co_trauma_stabilizers.png",
       "combattechnique": "icons/game/callontheforce.png",
       "forcesynergy": "icons/game/vengefulstrike.png",
@@ -21862,6 +21771,7 @@
       "shadowstraining": "icons/game/stwilekrogue.png",
       "abundantjustice": "icons/game/abl_jc_sa_abundant_justice.png",
       "forcesuppression": "icons/game/forcesuppression.png",
+      "killingfield": "icons/game/poisonmeat.png",
       "enhancedforcespeed": "icons/game/forcespeed.png",
       "wardenoftheforce": "icons/game/jkmiralukansurvivor.png",
       "consuminglight": "icons/game/forcesuppression.png",
@@ -21889,6 +21799,7 @@
       "particleacceleration": "icons/game/chaffflare.png",
       "pulsatingforce": "icons/game/abl_jc_sh_PulsatingForce.png",
       "rapidrecovery": "icons/game/feint.png",
+      "redirectedwrath": "icons/game/poisonmeat.png",
       "shadowwrap": "icons/game/stealthbackstab.png",
       "shadowsight": "icons/game/unleash.png",
       "circlingshadows": "icons/game/rapidshots.png",
@@ -21904,6 +21815,7 @@
       "potentperception": "icons/game/upgrade_cooldown.png",
       "visionengine": "icons/game/upgrade_damageDirect_force.png",
       "visionarydefense": "icons/game/upgrade_buff.png",
+      "perfectclairvoyance": "icons/game/poisonmeat.png",
       "potentshadows": "icons/game/agonizingsaber.png",
       "profundity": "icons/game/jkforcesensitiveorphan.png",
       "shadowtechnique": "icons/game/shadowtechnique.png",
@@ -21937,6 +21849,7 @@
       "smite": "icons/game/upgrade_increaseTargets.png",
       "potentserenity": "icons/game/assassinstraining.png",
       "reboundingforce": "icons/game/reflection.png",
+      "thrashingterror": "icons/game/poisonmeat.png",
       "cascadingforce": "icons/game/force.png",
       "clamoringforce": "icons/game/disturbance.png",
       "concentration": "icons/game/abl_jc_sa_Concentration.png",
@@ -21950,6 +21863,7 @@
       "incomingturbulence": "icons/game/abl_jc_sa_resonating_vibrations.png",
       "mentaldisparity": "icons/game/cloudmind_2.png",
       "offbalance": "icons/game/mentalfocus.png",
+      "stormwatch": "icons/game/poisonmeat.png",
       "telekineticeffusion": "icons/game/jcforceprodigy.png",
       "telekineticfocalpoint": "icons/game/ballisticdampers.png",
       "telekineticmomentum": "icons/game/chargedupforce.png",
@@ -21978,6 +21892,7 @@
       "combattrance": "icons/game/abl_jk_se_CombatTrance.png",
       "forcehealth": "icons/game/chargedupforce.png",
       "handofjustice": "icons/game/forcestrike.png",
+      "hyper": "icons/game/poisonmeat.png",
       "quickness": "icons/game/warknight_quickness_7_0_rep.png",
       "swiftness": "icons/game/warknight_swiftness_7_0_rep.png",
       "puncture": "icons/game/upgrade_increaseTargets.png",
@@ -22004,11 +21919,13 @@
       "zealousdefense": "icons/game/upgrade_buff.png",
       "zealousrevelation": "icons/game/upgrade_cooldown.png",
       "nimbleslashes": "icons/game/meleedpsunlock.png",
+      "shiichozealot": "icons/game/abl_sent_conc_passive_obliterate.png",
       "bladebarricade": "icons/game/disengage.png",
       "bladebarrier": "icons/game/absorbtionfield.png",
       "courage": "icons/game/zabraktracker.png",
       "defensiveswings": "icons/game/guard_pass_defensive_swings.png",
       "duststorm": "icons/game/coveredescape.png",
+      "leviathanshide": "icons/game/poisonmeat.png",
       "criticaldefense": "icons/game/warknight_crit_defense_7_0_rep.png",
       "markedfocus": "icons/game/warknight_marked_focus_7_0_rep.png",
       "threateningfocus": "icons/game/gatherstrength.png",
@@ -22027,10 +21944,11 @@
       "momentum": "icons/game/cc_follow.png",
       "protectivefocus": "icons/game/guard_pass_protective_focus.png",
       "singularity": "icons/game/riflegrenade.png",
+      "unknowingrage": "icons/game/poisonmeat.png",
       "zephyreanslash": "icons/game/twinarcs.png",
       "bladeburst": "icons/game/whirling_blow.png",
       "debilitatingslashes": "icons/game/immobilized.png",
-      "snaringslash": "icons/game/jediKnight.png",
+      "snaringslash": "icons/game/jediknight.png",
       "adamant": "icons/game/force_crush.png",
       "battlefieldcommand": "icons/game/guard_uti_ardent_advocate.png",
       "defiance": "icons/game/force_crush.png",
@@ -22049,6 +21967,7 @@
       "zealousjudgment": "icons/game/abl_jk_se_intrepid_fencer.png",
       "burningblade": "icons/game/agonizingsaber.png",
       "burningpurpose": "icons/game/burned.png",
+      "bloodyvengeance": "icons/game/poisonmeat.png",
       "forcerush": "icons/game/disturbance.png",
       "keening": "icons/game/forcestrike.png",
       "searingmeditation": "icons/game/warknight_meditation_7_0_rep.png",
@@ -22074,12 +21993,14 @@
       "flamingwave": "icons/game/upgrade_addAOE.png",
       "plasmablades": "icons/game/blazingsabers.png",
       "smolderingburns": "icons/game/sent_pass_smoldering_burns.png",
+      "vicioussaber": "icons/game/abl_sent_watch_passive_viscious_saber.png",
       "visionary": "icons/game/jkmiralukansurvivor.png",
       "readyforanything": "icons/game/riflerangefinderdevice.png",
       "bloodymayhem": "icons/game/abl_sm_gu_hemorrhaging_havoc.png",
       "dirtyshot": "icons/game/rioteer.png",
       "fightingspirit": "icons/game/cc_aggressive.png",
       "incendiarymine": "icons/game/improvisedmine.png",
+      "exploitedweakness": "icons/game/poisonmeat.png",
       "criticalcompounds": "icons/game/agesmu_crit_compounds_rep.png",
       "focusedfusion": "icons/game/agesmu_focused_laze_rep.png",
       "dodgestance": "icons/game/abl_ag_sn_countermeasures.png",
@@ -22102,6 +22023,7 @@
       "explosiverefund": "icons/game/upgrade_lessCost_energy.png",
       "shrapdefense": "icons/game/upgrade_damageDirect_tech.png",
       "pugnacious": "icons/game/combattechnique.png",
+      "sanguineshots": "icons/game/poisonmeat.png",
       "scurry": "icons/game/trenchhealer.png",
       "unfairadvantage": "icons/game/rioteer.png",
       "blazingspeed": "icons/game/terminate.png",
@@ -22115,6 +22037,7 @@
       "aimassist": "icons/game/upgrade_critChance.png",
       "calculatedmeasures": "icons/game/upgrade_build_energy.png",
       "shockingblast": "icons/game/upgrade_damageSustained.png",
+      "ruthlessinterrogation": "icons/game/poisonmeat.png",
       "saboteursutilitybelt": "icons/game/utilitybeltwithmanyslots.png",
       "sappingcharge": "icons/game/shocked.png",
       "scatterbombs": "icons/game/scatterbombs.png",
@@ -22124,6 +22047,7 @@
       "bootleggedremedy": "icons/game/abl_sm_sc_panacean_punch.png",
       "emergentemergencies": "icons/game/mirilanyouthleader.png",
       "exploratorysurgery": "icons/game/shiv.png",
+      "taketwo": "icons/game/poisonmeat.png",
       "medpacmastery": "icons/game/medkit.png",
       "healersedge": "icons/game/agesmu_tac_stims_rep.png",
       "inthezone": "icons/game/agesmu_taccrit_7_0_rep.png",
@@ -22136,6 +22060,9 @@
       "nutrientrichtechnologies": "icons/game/upgrade_cooldown.png",
       "patientstudies": "icons/game/republicdatapad.png",
       "psychmeds": "icons/game/lockout.png",
+      "underworldmedpac": "icons/game/poisonmeat.png",
+      "criticalfeeling": "icons/game/poisonmeat.png",
+      "flechetteburst": "icons/game/poisonmeat.png",
       "flechetteround": "icons/game/pointblankshot.png",
       "flyingfists": "icons/game/weakenresolve.png",
       "advancedstealth": "icons/game/agesmu_advanced_stealth_rep.png",
@@ -22163,6 +22090,7 @@
       "sharpshooterstouch": "icons/game/gun_pass_sharpshooters_touch.png",
       "smokingbarrels": "icons/game/bangbang.png",
       "staydown": "icons/game/abl_sm_gu_stay_down.png",
+      "corrosivefollowthrough": "icons/game/poisonmeat.png",
       "ballisticdampers": "icons/game/durablearmors.png",
       "coolunderpressure": "icons/game/rapidscan.png",
       "dirtytrickster": "icons/game/surrender.png",
@@ -22172,12 +22100,14 @@
       "scramble": "icons/game/sprint.png",
       "snapshot": "icons/game/blasters.png",
       "sneaky": "icons/game/stealth.png",
+      "surprisecomeback": "icons/game/reanimation.png",
       "upperhand": "icons/game/overcome.png",
       "intothefray": "icons/game/meleetankunlock.png",
       "plasmacell": "icons/game/plasmaclip.png",
       "reservedcables": "icons/game/frenzy.png",
       "blazingcelerity": "icons/game/abl_tr_co_blazing_celerity.png",
       "boostedbolts": "icons/game/comm_pass_boosted_bolts.png",
+      "energizer": "icons/game/poisonmeat.png",
       "hyperassaultrounds": "icons/game/shockround.png",
       "ionicaccelerator": "icons/game/terminate.png",
       "impactexplosives": "icons/game/abl_tr_co_preemptive_strike.png",
@@ -22197,8 +22127,10 @@
       "traumashield": "icons/game/mercom_splashing_shells_rep.png",
       "preventativemedicine": "icons/game/armament3.png",
       "psychaid": "icons/game/mentalblock.png",
+      "movingmedicine": "icons/game/poisonmeat.png",
       "armorpiercingcell": "icons/game/piercingshot.png",
       "blowback": "icons/game/abl_bhtr_meco_blowback.png",
+      "burningshot": "icons/game/poisonmeat.png",
       "cellcharger": "icons/game/powercell1.png",
       "chargedbarrel": "icons/game/electrostaves.png",
       "curtainoffire": "icons/game/dazingshot.png",
@@ -22216,6 +22148,7 @@
       "overchargedplasma": "icons/game/abl_tr_va_sweltering_sear.png",
       "plasmabarrage": "icons/game/suckerpunch.png",
       "pulsegenerator": "icons/game/demolition.png",
+      "superheatedfuel": "icons/game/poisonmeat.png",
       "ioncell": "icons/game/ionclip.png",
       "ionoverload": "icons/game/shocked.png",
       "cortosisweavearmor": "icons/game/merc_pass_peacekeeper.png",
@@ -22230,7 +22163,9 @@
       "shieldenhancers": "icons/game/abl_bhtr_ptvg_shield_enhancers.png",
       "staticfield": "icons/game/spaceupgradeempburst.png",
       "staticshield": "icons/game/portablecover.png",
+      "thermalscreen": "icons/game/poisonmeat.png",
       "cellburn": "icons/game/van_pass_cell_burn.png",
+      "flamedetonation": "icons/game/poisonmeat.png",
       "highenergycell": "icons/game/armorpiercingclip.png",
       "highfrictionbolts": "icons/game/shrapround.png",
       "advancedinfantrytactics": "icons/game/abl_tr_va_override_energy_constraints.png",
@@ -22335,8 +22270,8 @@
       "dualwield": "icons/game/duelwield.png",
       "armorproficiencyfocus": "icons/game/shieldgeneratorproficiency.png",
       "armorproficiencypowergenerator": "icons/game/shieldgeneratorproficiency.png",
-      "armorproficiencyheavy": "icons/game/heavyArmors.png",
-      "armorproficiencymedium": "icons/game/mediumArmors.png",
+      "armorproficiencyheavy": "icons/game/heavyarmors.png",
+      "armorproficiencymedium": "icons/game/mediumarmors.png",
       "armorproficiencyshieldgenerator": "icons/game/shieldgeneratorproficiency.png",
       "weaponproficiencyassaultcannon": "icons/game/assaultCannon.png",
       "weaponproficiencyelectrostaff": "icons/game/electrostaves.png",
