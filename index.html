@@ -159,7 +159,7 @@
   }
 
   .workspace.preview-collapsed {
-    grid-template-columns: 310px 1fr 40px;
+    grid-template-columns: 310px 1fr 44px;
   }
 
   .panel-preview.collapsed .panel-header,
@@ -173,16 +173,33 @@
     flex-direction: column;
     align-items: center;
     padding: 12px 4px;
-    gap: 12px;
+    gap: 10px;
     height: 100%;
     cursor: pointer;
-    color: var(--text-muted);
-    background: var(--bg-panel);
+    color: #fdba74;
+    background: rgba(255, 120, 24, 0.06);
+    border-left: 2px solid rgba(255, 120, 24, 0.45);
+    transition: background 0.15s, border-color 0.15s;
   }
 
   .preview-collapsed-strip:hover {
-    background: var(--bg-card-hover);
-    color: var(--text-main);
+    background: rgba(255, 120, 24, 0.14);
+    border-left-color: var(--accent);
+    color: #fff;
+  }
+
+  .preview-collapsed-chevron {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(255, 120, 24, 0.18);
+    border: 1px solid rgba(255, 120, 24, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
   }
 
   .panel-preview.collapsed .preview-collapsed-strip {
@@ -194,7 +211,7 @@
     text-orientation: mixed;
     font-weight: 700;
     font-size: 11px;
-    letter-spacing: 1px;
+    letter-spacing: 0.9px;
     text-transform: uppercase;
   }
 
@@ -1121,15 +1138,15 @@
 
   <!-- RIGHT PANEL: LIVE CANVAS PREVIEW -->
   <section class="panel panel-preview" id="previewPanel">
-    <div id="previewCollapsedStrip" class="preview-collapsed-strip" title="Expand Live Preview">
-      <span style="font-size:14px; font-weight:700;">&laquo;</span>
-      <span class="preview-collapsed-label">Live Preview</span>
+    <div id="previewCollapsedStrip" class="preview-collapsed-strip" title="Click to expand Live Preview">
+      <span class="preview-collapsed-chevron">&laquo;</span>
+      <span class="preview-collapsed-label">Show Preview</span>
     </div>
     <div class="panel-header">
       <span>3. Live Preview</span>
       <div style="display:flex; gap:8px; align-items:center;">
         <span id="previewMeta" class="muted-hint"></span>
-        <button id="btnCollapsePreview" class="small" title="Collapse Live Preview panel">&raquo;</button>
+        <button id="btnCollapsePreview" class="small" style="border-color:rgba(255,120,24,0.4); color:#fdba74; background:rgba(255,120,24,0.08);" title="Hide Live Preview to widen the editor">Hide &raquo;</button>
       </div>
     </div>
     <div class="preview-toolbar">
