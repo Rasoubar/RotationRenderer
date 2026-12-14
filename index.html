@@ -1251,20 +1251,13 @@ let renderSeq = 0;
 
 function createBlankSpec() {
   return {
-    spec_name: "New Rotation",
+    spec_name: "",
     faction: "imp",
     show_build: true,
     show_notes: true,
     build_info: { tactical: "", implants: ["", ""], tree_choices: [] },
     notes: ["Add your tips & notes here."],
-    phases: [
-      {
-        phase_name: "Normal Rotation",
-        grid_title: "",
-        grid_data: [[]],
-        priority_sections: [],
-      },
-    ],
+    phases: [],
   };
 }
 
