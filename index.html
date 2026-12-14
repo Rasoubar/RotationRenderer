@@ -855,28 +855,34 @@
   /* Center Panel Tabs */
   .editor-tabs {
     display: flex;
-    gap: 4px;
+    gap: 6px;
     padding: 8px 12px 0;
     border-bottom: 1px solid var(--border);
     background: var(--bg-panel);
     flex-shrink: 0;
   }
   .editor-tab {
-    border: 1px solid transparent;
+    border: 1px solid var(--border);
     border-bottom: none;
     border-radius: 7px 7px 0 0;
-    background: transparent;
-    color: var(--text-muted);
-    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.045);
+    color: #cbd5e1;
+    padding: 7px 14px;
     font-size: 12.5px;
     font-weight: 600;
     position: relative;
     top: 1px;
+    transition: background 0.12s, color 0.12s, border-color 0.12s;
   }
-  .editor-tab:hover { color: var(--text-main); background: rgba(255,255,255,0.03); }
+  .editor-tab:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: #425475;
+  }
   .editor-tab.active {
     background: var(--bg-card);
-    border-color: var(--border);
+    border-color: var(--accent);
+    border-top: 2px solid var(--accent);
     color: #fdba74;
   }
   .tab-badge {
