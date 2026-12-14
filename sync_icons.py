@@ -107,7 +107,6 @@ def ability_name_to_map_key(name: str) -> str:
 def sync_unique_game_icons(icons_src: Path, dest_dir: Path, overwrite: bool) -> dict[str, str]:
     """Copy all unique game PNGs into icons/game/ and return {lowercase_stem: rel_url}."""
     dest_dir.mkdir(parents=True, exist_ok=True)
-    stem_to_url: dict[str, str] = {}
     copied = 0
     skipped = 0
 
@@ -120,7 +119,13 @@ def sync_unique_game_icons(icons_src: Path, dest_dir: Path, overwrite: bool) -> 
         else:
             shutil.copy2(entry, dst)
             copied += 1
-        stem_to_url[entry.stem.lower()] = f"icons/game/{entry.name}"
+
+    # Build stem_to_url from actual filenames in dest_dir so casing always matches
+    # what is on disk / tracked in git (prevents 404s on case-sensitive hosts).
+    stem_to_url: dict[str, str] = {}
+    for entry in sorted(dest_dir.iterdir()):
+        if entry.is_file() and entry.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+            stem_to_url[entry.stem.lower()] = f"icons/game/{entry.name}"
 
     print(f"Unique game icons synced into icons/game/: {copied} copied, {skipped} preserved ({len(stem_to_url)} total)")
     return stem_to_url

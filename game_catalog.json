@@ -1246,7 +1246,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecharge.png"
+          "icon_url": "icons/game/forceCharge.png"
         },
         {
           "name": "Force Choke",
@@ -1421,7 +1421,7 @@
           "key": "Threatening_Scream",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/intimidatingpresence.png"
+          "icon_url": "icons/game/intimidatingPresence.png"
         },
         {
           "name": "Unleash",
@@ -1638,7 +1638,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecharge.png"
+          "icon_url": "icons/game/forceCharge.png"
         },
         {
           "name": "Force Choke",
@@ -1652,7 +1652,7 @@
           "key": "Force_Crush",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecrush.png"
+          "icon_url": "icons/game/forceCrush.png"
         },
         {
           "name": "Force Push",
@@ -1834,7 +1834,7 @@
           "key": "Threatening_Scream",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/intimidatingpresence.png"
+          "icon_url": "icons/game/intimidatingPresence.png"
         },
         {
           "name": "Unleash",
@@ -2051,7 +2051,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecharge.png"
+          "icon_url": "icons/game/forceCharge.png"
         },
         {
           "name": "Force Choke",
@@ -2233,7 +2233,7 @@
           "key": "Threatening_Scream",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/intimidatingpresence.png"
+          "icon_url": "icons/game/intimidatingPresence.png"
         },
         {
           "name": "Unleash",
@@ -2471,7 +2471,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecharge.png"
+          "icon_url": "icons/game/forceCharge.png"
         },
         {
           "name": "Force Choke",
@@ -2665,7 +2665,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediknight.png"
+              "icon_url": "icons/game/jediKnight.png"
             },
             {
               "name": "Overwhelming Slashes",
@@ -2880,7 +2880,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecharge.png"
+          "icon_url": "icons/game/forceCharge.png"
         },
         {
           "name": "Force Choke",
@@ -3053,7 +3053,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediknight.png"
+              "icon_url": "icons/game/jediKnight.png"
             },
             {
               "name": "Overwhelming Slashes",
@@ -3254,7 +3254,7 @@
           "key": "Force_Charge",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecharge.png"
+          "icon_url": "icons/game/forceCharge.png"
         },
         {
           "name": "Force Choke",
@@ -3268,7 +3268,7 @@
           "key": "Force_Crush",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/forcecrush.png"
+          "icon_url": "icons/game/forceCrush.png"
         },
         {
           "name": "Force Scream",
@@ -3455,7 +3455,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediknight.png"
+              "icon_url": "icons/game/jediKnight.png"
             },
             {
               "name": "Overwhelming Slashes",
@@ -10307,7 +10307,7 @@
             },
             {
               "name": "Tenacious Defense",
-              "icon_url": "icons/game/heavyarmors.png"
+              "icon_url": "icons/game/heavyArmors.png"
             }
           ]
         },
@@ -10761,7 +10761,7 @@
             },
             {
               "name": "Tenacious Defense",
-              "icon_url": "icons/game/heavyarmors.png"
+              "icon_url": "icons/game/heavyArmors.png"
             }
           ]
         },
@@ -11194,7 +11194,7 @@
             },
             {
               "name": "Tenacious Defense",
-              "icon_url": "icons/game/heavyarmors.png"
+              "icon_url": "icons/game/heavyArmors.png"
             }
           ]
         },
@@ -11430,7 +11430,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediknight.png"
+          "icon_url": "icons/game/jediKnight.png"
         },
         {
           "name": "Strike",
@@ -11486,7 +11486,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Saber Reflect",
@@ -11623,7 +11623,7 @@
             },
             {
               "name": "Second Wind",
-              "icon_url": "icons/game/unwaveringresolve.png"
+              "icon_url": "icons/game/unwaveringResolve.png"
             }
           ]
         },
@@ -11843,7 +11843,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediknight.png"
+          "icon_url": "icons/game/jediKnight.png"
         },
         {
           "name": "Strike",
@@ -11857,7 +11857,7 @@
           "key": "Sundering_Strike",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/penetratedefenses.png"
+          "icon_url": "icons/game/penetrateDefenses.png"
         },
         {
           "name": "Zealous Leap",
@@ -11906,7 +11906,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Saber Reflect",
@@ -12036,7 +12036,7 @@
             },
             {
               "name": "Second Wind",
-              "icon_url": "icons/game/unwaveringresolve.png"
+              "icon_url": "icons/game/unwaveringResolve.png"
             }
           ]
         },
@@ -12235,7 +12235,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediknight.png"
+          "icon_url": "icons/game/jediKnight.png"
         },
         {
           "name": "Strike",
@@ -12249,7 +12249,7 @@
           "key": "Sundering_Strike",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/penetratedefenses.png"
+          "icon_url": "icons/game/penetrateDefenses.png"
         },
         {
           "name": "Vigilant Thrust",
@@ -12305,7 +12305,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Saber Reflect",
@@ -12435,7 +12435,7 @@
             },
             {
               "name": "Second Wind",
-              "icon_url": "icons/game/unwaveringresolve.png"
+              "icon_url": "icons/game/unwaveringResolve.png"
             }
           ]
         },
@@ -12896,7 +12896,7 @@
             },
             {
               "name": "Heads Up",
-              "icon_url": "icons/game/forcecharge.png"
+              "icon_url": "icons/game/forceCharge.png"
             }
           ]
         }
@@ -13327,7 +13327,7 @@
             },
             {
               "name": "Heads Up",
-              "icon_url": "icons/game/forcecharge.png"
+              "icon_url": "icons/game/forceCharge.png"
             }
           ]
         }
@@ -13751,7 +13751,7 @@
             },
             {
               "name": "Heads Up",
-              "icon_url": "icons/game/forcecharge.png"
+              "icon_url": "icons/game/forceCharge.png"
             }
           ]
         }
@@ -13997,7 +13997,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Force Potency",
@@ -14431,7 +14431,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Force Potency",
@@ -14858,7 +14858,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Force Potency",
@@ -16570,7 +16570,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Saber Ward",
@@ -16617,7 +16617,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediknight.png"
+              "icon_url": "icons/game/jediKnight.png"
             },
             {
               "name": "Debilitating Slashes",
@@ -16888,7 +16888,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediknight.png"
+          "icon_url": "icons/game/jediKnight.png"
         },
         {
           "name": "Strike",
@@ -16972,7 +16972,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Saber Ward",
@@ -17019,7 +17019,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediknight.png"
+              "icon_url": "icons/game/jediKnight.png"
             },
             {
               "name": "Debilitating Slashes",
@@ -17290,7 +17290,7 @@
           "key": "Slash",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/game/jediknight.png"
+          "icon_url": "icons/game/jediKnight.png"
         },
         {
           "name": "Strike",
@@ -17374,7 +17374,7 @@
           "key": "Resolute",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Saber Ward",
@@ -17421,7 +17421,7 @@
           "choices": [
             {
               "name": "Snaring Slash",
-              "icon_url": "icons/game/jediknight.png"
+              "icon_url": "icons/game/jediKnight.png"
             },
             {
               "name": "Debilitating Slashes",
@@ -17748,7 +17748,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Force Potency",
@@ -18159,7 +18159,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Force Potency",
@@ -18556,7 +18556,7 @@
           "key": "Force_of_Will",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/game/unwaveringresolve.png"
+          "icon_url": "icons/game/unwaveringResolve.png"
         },
         {
           "name": "Force Potency",
@@ -20379,7 +20379,7 @@
       "enrage": "icons/game/rage.png",
       "enrageddefense": "icons/game/identifyweakness.png",
       "forcecamouflage": "icons/game/abl_sw_ma_force_camouflage.png",
-      "forcecharge": "icons/game/forcecharge.png",
+      "forcecharge": "icons/game/forceCharge.png",
       "forcechoke": "icons/game/choke.png",
       "forcepush": "icons/game/forcethrow.png",
       "forcescream": "icons/game/forcestream.png",
@@ -20413,7 +20413,7 @@
       "crushingblow": "icons/game/crushingblow.png",
       "blindtopain": "icons/game/poisonmeat.png",
       "invincible": "icons/game/cloakofpain.png",
-      "forcecrush": "icons/game/forcecrush.png",
+      "forcecrush": "icons/game/forceCrush.png",
       "furiousstrike": "icons/game/abl_sw_ju_furious_strike.png",
       "obliterate": "icons/game/saberstorm.png",
       "ragingburst": "icons/game/abl_sw_ju_raging_burst2.png",
@@ -20426,7 +20426,7 @@
       "sunderingassault": "icons/game/sunderingassault.png",
       "sweepingslash": "icons/game/whirlingassault.png",
       "taunt": "icons/game/taunt.png",
-      "threateningscream": "icons/game/intimidatingpresence.png",
+      "threateningscream": "icons/game/intimidatingPresence.png",
       "undyingrage": "icons/game/shadowcloak.png",
       "unleash": "icons/game/unleash.png",
       "unnaturalmight": "icons/game/swsithpureblood.png",
@@ -20544,7 +20544,7 @@
       "poweredinsulators": "icons/game/armortechupgrade2.png",
       "surgicalprecisionsystem": "icons/game/cyberneticexperiement.png",
       "warden": "icons/game/souterrimpirate.png",
-      "burnout": "icons/game/forcecrush.png",
+      "burnout": "icons/game/forceCrush.png",
       "firebug": "icons/game/elementaloverload.png",
       "flamesuit": "icons/game/rangedtankunlock.png",
       "heatedtools": "icons/game/toolbox.png",
@@ -20607,7 +20607,7 @@
       "darkbastion": "icons/game/ass_pass_dark_bastion.png",
       "darkbulwark": "icons/game/handdeflect.png",
       "electrify": "icons/game/lightningstrike.png",
-      "swellingshadows": "icons/game/forcecharge.png",
+      "swellingshadows": "icons/game/forceCharge.png",
       "torment": "icons/game/abl_si_as_torment.png",
       "ampedvoltage": "icons/game/ass_pass_amped_voltage.png",
       "assassinsmark": "icons/game/linetheshot.png",
@@ -20625,7 +20625,7 @@
       "fanaticism": "icons/game/frenzy.png",
       "forcedread": "icons/game/forcehorrors.png",
       "imbibe": "icons/game/venomsackrecolor.png",
-      "inevitabledemise": "icons/game/forcecrush.png",
+      "inevitabledemise": "icons/game/forceCrush.png",
       "leechinghunger": "icons/game/abl_si_as_sinister_succor.png",
       "nefariousmethods": "icons/game/lightningstorm.png",
       "profusehorror": "icons/game/abl_si_as_profuse_horror.png",
@@ -20634,7 +20634,7 @@
       "reverberatingforce": "icons/game/energyrebounder.png",
       "stormbrewing": "icons/game/abl_si_so_storm_brewing.png",
       "darkthunder": "icons/game/Volt_Flux_6_0.png",
-      "creepingdeath": "icons/game/forcecrush.png",
+      "creepingdeath": "icons/game/forceCrush.png",
       "devour": "icons/game/suffocate.png",
       "disintegration": "icons/game/crushingdarkness.png",
       "forcehorrors": "icons/game/forcehorrors.png",
@@ -20676,7 +20676,7 @@
       "enragedrend": "icons/game/abl_sw_ju_gushing_veins.png",
       "hastenedrend": "icons/game/sithescape.png",
       "hemorrhagingsmash": "icons/game/abl_sw_ma_hemorrhaging_smash.png",
-      "indefatigableonslaught": "icons/game/intimidatingpresence.png",
+      "indefatigableonslaught": "icons/game/intimidatingPresence.png",
       "juyomastery": "icons/game/abl_tr_co_forced_march.png",
       "swiftdemise": "icons/game/abl_sw_ma_swift_demise.png",
       "atarumastery": "icons/game/vicioussaber.png",
@@ -21116,7 +21116,7 @@
       "soresuform": "icons/game/soresu.png",
       "overwhelmingslashes": "icons/game/sw_jk_blade_barrage.png",
       "projectedscream": "icons/game/whirling_blow.png",
-      "snaringslash": "icons/game/jediknight.png",
+      "snaringslash": "icons/game/jediKnight.png",
       "battlecry": "icons/game/nightmare.png",
       "cascadingpower": "icons/game/elementaloverload.png",
       "dominate": "icons/game/thunder.png",
@@ -21180,7 +21180,7 @@
       "forceempowerment": "icons/game/uti_imp_rep_power_raid_buff.png",
       "forcelift": "icons/game/skydrop.png",
       "forcemend": "icons/game/prioritymedevac2.png",
-      "forceofwill": "icons/game/unwaveringresolve.png",
+      "forceofwill": "icons/game/unwaveringResolve.png",
       "forcepotency": "icons/game/agonizingsaber.png",
       "forceslow": "icons/game/movementslowed.png",
       "forcespeed": "icons/game/forcespeed.png",
@@ -21269,7 +21269,7 @@
       "legslash": "icons/game/legslash.png",
       "pacify": "icons/game/empathy.png",
       "rebuke": "icons/game/auraofvalor.png",
-      "resolute": "icons/game/unwaveringresolve.png",
+      "resolute": "icons/game/unwaveringResolve.png",
       "riposte": "icons/game/abl_jk_gu_Riposte.png",
       "saberreflect": "icons/game/saberreflectjuggernaut.png",
       "saberthrow": "icons/game/saberthrow.png",
@@ -21303,8 +21303,8 @@
       "forcefracture": "icons/game/warknight_force_lash_7_0_rep.png",
       "overloadsaber": "icons/game/vengefulstrike.png",
       "enlightenedhealing": "icons/game/abl_sent_watch_zen_plus.png",
-      "slash": "icons/game/jediknight.png",
-      "sunderingstrike": "icons/game/penetratedefenses.png",
+      "slash": "icons/game/jediKnight.png",
+      "sunderingstrike": "icons/game/penetrateDefenses.png",
       "forcesweep": "icons/game/cycloneattack.png",
       "taunt": "icons/game/taunt.png",
       "transcendence": "icons/game/promulgator.png",
@@ -21467,7 +21467,7 @@
       "superchargedcell": "icons/game/mercom_sg_io_rep.png",
       "techoverride": "icons/game/complexaccesscard.png",
       "tenacity": "icons/game/tenacity.png",
-      "appliedforce": "icons/game/penetratedefenses.png",
+      "appliedforce": "icons/game/penetrateDefenses.png",
       "criticalkinesis": "icons/game/railshot.png",
       "drainthoughts": "icons/game/drainingforce.png",
       "focusedinsight": "icons/game/salvation.png",
@@ -21498,7 +21498,7 @@
       "amnesty": "icons/game/sharedbenevolence.png",
       "clairvoyance": "icons/game/drainingpresence.png",
       "eruditemender": "icons/game/sage_pass_erudite_mender.png",
-      "forceshelter": "icons/game/mediumarmors.png",
+      "forceshelter": "icons/game/mediumArmors.png",
       "foresight": "icons/game/bhoutlaw.png",
       "immutableforce": "icons/game/comm_pass_frontline_medic.png",
       "preservation": "icons/game/forcearmor.png",
@@ -21570,7 +21570,7 @@
       "saberstrength": "icons/game/forceleap_old.png",
       "shiichomastery": "icons/game/abl_jk_gu_ShiiChoMastery.png",
       "swellingwinds": "icons/game/cycloneattack.png",
-      "swiftslash": "icons/game/jediknight.png",
+      "swiftslash": "icons/game/jediKnight.png",
       "singlesabermastery": "icons/game/juyo.png",
       "ardor": "icons/game/abl_jk_se_force_aegis.png",
       "contemplation": "icons/game/jkforcesensitiveorphan.png",
@@ -21579,7 +21579,7 @@
       "jedienforcer": "icons/game/auraofvalor.png",
       "jediwarden": "icons/game/cloudmind.png",
       "reiningreach": "icons/game/abl_jk_se_just_persuit.png",
-      "secondwind": "icons/game/unwaveringresolve.png",
+      "secondwind": "icons/game/unwaveringResolve.png",
       "stoic": "icons/game/sitwilekrenegade.png",
       "throughpeace": "icons/game/mindtrick.png",
       "trailblazer": "icons/game/abl_jk_gu_trailblazer.png",
@@ -21598,7 +21598,7 @@
       "burningsweep": "icons/game/abl_jk_se_burning_sweep.png",
       "focusedmelt": "icons/game/abl_bh_me_collateral_damage.png",
       "hastenedmelt": "icons/game/sithescape.png",
-      "inexhaustiblezeal": "icons/game/intimidatingpresence.png",
+      "inexhaustiblezeal": "icons/game/intimidatingPresence.png",
       "juyomastery": "icons/game/shrapround.png",
       "repellingblows": "icons/game/slash.png",
       "searingsaber": "icons/game/explosivefuel.png",
@@ -21664,7 +21664,7 @@
       "compoundingimpact": "icons/game/abl_sm_gs_compounding_impact.png",
       "cripplingdiversion": "icons/game/abl_agsm_sngs_crippling_diversion.png",
       "efficientammo": "icons/game/abl_sm_gs_efficient_ammo.png",
-      "headsup": "icons/game/forcecharge.png",
+      "headsup": "icons/game/forceCharge.png",
       "holdyourground": "icons/game/cover.png",
       "holedup": "icons/game/mirilanyouthleader.png",
       "hotpursuit": "icons/game/desperatecommand.png",
@@ -21763,7 +21763,7 @@
       "smotheringslag": "icons/game/abl_tr_va_smothering_slag.png",
       "sonicrebounder": "icons/game/abl_tr_vg_sonic_rebounder.png",
       "strategicsupremacy": "icons/game/tacticalmap.png",
-      "tenaciousdefense": "icons/game/heavyarmors.png",
+      "tenaciousdefense": "icons/game/heavyArmors.png",
       "traumastabilizers": "icons/game/abl_tr_co_trauma_stabilizers.png",
       "combattechnique": "icons/game/callontheforce.png",
       "forcesynergy": "icons/game/vengefulstrike.png",
@@ -21948,7 +21948,7 @@
       "zephyreanslash": "icons/game/twinarcs.png",
       "bladeburst": "icons/game/whirling_blow.png",
       "debilitatingslashes": "icons/game/immobilized.png",
-      "snaringslash": "icons/game/jediknight.png",
+      "snaringslash": "icons/game/jediKnight.png",
       "adamant": "icons/game/force_crush.png",
       "battlefieldcommand": "icons/game/guard_uti_ardent_advocate.png",
       "defiance": "icons/game/force_crush.png",
@@ -22270,8 +22270,8 @@
       "dualwield": "icons/game/duelwield.png",
       "armorproficiencyfocus": "icons/game/shieldgeneratorproficiency.png",
       "armorproficiencypowergenerator": "icons/game/shieldgeneratorproficiency.png",
-      "armorproficiencyheavy": "icons/game/heavyarmors.png",
-      "armorproficiencymedium": "icons/game/mediumarmors.png",
+      "armorproficiencyheavy": "icons/game/heavyArmors.png",
+      "armorproficiencymedium": "icons/game/mediumArmors.png",
       "armorproficiencyshieldgenerator": "icons/game/shieldgeneratorproficiency.png",
       "weaponproficiencyassaultcannon": "icons/game/assaultCannon.png",
       "weaponproficiencyelectrostaff": "icons/game/electrostaves.png",
