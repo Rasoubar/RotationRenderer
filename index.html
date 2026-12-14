@@ -864,14 +864,6 @@
       </div>
 
       <div class="opt-group non-zhorrua-opt">
-        <span class="opt-label">Rows</span>
-        <div class="seg-control">
-          <button id="btnDirHorizontal" class="active-toggle" title="Left-to-right rows">Horiz</button>
-          <button id="btnDirVertical" title="Top-to-bottom columns">Vert</button>
-        </div>
-      </div>
-
-      <div class="opt-group non-zhorrua-opt">
         <span class="opt-label">Off-GCD</span>
         <div class="seg-control">
           <button id="btnOgCorner" class="active-toggle" title="Top-left corner overlay">Corner</button>
@@ -892,13 +884,6 @@
         <div class="seg-control">
           <button id="btnNotesFooter" class="active-toggle">Footer</button>
           <button id="btnNotesFill" title="Shortest column in Side-by-Side">Column</button>
-        </div>
-      </div>
-
-      <div class="opt-group non-zhorrua-opt">
-        <span class="opt-label">Dividers</span>
-        <div class="seg-control">
-          <button id="btnDividers" class="active-toggle" title="Toggle vertical column dividers">Show Lines</button>
         </div>
       </div>
 
@@ -3230,15 +3215,12 @@ function syncToolbarActiveStates() {
   document.getElementById("btnLayoutStacked").classList.toggle("active-toggle", state.layoutMode === "stacked");
   document.getElementById("btnLayoutSide").classList.toggle("active-toggle", state.layoutMode === "side_by_side");
   document.getElementById("btnLayoutZhorrua").classList.toggle("active-toggle", isZhorrua);
-  document.getElementById("btnDirHorizontal").classList.toggle("active-toggle", state.gridDirection === "horizontal");
-  document.getElementById("btnDirVertical").classList.toggle("active-toggle", state.gridDirection === "vertical");
   document.getElementById("btnOgCorner").classList.toggle("active-toggle", state.offGcdStyle === "corner");
   document.getElementById("btnOgInline").classList.toggle("active-toggle", state.offGcdStyle === "inline");
   document.getElementById("btnBadgeBox").classList.toggle("active-toggle", state.badgeStyle === "box");
   document.getElementById("btnBadgeText").classList.toggle("active-toggle", state.badgeStyle === "text");
   document.getElementById("btnNotesFooter").classList.toggle("active-toggle", state.notesStyle === "footer");
   document.getElementById("btnNotesFill").classList.toggle("active-toggle", state.notesStyle === "fill_shortest");
-  document.getElementById("btnDividers").classList.toggle("active-toggle", state.showDividers);
 
   document.querySelectorAll(".non-zhorrua-opt").forEach(el => {
     el.style.display = isZhorrua ? "none" : "";
@@ -3269,20 +3251,6 @@ document.getElementById("btnLayoutZhorrua").addEventListener("click", () => {
   schedulePreviewRender();
 });
 
-document.getElementById("btnDirHorizontal").addEventListener("click", () => {
-  state.gridDirection = "horizontal";
-  document.getElementById("btnDirHorizontal").classList.add("active-toggle");
-  document.getElementById("btnDirVertical").classList.remove("active-toggle");
-  schedulePreviewRender();
-});
-
-document.getElementById("btnDirVertical").addEventListener("click", () => {
-  state.gridDirection = "vertical";
-  document.getElementById("btnDirVertical").classList.add("active-toggle");
-  document.getElementById("btnDirHorizontal").classList.remove("active-toggle");
-  schedulePreviewRender();
-});
-
 document.getElementById("btnOgCorner").addEventListener("click", () => {
   state.offGcdStyle = "corner";
   document.getElementById("btnOgCorner").classList.add("active-toggle");
@@ -3308,12 +3276,6 @@ document.getElementById("btnBadgeText").addEventListener("click", () => {
   state.badgeStyle = "text";
   document.getElementById("btnBadgeText").classList.add("active-toggle");
   document.getElementById("btnBadgeBox").classList.remove("active-toggle");
-  schedulePreviewRender();
-});
-
-document.getElementById("btnDividers").addEventListener("click", () => {
-  state.showDividers = !state.showDividers;
-  document.getElementById("btnDividers").classList.toggle("active-toggle", state.showDividers);
   schedulePreviewRender();
 });
 
