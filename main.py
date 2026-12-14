@@ -38,12 +38,28 @@ _VALID_ICON_EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 
 
 def _build_icon_index(faction: str) -> dict[str, str]:
-    """Builds a normalized-key -> filepath index for a faction (faction overrides root)."""
+    """Builds a normalized-key -> filepath index for a faction (local overrides catalog)."""
     index: dict[str, str] = {}
+
+    # 1. Load fallback game_catalog.json icon_index (points to icons/game/<icon>.png)
+    catalog_path = "game_catalog.json"
+    if os.path.isfile(catalog_path):
+        try:
+            with open(catalog_path, "r", encoding="utf-8") as f:
+                cat = json.load(f)
+            icon_idx = cat.get("icon_index", {})
+            for bucket in ("shared", faction.lower()):
+                for norm_k, rel_url in icon_idx.get(bucket, {}).items():
+                    local_p = os.path.normpath(rel_url)
+                    if os.path.isfile(local_p):
+                        index[norm_k] = local_p
+        except Exception:
+            pass
+
     if not os.path.exists(ICONS_DIR):
         return index
 
-    # Load shared root icons first, then let faction-specific icons override them
+    # 2. Local root icons/ and icons/<faction>/ override catalog entries
     search_dirs = [ICONS_DIR, os.path.join(ICONS_DIR, faction)]
     for search_dir in search_dirs:
         if os.path.isdir(search_dir):

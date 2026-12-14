@@ -1,17 +1,14 @@
-"""Sync and rename SWTOR ability icons from SwtorSim + dedicatedswtorsextractor.
+"""Sync SWTOR ability icons and game catalog from SwtorSim + dedicatedswtorsextractor.
 
-Reads `ability_data.csv` (from dedicatedswtorsextractor) and copies matching PNGs
-from `SwtorSim/data/extractor/live/icons` into RotationRenderer's `icons/` layout:
-  - icons/Imp/   (Sith Inquisitor, Sith Warrior, Imperial Agent, Bounty Hunter)
-  - icons/Pub/   (Jedi Consular, Jedi Knight, Smuggler, Trooper)
-  - icons/       (Shared / neutral abilities, items, legacy)
-
-Also merges all Imperial <-> Republic ability mirrors into `ability_map.json`.
+Copies the unique game icon PNGs from `SwtorSim/data/extractor/live/icons` into
+`icons/game/` (preserving original game filenames so abilities that share a display
+name across classes—like Stealth, Guard, Diversion—never collide), merges all
+Imperial <-> Republic mirrors into `ability_map.json`, and builds `game_catalog.json`
+mapping each of the 48 disciplines' abilities directly to their exact icon PNG.
 
 Usage:
     python sync_icons.py
     python sync_icons.py --overwrite
-    python sync_icons.py --icons-src "C:\\path\\to\\icons" --csv "C:\\path\\to\\ability_data.csv"
 """
 
 from __future__ import annotations
@@ -19,10 +16,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import re
 import shutil
-from collections import defaultdict
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -34,7 +29,7 @@ DEFAULT_CSV_PATH = (
     / "extracted_live"
     / "ability_data.csv"
 )
-DEFAULT_DEST_DIR = PROJECT_DIR / "icons"
+DEFAULT_DEST_DIR = PROJECT_DIR / "icons" / "game"
 DEFAULT_ABILITY_MAP = PROJECT_DIR / "ability_map.json"
 DEFAULT_DISCIPLINES_DIR = (
     PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / "live" / "disciplines"
@@ -49,8 +44,20 @@ DEFAULT_GEAR_PATH = (
 )
 DEFAULT_CATALOG_PATH = PROJECT_DIR / "game_catalog.json"
 
+IMP_CLASSES = {
+    "sith_inquisitor": "Inquisitor",
+    "sith_warrior": "Warrior",
+    "agent": "Agent",
+    "bounty_hunter": "BountyHunter",
+}
+PUB_CLASSES = {
+    "jedi_consular": "Consular",
+    "jedi_knight": "Knight",
+    "smuggler": "Smuggler",
+    "trooper": "Trooper",
+}
+
 COMBAT_STYLE_META: dict[str, tuple[str, str, set[str]]] = {
-    # folder_name: (faction, origin_tag, style_tags_in_gear_fqn)
     "assassin": ("imp", "inq_con", {"sin_shad"}),
     "shadow": ("pub", "inq_con", {"sin_shad"}),
     "sorcerer": ("imp", "inq_con", {"sorc_sage"}),
@@ -69,151 +76,57 @@ COMBAT_STYLE_META: dict[str, tuple[str, str, set[str]]] = {
     "specialist": ("pub", "bou_tro", {"pow_vang", "powertech"}),
 }
 
-IMP_CLASSES = {
-    "sith_inquisitor": "Inquisitor",
-    "sith_warrior": "Warrior",
-    "agent": "Agent",
-    "bounty_hunter": "BountyHunter",
-}
-PUB_CLASSES = {
-    "jedi_consular": "Consular",
-    "jedi_knight": "Knight",
-    "smuggler": "Smuggler",
-    "trooper": "Trooper",
-}
+
+def norm_key(text: str) -> str:
+    return re.sub(r"[^a-zA-Z0-9]", "", text).lower()
 
 
 def classify_fqn(fqn: str) -> tuple[str, str]:
-    """Return (faction_subdir, class_label) for an ability FQN.
-
-    faction_subdir is 'Imp', 'Pub', or '' (shared root).
-    """
     parts = fqn.strip().lower().split(".")
     if len(parts) < 2:
         return "", ""
-
     seg = parts[1]
     if seg in IMP_CLASSES:
         return "Imp", IMP_CLASSES[seg]
     if seg in PUB_CLASSES:
         return "Pub", PUB_CLASSES[seg]
-
     if seg == "flurry" and len(parts) >= 3:
         sub = parts[2]
         if sub in IMP_CLASSES:
             return "Imp", IMP_CLASSES[sub]
         if sub in PUB_CLASSES:
             return "Pub", PUB_CLASSES[sub]
-
     return "", ""
 
 
-def ability_name_to_stem(name: str) -> str:
-    """Convert an ability display name into a clean PascalCase filename stem."""
-    cleaned = name.replace("'", "").replace("\u2019", "")
-    tokens = [t for t in re.split(r"[^a-zA-Z0-9]+", cleaned) if t]
-    return "".join(t[0].upper() + t[1:] for t in tokens)
-
-
 def ability_name_to_map_key(name: str) -> str:
-    """Convert an ability display name into the snake_case key used by ability_map.json."""
     cleaned = name.strip().lower().replace("\u2019", "'")
     return re.sub(r"[^a-z0-9'-]+", "_", cleaned).strip("_")
 
 
-def load_source_icons(icons_src: Path) -> dict[str, Path]:
-    """Index all source PNGs by lowercase stem."""
-    index: dict[str, Path] = {}
-    for entry in icons_src.iterdir():
-        if entry.is_file() and entry.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
-            index[entry.stem.lower()] = entry
-    return index
+def sync_unique_game_icons(icons_src: Path, dest_dir: Path, overwrite: bool) -> dict[str, str]:
+    """Copy all unique game PNGs into icons/game/ and return {lowercase_stem: rel_url}."""
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    stem_to_url: dict[str, str] = {}
+    copied = 0
+    skipped = 0
 
-
-def copy_icon(src: Path, dst: Path, overwrite: bool) -> str:
-    """Copy icon to destination. Returns 'copied', 'skipped', or 'unchanged'."""
-    if dst.exists() and not overwrite:
-        return "skipped"
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src, dst)
-    return "copied"
-
-
-def sync_icons(
-    icons_src: Path,
-    csv_path: Path,
-    dest_dir: Path,
-    overwrite: bool = False,
-) -> tuple[list[dict[str, str]], dict[str, int]]:
-    """Copy and rename ability icons into dest_dir/{Imp,Pub,}."""
-    source_icons = load_source_icons(icons_src)
-
-    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-
-    # Group valid rows by (faction_subdir, stem)
-    grouped: dict[tuple[str, str], list[tuple[bool, str, Path]]] = defaultdict(list)
-    missing_icon_rows = 0
-
-    for row in rows:
-        name = (row.get("name") or "").strip()
-        icon_key = (row.get("icon") or "").strip().lower()
-        fqn = (row.get("fqn") or "").strip()
-        if not name or not icon_key:
+    for entry in sorted(icons_src.iterdir()):
+        if not entry.is_file() or entry.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
             continue
+        dst = dest_dir / entry.name
+        if dst.exists() and not overwrite:
+            skipped += 1
+        else:
+            shutil.copy2(entry, dst)
+            copied += 1
+        stem_to_url[entry.stem.lower()] = f"icons/game/{entry.name}"
 
-        src_path = source_icons.get(icon_key)
-        if not src_path:
-            missing_icon_rows += 1
-            continue
-
-        stem = ability_name_to_stem(name)
-        if not stem:
-            continue
-
-        faction, cls_label = classify_fqn(fqn)
-        is_passive = (row.get("is_passive") or "").strip().lower() == "true"
-        grouped[(faction, stem)].append((is_passive, cls_label, src_path))
-
-    stats = {
-        "copied": 0,
-        "skipped": 0,
-        "aliases_copied": 0,
-        "missing_source": missing_icon_rows,
-        "total_groups": len(grouped),
-    }
-
-    for (faction, stem), candidates in sorted(grouped.items()):
-        # Active abilities always take priority over passives
-        candidates.sort(key=lambda item: (item[0], item[1]))
-        primary_is_passive, _, primary_src = candidates[0]
-
-        target_dir = dest_dir / faction if faction else dest_dir
-        primary_dst = target_dir / f"{stem}{primary_src.suffix.lower()}"
-        res = copy_icon(primary_src, primary_dst, overwrite=overwrite)
-        stats[res] += 1
-
-        # If multiple active abilities in the same faction share a name but have
-        # distinct icons across classes (e.g. Guard, Stealth), also write
-        # class-qualified aliases like Guard_Inquisitor.png / Guard_BountyHunter.png.
-        active_candidates = [c for c in candidates if not c[0] and c[1]]
-        distinct_active_srcs = {c[2].name.lower() for c in active_candidates}
-        if not primary_is_passive and len(distinct_active_srcs) > 1:
-            seen_classes: set[str] = set()
-            for _, cls_label, src_path in active_candidates:
-                if cls_label in seen_classes:
-                    continue
-                seen_classes.add(cls_label)
-                alias_dst = target_dir / f"{stem}_{cls_label}{src_path.suffix.lower()}"
-                alias_res = copy_icon(src_path, alias_dst, overwrite=overwrite)
-                if alias_res == "copied":
-                    stats["aliases_copied"] += 1
-
-    return rows, stats
+    print(f"Unique game icons synced into icons/game/: {copied} copied, {skipped} preserved ({len(stem_to_url)} total)")
+    return stem_to_url
 
 
 def update_ability_map(rows: list[dict[str, str]], map_path: Path) -> tuple[int, int]:
-    """Merge all Imperial <-> Republic mirror pairs from CSV into ability_map.json."""
     existing_data: dict = {"ability_map": {}}
     if map_path.exists():
         with map_path.open("r", encoding="utf-8") as f:
@@ -221,10 +134,8 @@ def update_ability_map(rows: list[dict[str, str]], map_path: Path) -> tuple[int,
 
     ability_map: dict[str, str] = existing_data.setdefault("ability_map", {})
     before_count = len(ability_map)
-
     by_fqn = {(r.get("fqn") or "").strip(): r for r in rows}
 
-    # Process active abilities first, then passives so active names win on collision
     ordered_rows = sorted(
         rows,
         key=lambda r: (r.get("is_passive") or "").strip().lower() == "true",
@@ -235,21 +146,17 @@ def update_ability_map(rows: list[dict[str, str]], map_path: Path) -> tuple[int,
         mirror_fqn = (row.get("mirror_fqn") or "").strip()
         if not fqn or not mirror_fqn or mirror_fqn not in by_fqn:
             continue
-
         faction, _ = classify_fqn(fqn)
         if faction != "Imp":
             continue
-
         mirror_row = by_fqn[mirror_fqn]
         mirror_faction, _ = classify_fqn(mirror_fqn)
         if mirror_faction != "Pub":
             continue
-
         imp_name = (row.get("name") or "").strip()
         pub_name = (mirror_row.get("name") or "").strip()
         if not imp_name or not pub_name:
             continue
-
         imp_key = ability_name_to_map_key(imp_name)
         pub_key = ability_name_to_map_key(pub_name)
         if imp_key and pub_key and imp_key not in ability_map:
@@ -263,29 +170,39 @@ def update_ability_map(rows: list[dict[str, str]], map_path: Path) -> tuple[int,
 
 def build_game_catalog(
     rows: list[dict[str, str]],
+    stem_to_url: dict[str, str],
     disciplines_dir: Path,
     gear_path: Path,
-    dest_dir: Path,
     catalog_path: Path,
 ) -> dict:
-    """Build game_catalog.json with all classes, disciplines, abilities, skill trees, tacticals, and implants."""
     by_fqn = {(r.get("fqn") or "").strip(): r for r in rows}
 
-    # Build quick lookup of existing icon files in icons/{Imp,Pub,}
-    icon_lookup: dict[str, dict[str, str]] = {"imp": {}, "pub": {}, "": {}}
-    for fac_key, subdir in [("", dest_dir), ("imp", dest_dir / "Imp"), ("pub", dest_dir / "Pub")]:
-        if subdir.is_dir():
-            for entry in subdir.iterdir():
-                if entry.is_file() and entry.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
-                    norm = re.sub(r"[^a-zA-Z0-9]", "", entry.stem).lower()
-                    rel = f"icons/{subdir.name}/{entry.name}" if fac_key else f"icons/{entry.name}"
-                    icon_lookup[fac_key][norm] = rel
+    def icon_url_for_row(row: dict[str, str]) -> str:
+        icon_stem = (row.get("icon") or "").strip().lower()
+        return stem_to_url.get(icon_stem, "")
 
-    def find_icon_url(ability_name: str, faction: str) -> str:
-        norm = re.sub(r"[^a-zA-Z0-9]", "", ability_name).lower()
-        return icon_lookup.get(faction, {}).get(norm) or icon_lookup[""].get(norm, "")
+    # Build fallback icon_index by faction (active abilities win over passives)
+    icon_index: dict[str, dict[str, str]] = {"imp": {}, "pub": {}, "shared": {}}
+    ordered_rows = sorted(
+        rows,
+        key=lambda r: (
+            (r.get("is_passive") or "").strip().lower() == "true",
+            (r.get("fqn") or "").strip().lower().startswith("tal."),
+        ),
+    )
+    for r in ordered_rows:
+        name = (r.get("name") or "").strip()
+        url = icon_url_for_row(r)
+        if not name or not url:
+            continue
+        nk = norm_key(name)
+        if not nk:
+            continue
+        fac, _ = classify_fqn(r.get("fqn") or "")
+        bucket = fac.lower() if fac else "shared"
+        icon_index[bucket].setdefault(nk, url)
 
-    # Load tacticals & implants from gear_abilities_talents.json
+    # Load tacticals & implants
     gear_data: dict[str, str] = {}
     if gear_path.is_file():
         gear_data = json.loads(gear_path.read_text(encoding="utf-8"))
@@ -318,7 +235,6 @@ def build_game_catalog(
                 if tag not in style_tags
             ):
                 specific.append(name)
-        # Preserve order: style-specific first, then generic
         seen: set[str] = set()
         result: list[str] = []
         for item in sorted(specific) + sorted(generic):
@@ -344,7 +260,6 @@ def build_game_catalog(
                 class_name = (disc_data.get("tab_name") or style_key.title()).strip()
                 spec_name = (disc_data.get("package_name") or disc_file.stem.replace("_", " ").title()).strip()
 
-                # Collect active abilities from active_abilities + active skill_tree choices
                 seen_abls: set[str] = set()
                 abilities: list[dict] = []
 
@@ -359,10 +274,10 @@ def build_game_catalog(
                     name = (r.get("name") or "").strip()
                     if not name:
                         return
-                    norm = re.sub(r"[^a-zA-Z0-9]", "", name).lower()
-                    if norm in seen_abls:
+                    nk = norm_key(name)
+                    if nk in seen_abls:
                         return
-                    seen_abls.add(norm)
+                    seen_abls.add(nk)
                     gcd_val = (r.get("ablGlobalCooldownTime") or "").strip()
                     off_gcd = gcd_val in ("", "0", "0.0")
                     abilities.append(
@@ -371,14 +286,13 @@ def build_game_catalog(
                             "key": name.replace(" ", "_"),
                             "off_gcd": off_gcd,
                             "from_tree": from_tree,
-                            "icon_url": find_icon_url(name, faction),
+                            "icon_url": icon_url_for_row(r),
                         }
                     )
 
                 for fqn in disc_data.get("active_abilities", []):
                     add_ability_fqn(fqn, from_tree=False)
 
-                # Skill tree choices
                 skill_tree: list[dict] = []
                 raw_tree = disc_data.get("skill_tree", {})
                 for lvl_str in sorted(raw_tree.keys(), key=lambda s: int(s) if s.isdigit() else 0):
@@ -393,11 +307,10 @@ def build_game_catalog(
                         add_ability_fqn(primary_fqn, from_tree=True)
                         r = by_fqn.get(primary_fqn)
                         if r and (r.get("name") or "").strip():
-                            cname = r["name"].strip()
                             choices_list.append(
                                 {
-                                    "name": cname,
-                                    "icon_url": find_icon_url(cname, faction),
+                                    "name": r["name"].strip(),
+                                    "icon_url": icon_url_for_row(r),
                                 }
                             )
                     if choices_list:
@@ -426,11 +339,7 @@ def build_game_catalog(
         "disciplines": disciplines_list,
         "all_tacticals": sorted({name for name, _ in tactical_entries}),
         "all_implants": sorted({name for name, _ in implant_entries}),
-        "icon_index": {
-            "imp": icon_lookup["imp"],
-            "pub": icon_lookup["pub"],
-            "shared": icon_lookup[""],
-        },
+        "icon_index": icon_index,
     }
     catalog_path.write_text(
         json.dumps(catalog, indent=2, ensure_ascii=False), encoding="utf-8"
@@ -440,60 +349,17 @@ def build_game_catalog(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Sync and rename SWTOR ability icons into RotationRenderer."
+        description="Sync unique SWTOR game icons and generate game_catalog.json."
     )
-    parser.add_argument(
-        "--icons-src",
-        type=Path,
-        default=DEFAULT_ICONS_SRC,
-        help=f"Source icons directory (default: {DEFAULT_ICONS_SRC})",
-    )
-    parser.add_argument(
-        "--csv",
-        type=Path,
-        default=DEFAULT_CSV_PATH,
-        help=f"Path to ability_data.csv (default: {DEFAULT_CSV_PATH})",
-    )
-    parser.add_argument(
-        "--dest",
-        type=Path,
-        default=DEFAULT_DEST_DIR,
-        help=f"Destination icons directory (default: {DEFAULT_DEST_DIR})",
-    )
-    parser.add_argument(
-        "--ability-map",
-        type=Path,
-        default=DEFAULT_ABILITY_MAP,
-        help=f"Path to ability_map.json (default: {DEFAULT_ABILITY_MAP})",
-    )
-    parser.add_argument(
-        "--overwrite",
-        action="store_true",
-        help="Overwrite existing icon files in icons/ (default preserves existing files).",
-    )
-    parser.add_argument(
-        "--skip-ability-map",
-        action="store_true",
-        help="Only sync icons; do not update ability_map.json.",
-    )
-    parser.add_argument(
-        "--disciplines-dir",
-        type=Path,
-        default=DEFAULT_DISCIPLINES_DIR,
-        help=f"SwtorSim disciplines directory (default: {DEFAULT_DISCIPLINES_DIR})",
-    )
-    parser.add_argument(
-        "--gear-json",
-        type=Path,
-        default=DEFAULT_GEAR_PATH,
-        help=f"SwtorSim gear_abilities_talents.json (default: {DEFAULT_GEAR_PATH})",
-    )
-    parser.add_argument(
-        "--catalog",
-        type=Path,
-        default=DEFAULT_CATALOG_PATH,
-        help=f"Output game_catalog.json path (default: {DEFAULT_CATALOG_PATH})",
-    )
+    parser.add_argument("--icons-src", type=Path, default=DEFAULT_ICONS_SRC)
+    parser.add_argument("--csv", type=Path, default=DEFAULT_CSV_PATH)
+    parser.add_argument("--dest", type=Path, default=DEFAULT_DEST_DIR)
+    parser.add_argument("--ability-map", type=Path, default=DEFAULT_ABILITY_MAP)
+    parser.add_argument("--disciplines-dir", type=Path, default=DEFAULT_DISCIPLINES_DIR)
+    parser.add_argument("--gear-json", type=Path, default=DEFAULT_GEAR_PATH)
+    parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG_PATH)
+    parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--skip-ability-map", action="store_true")
     args = parser.parse_args()
 
     if not args.icons_src.is_dir():
@@ -501,18 +367,10 @@ def main() -> None:
     if not args.csv.is_file():
         raise SystemExit(f"CSV file not found: {args.csv}")
 
-    rows, stats = sync_icons(
-        icons_src=args.icons_src,
-        csv_path=args.csv,
-        dest_dir=args.dest,
-        overwrite=args.overwrite,
-    )
+    stem_to_url = sync_unique_game_icons(args.icons_src, args.dest, args.overwrite)
 
-    print("Icon sync complete:")
-    print(f"  Copied:          {stats['copied']}")
-    print(f"  Aliases copied:  {stats['aliases_copied']}")
-    print(f"  Preserved/skip:  {stats['skipped']}")
-    print(f"  Missing source:  {stats['missing_source']}")
+    with args.csv.open("r", encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
 
     if not args.skip_ability_map:
         before, after = update_ability_map(rows, args.ability_map)
@@ -521,9 +379,9 @@ def main() -> None:
     if args.disciplines_dir.is_dir():
         catalog = build_game_catalog(
             rows=rows,
+            stem_to_url=stem_to_url,
             disciplines_dir=args.disciplines_dir,
             gear_path=args.gear_json,
-            dest_dir=args.dest,
             catalog_path=args.catalog,
         )
         print(

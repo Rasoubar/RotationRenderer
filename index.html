@@ -1009,6 +1009,21 @@ function resolveIconUrl(skillKey, faction) {
   const fac = (faction || state.spec.faction || "imp").toLowerCase();
   const nk = normKey(skillKey);
   if (!nk) return "";
+
+  // 1. Exact per-discipline icon lookup first (100% collision-free for Stealth, Guard, etc.)
+  const currDisc = getCurrentDiscipline();
+  if (currDisc && currDisc.faction === fac) {
+    const ablHit = (currDisc.abilities || []).find(
+      a => normKey(a.key) === nk || normKey(a.name) === nk
+    );
+    if (ablHit && ablHit.icon_url) return ablHit.icon_url;
+    for (const tier of currDisc.skill_tree || []) {
+      const chHit = (tier.choices || []).find(c => normKey(c.name) === nk);
+      if (chHit && chHit.icon_url) return chHit.icon_url;
+    }
+  }
+
+  // 2. Fallback to faction/shared index
   const idx = state.catalog.icon_index || {};
   const facMap = idx[fac] || {};
   const sharedMap = idx.shared || {};
@@ -2246,9 +2261,9 @@ function schedulePreviewRender() {
 // ==========================================
 async function init() {
   const [catRes, mapRes, specsRes] = await Promise.all([
-    fetch("./game_catalog.json"),
-    fetch("./ability_map.json").catch(() => null),
-    fetch("./specs/index.json").catch(() => null),
+    fetch("./game_catalog.json", { cache: "no-cache" }),
+    fetch("./ability_map.json", { cache: "no-cache" }).catch(() => null),
+    fetch("./specs/index.json", { cache: "no-cache" }).catch(() => null),
   ]);
 
   if (catRes && catRes.ok) state.catalog = await catRes.json();
