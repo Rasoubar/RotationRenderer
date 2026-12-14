@@ -2125,6 +2125,9 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
       });
       const rowW = cx - CFG.MIN_PADDING * 2;
       if (rowW > maxGridW) maxGridW = rowW;
+      if (rIdx < gridData.length - 1) {
+        innerDividers.push({ horiz: true, y: y + CFG.ICON_SIZE + CFG.MIN_PADDING / 2 });
+      }
     });
     if (gridData.length > 0) gridHeight = gridStartY + gridData.length * (CFG.ICON_SIZE + CFG.MIN_PADDING);
   }
@@ -2205,13 +2208,21 @@ function renderPhaseCardCanvas(phase, faction, globalGridDirection, loadedImgs, 
     ctx.fillText(gridTitle, CFG.MIN_PADDING, bannerH + CFG.MIN_PADDING);
   }
 
-  // Draw thin vertical lines between vertical rows/columns within this phase (vertical modes only)
-  if ((mode === "vertical_list" || mode === "grid_v") && innerDividers.length > 0) {
+  // Draw thin dividers between rows/columns within this phase
+  if (innerDividers.length > 0) {
     ctx.save();
-    ctx.fillStyle = "#7a8290";
-    for (const d of innerDividers) {
-      const ix = Math.round(d.x);
-      ctx.fillRect(ix, Math.round(d.y1), 2, Math.round(d.y2 - d.y1));
+    if (mode === "vertical_list" || mode === "grid_v") {
+      ctx.fillStyle = "#7a8290";
+      for (const d of innerDividers) {
+        if (d.horiz) continue;
+        ctx.fillRect(Math.round(d.x), Math.round(d.y1), 2, Math.round(d.y2 - d.y1));
+      }
+    } else {
+      ctx.fillStyle = "#e0e5ee";
+      for (const d of innerDividers) {
+        if (!d.horiz) continue;
+        ctx.fillRect(CFG.MIN_PADDING, Math.round(d.y), Math.round(cardW - CFG.MIN_PADDING * 2), 1);
+      }
     }
     ctx.restore();
   }
