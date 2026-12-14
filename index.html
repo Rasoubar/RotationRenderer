@@ -847,6 +847,31 @@
   }
   .file-menu > summary::-webkit-details-marker { display: none; }
   .file-menu > summary:hover { background: var(--bg-card-hover); border-color: #425475; }
+  .btn-tutorial-hero {
+    min-width: 180px;
+    padding: 7px 40px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff8a2b 0%, #e55b00 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(255, 120, 24, 0.34);
+    transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+  }
+  .btn-tutorial-hero:hover {
+    background: linear-gradient(135deg, #ff963d 0%, #f06505 100%);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 18px rgba(255, 120, 24, 0.5);
+    transform: translateY(-1px);
+  }
+  .btn-tutorial-hero:active {
+    transform: translateY(0);
+  }
+
   .btn-new-prominent {
     background: var(--blue);
     border-color: var(--blue);
@@ -1001,7 +1026,7 @@
     <span>RotationRenderer</span>
   </div>
 
-  <button id="btnTutorialTour" class="primary" style="padding:7px 32px; font-size:13.5px; letter-spacing:0.3px;" title="Take a quick guided tour of RotationRenderer">Tutorial</button>
+  <button id="btnTutorialTour" class="btn-tutorial-hero" title="Take a quick guided tour of RotationRenderer">Tutorial</button>
 
   <div class="header-controls">
     <select id="savedSpecsSelect" title="Load a preset or browser-saved profile">
