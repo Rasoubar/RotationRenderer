@@ -281,12 +281,7 @@ def build_game_catalog(
                     rel = f"icons/{subdir.name}/{entry.name}" if fac_key else f"icons/{entry.name}"
                     icon_lookup[fac_key][norm] = rel
 
-    def find_icon_url(ability_name: str, faction: str, class_label: str = "") -> str:
-        if class_label:
-            norm_cls = re.sub(r"[^a-zA-Z0-9]", "", f"{ability_name}_{class_label}").lower()
-            hit = icon_lookup.get(faction, {}).get(norm_cls)
-            if hit:
-                return hit
+    def find_icon_url(ability_name: str, faction: str) -> str:
         norm = re.sub(r"[^a-zA-Z0-9]", "", ability_name).lower()
         return icon_lookup.get(faction, {}).get(norm) or icon_lookup[""].get(norm, "")
 
@@ -370,14 +365,13 @@ def build_game_catalog(
                     seen_abls.add(norm)
                     gcd_val = (r.get("ablGlobalCooldownTime") or "").strip()
                     off_gcd = gcd_val in ("", "0", "0.0")
-                    _, cls_label = classify_fqn(fqn)
                     abilities.append(
                         {
                             "name": name,
                             "key": name.replace(" ", "_"),
                             "off_gcd": off_gcd,
                             "from_tree": from_tree,
-                            "icon_url": find_icon_url(name, faction, cls_label),
+                            "icon_url": find_icon_url(name, faction),
                         }
                     )
 

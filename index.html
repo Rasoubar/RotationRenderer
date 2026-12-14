@@ -1005,17 +1005,6 @@ function getCurrentDiscipline() {
   return state.catalog.disciplines.find(d => d.id === state.selectedDisciplineId) || null;
 }
 
-const STYLE_TO_CLASS_ALIAS = {
-  assassin: "inquisitor", sorcerer: "inquisitor",
-  juggernaut: "warrior", marauder: "warrior",
-  operative: "agent", sniper: "agent",
-  mercenary: "bountyhunter", powertech: "bountyhunter",
-  shadow: "consular", sage: "consular",
-  guardian: "knight", sentinel: "knight",
-  scoundrel: "smuggler", gunslinger: "smuggler",
-  commando: "trooper", specialist: "trooper",
-};
-
 function resolveIconUrl(skillKey, faction) {
   const fac = (faction || state.spec.faction || "imp").toLowerCase();
   const nk = normKey(skillKey);
@@ -1023,15 +1012,6 @@ function resolveIconUrl(skillKey, faction) {
   const idx = state.catalog.icon_index || {};
   const facMap = idx[fac] || {};
   const sharedMap = idx.shared || {};
-
-  // Check class-specific alias first (e.g. Stealth_Inquisitor vs Stealth_Agent, Guard_BountyHunter, etc.)
-  const currDisc = getCurrentDiscipline();
-  if (currDisc && currDisc.faction === fac) {
-    const clsAlias = STYLE_TO_CLASS_ALIAS[currDisc.class_key];
-    if (clsAlias && facMap[nk + clsAlias]) {
-      return facMap[nk + clsAlias];
-    }
-  }
   return facMap[nk] || sharedMap[nk] || "";
 }
 

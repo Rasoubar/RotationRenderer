@@ -55,7 +55,7 @@
           "key": "Guard",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Guard_Inquisitor.png"
+          "icon_url": "icons/Imp/Guard.png"
         },
         {
           "name": "Lacerate",
@@ -139,7 +139,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Stealth_Inquisitor.png"
+          "icon_url": "icons/Imp/Stealth.png"
         },
         {
           "name": "Thrash",
@@ -546,7 +546,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Stealth_Inquisitor.png"
+          "icon_url": "icons/Imp/Stealth.png"
         },
         {
           "name": "Voltaic Slash",
@@ -939,7 +939,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Stealth_Inquisitor.png"
+          "icon_url": "icons/Imp/Stealth.png"
         },
         {
           "name": "Thrash",
@@ -1283,7 +1283,7 @@
           "key": "Guard",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Guard_Warrior.png"
+          "icon_url": "icons/Imp/Guard.png"
         },
         {
           "name": "Intercede",
@@ -1395,7 +1395,7 @@
           "key": "Furious_Power",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/Imp/FuriousPower_Warrior.png"
+          "icon_url": "icons/Imp/FuriousPower.png"
         },
         {
           "name": "Invincible",
@@ -1817,7 +1817,7 @@
           "key": "Furious_Power",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/Imp/FuriousPower_Warrior.png"
+          "icon_url": "icons/Imp/FuriousPower.png"
         },
         {
           "name": "Saber Reflect",
@@ -2218,7 +2218,7 @@
           "key": "Furious_Power",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/Imp/FuriousPower_Warrior.png"
+          "icon_url": "icons/Imp/FuriousPower.png"
         },
         {
           "name": "Saber Reflect",
@@ -2626,7 +2626,7 @@
           "key": "Furious_Power",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/Imp/FuriousPower_Warrior.png"
+          "icon_url": "icons/Imp/FuriousPower.png"
         },
         {
           "name": "Predation",
@@ -3017,7 +3017,7 @@
           "key": "Furious_Power",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/Imp/FuriousPower_Warrior.png"
+          "icon_url": "icons/Imp/FuriousPower.png"
         },
         {
           "name": "Predation",
@@ -3422,7 +3422,7 @@
           "key": "Furious_Power",
           "off_gcd": true,
           "from_tree": false,
-          "icon_url": "icons/Imp/FuriousPower_Warrior.png"
+          "icon_url": "icons/Imp/FuriousPower.png"
         },
         {
           "name": "Predation",
@@ -5114,7 +5114,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Stealth_Agent.png"
+          "icon_url": "icons/Imp/Stealth.png"
         },
         {
           "name": "Toxic Haze",
@@ -5550,7 +5550,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Stealth_Agent.png"
+          "icon_url": "icons/Imp/Stealth.png"
         },
         {
           "name": "Toxic Blast",
@@ -5993,7 +5993,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Stealth_Agent.png"
+          "icon_url": "icons/Imp/Stealth.png"
         },
         {
           "name": "Surgical Probe",
@@ -7124,7 +7124,7 @@
           "key": "Guard",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Imp/Guard_BountyHunter.png"
+          "icon_url": "icons/Imp/Guard.png"
         },
         {
           "name": "Heavy Flamethrower",
@@ -10221,7 +10221,7 @@
           "key": "Diversion",
           "off_gcd": true,
           "from_tree": true,
-          "icon_url": "icons/Pub/Diversion_Trooper.png"
+          "icon_url": "icons/Pub/Diversion.png"
         },
         {
           "name": "Echoing Deterrence",
@@ -10678,7 +10678,7 @@
           "key": "Diversion",
           "off_gcd": true,
           "from_tree": true,
-          "icon_url": "icons/Pub/Diversion_Trooper.png"
+          "icon_url": "icons/Pub/Diversion.png"
         },
         {
           "name": "Echoing Deterrence",
@@ -11114,7 +11114,7 @@
           "key": "Diversion",
           "off_gcd": true,
           "from_tree": true,
-          "icon_url": "icons/Pub/Diversion_Trooper.png"
+          "icon_url": "icons/Pub/Diversion.png"
         },
         {
           "name": "Echoing Deterrence",
@@ -11452,7 +11452,7 @@
           "key": "Guard",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Guard_Knight.png"
+          "icon_url": "icons/Pub/Guard.png"
         },
         {
           "name": "Guardian Leap",
@@ -12627,7 +12627,7 @@
           "key": "Diversion",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Diversion_Smuggler.png"
+          "icon_url": "icons/Pub/Diversion.png"
         },
         {
           "name": "Flash Grenade",
@@ -13054,7 +13054,7 @@
           "key": "Diversion",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Diversion_Smuggler.png"
+          "icon_url": "icons/Pub/Diversion.png"
         },
         {
           "name": "Explosive Charge",
@@ -13495,7 +13495,7 @@
           "key": "Diversion",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Diversion_Smuggler.png"
+          "icon_url": "icons/Pub/Diversion.png"
         },
         {
           "name": "Flash Grenade",
@@ -15310,7 +15310,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Stealth_Smuggler.png"
+          "icon_url": "icons/Pub/Stealth.png"
         },
         {
           "name": "Thermal Grenade",
@@ -15753,7 +15753,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Stealth_Smuggler.png"
+          "icon_url": "icons/Pub/Stealth.png"
         },
         {
           "name": "Thermal Grenade",
@@ -16189,7 +16189,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Stealth_Smuggler.png"
+          "icon_url": "icons/Pub/Stealth.png"
         },
         {
           "name": "Sucker Punch",
@@ -17819,7 +17819,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Stealth_Consular.png"
+          "icon_url": "icons/Pub/Stealth.png"
         },
         {
           "name": "Vaulting Slash",
@@ -18170,7 +18170,7 @@
           "key": "Guard",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Guard_Consular.png"
+          "icon_url": "icons/Pub/Guard.png"
         },
         {
           "name": "Meditation",
@@ -18240,7 +18240,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Stealth_Consular.png"
+          "icon_url": "icons/Pub/Stealth.png"
         },
         {
           "name": "Whirling Blow",
@@ -18640,7 +18640,7 @@
           "key": "Stealth",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Stealth_Consular.png"
+          "icon_url": "icons/Pub/Stealth.png"
         },
         {
           "name": "Whirling Blow",
@@ -19349,7 +19349,7 @@
           "key": "Guard",
           "off_gcd": false,
           "from_tree": false,
-          "icon_url": "icons/Pub/Guard_Trooper.png"
+          "icon_url": "icons/Pub/Guard.png"
         },
         {
           "name": "Hammer Shot",
