@@ -104,14 +104,15 @@ class RotationRequestHandler(BaseHTTPRequestHandler):
             )
             return
 
-        if path in ("/game_catalog.json", "/ability_map.json"):
+        if path in ("/game_catalog.json", "/ability_map.json", "/tutorial_showcase.js"):
             target = _resolve_under(PROJECT_DIR, path.lstrip("/"))
             if not target or not target.is_file():
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
+            ctype = "application/javascript; charset=utf-8" if path.endswith(".js") else "application/json; charset=utf-8"
             self._send_bytes(
                 target.read_bytes(),
-                "application/json; charset=utf-8",
+                ctype,
             )
             return
 
