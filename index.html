@@ -762,6 +762,34 @@
   }
   .file-menu > summary::-webkit-details-marker { display: none; }
   .file-menu > summary:hover { background: var(--bg-card-hover); border-color: #425475; }
+  .file-menu.new-menu > summary {
+    background: var(--blue-bg);
+    border-color: var(--blue);
+    color: #bfdbfe;
+    font-weight: 700;
+    padding: 5px 12px;
+  }
+  .file-menu.new-menu > summary:hover {
+    background: rgba(59, 130, 246, 0.28);
+    color: #fff;
+  }
+  .btn-add-phase-big {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .btn-add-phase-big:hover {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    color: #fed7aa;
+  }
   .file-menu-list {
     position: absolute;
     right: 0;
@@ -848,13 +876,18 @@
     <select id="savedSpecsSelect" title="Load a preset or browser-saved profile">
       <option value="">-- Load Profile --</option>
     </select>
-    <button id="btnSaveLocal" class="success" title="Save profile in browser storage">Save</button>
-    <details id="fileMenu" class="file-menu">
-      <summary>File &#9662;</summary>
+    <details id="newMenu" class="file-menu new-menu">
+      <summary>+ New &#9662;</summary>
       <div class="file-menu-list">
-        <button id="btnNewSpec" title="Start a fresh blank rotation">+ New Blank Chart</button>
+        <button id="btnNewSpec" title="Start a fresh blank rotation">+ Blank Chart</button>
         <button id="btnTplGrid" title="Starter 2-phase grid with priority list">Template: 2-Phase Grid</button>
         <button id="btnTplZhorrua" title="Starter Zhorrua layout (Opener, Rotation, Filler)">Template: Zhorrua</button>
+      </div>
+    </details>
+    <button id="btnSaveLocal" class="success" title="Save profile in browser storage">Save</button>
+    <details id="fileMenu" class="file-menu">
+      <summary>JSON &#9662;</summary>
+      <div class="file-menu-list">
         <button id="btnImportJson" title="Import a .json profile from disk">Import JSON...</button>
         <button id="btnExportJson" title="Download current profile as .json">Export JSON</button>
       </div>
@@ -909,7 +942,6 @@
       <div style="display:flex; gap:5px; align-items:center;">
         <button id="btnUndo" class="small" title="Undo (Ctrl+Z)" disabled>&crarr; Undo</button>
         <button id="btnRedo" class="small" title="Redo (Ctrl+Y)" disabled>Redo</button>
-        <button id="btnAddPhase" class="small primary">+ Add Phase</button>
       </div>
     </div>
 
@@ -934,6 +966,7 @@
       <!-- Tab 1: Rotation & Phases -->
       <div id="tabPaneRotation" class="tab-pane active">
         <div id="phasesContainer"></div>
+        <button id="btnAddPhase" class="btn-add-phase-big">+ Add Phase (e.g. Opener, Execute, AoE)</button>
       </div>
 
       <!-- Tab 2: Build & Loadout -->
@@ -3544,14 +3577,17 @@ document.getElementById("btnPalOffGcd").addEventListener("click", () => setPalet
 document.getElementById("btnUndo").addEventListener("click", performUndo);
 document.getElementById("btnRedo").addEventListener("click", performRedo);
 
-// Close File menu when clicking outside or selecting an action
+// Close header dropdown menus when clicking outside or selecting an action
 document.addEventListener("click", e => {
-  const fm = document.getElementById("fileMenu");
-  if (fm && fm.open && !fm.contains(e.target)) fm.open = false;
+  for (const id of ["newMenu", "fileMenu"]) {
+    const m = document.getElementById(id);
+    if (m && m.open && !m.contains(e.target)) m.open = false;
+  }
 });
-document.querySelectorAll("#fileMenu .file-menu-list button").forEach(btn => {
+document.querySelectorAll(".file-menu .file-menu-list button").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.getElementById("fileMenu").open = false;
+    const parent = btn.closest("details");
+    if (parent) parent.open = false;
   });
 });
 
