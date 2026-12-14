@@ -1060,9 +1060,16 @@
       <span id="paletteCount" class="muted-hint"></span>
     </div>
     <div class="palette-controls">
-      <select id="disciplineSelect" title="Pick a class & discipline to load its abilities, skill tree, tacticals, and implants">
-        <option value="">-- Select Class / Discipline --</option>
-      </select>
+      <div id="specPickerGroup" style="display:flex; flex-direction:column; gap:6px;">
+        <div class="seg-control">
+          <button id="btnPalImp" class="active-toggle" title="Imperial classes">Imperial</button>
+          <button id="btnPalPub" title="Republic classes">Republic</button>
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+          <select id="classSelect" title="Pick Combat Style / Class"></select>
+          <select id="disciplineSelect" title="Pick Discipline / Spec"></select>
+        </div>
+      </div>
       <input type="text" id="abilitySearch" placeholder="Filter abilities..." />
       <div class="target-banner" id="targetBanner">
         <span id="targetText">Select a row to add abilities</span>
@@ -2775,8 +2782,7 @@ async function init() {
     state.catalog.disciplines.find(d => d.id === "assassin/hatred") ||
     state.catalog.disciplines[0];
   if (defaultDisc) {
-    state.selectedDisciplineId = defaultDisc.id;
-    document.getElementById("disciplineSelect").value = defaultDisc.id;
+    setDisciplineById(defaultDisc.id);
   }
 
   const savedDraft = loadDraftFromStorage();
@@ -2789,8 +2795,7 @@ async function init() {
     syncToolbarActiveStates();
     applyLoadedSpec(savedDraft.spec);
     if (savedDraft.selectedDisciplineId) {
-      state.selectedDisciplineId = savedDraft.selectedDisciplineId;
-      document.getElementById("disciplineSelect").value = savedDraft.selectedDisciplineId;
+      setDisciplineById(savedDraft.selectedDisciplineId);
       renderAll();
     }
   } else if (state.builtinSpecs.length > 0) {
@@ -2803,30 +2808,59 @@ async function init() {
   }
 }
 
+let paletteFaction = "imp";
+
 function populateDisciplineDropdown() {
-  const sel = document.getElementById("disciplineSelect");
-  sel.innerHTML = '<option value="">-- Select Class / Discipline --</option>';
+  populateClassAndSpecDropdowns(paletteFaction);
+}
 
-  const groups = { imp: {}, pub: {} };
-  for (const d of state.catalog.disciplines) {
-    const fac = d.faction === "pub" ? "pub" : "imp";
-    if (!groups[fac][d.class_name]) groups[fac][d.class_name] = [];
-    groups[fac][d.class_name].push(d);
+function populateClassAndSpecDropdowns(faction, preferredClassKey = "", preferredDiscId = "") {
+  paletteFaction = faction === "pub" ? "pub" : "imp";
+  document.getElementById("btnPalImp").classList.toggle("active-toggle", paletteFaction === "imp");
+  document.getElementById("btnPalPub").classList.toggle("active-toggle", paletteFaction === "pub");
+
+  const classSel = document.getElementById("classSelect");
+  const specSel = document.getElementById("disciplineSelect");
+
+  const inFaction = state.catalog.disciplines.filter(d => d.faction === paletteFaction);
+  const classMap = new Map();
+  for (const d of inFaction) {
+    if (!classMap.has(d.class_key)) classMap.set(d.class_key, d.class_name);
   }
 
-  for (const [fac, label] of [["imp", "Imperial"], ["pub", "Republic"]]) {
-    for (const [clsName, list] of Object.entries(groups[fac])) {
-      const og = document.createElement("optgroup");
-      og.label = `${label} — ${clsName}`;
-      for (const d of list) {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = d.display_name;
-        og.appendChild(opt);
-      }
-      sel.appendChild(og);
-    }
+  classSel.innerHTML = "";
+  for (const [ck, cname] of classMap.entries()) {
+    const opt = document.createElement("option");
+    opt.value = ck;
+    opt.textContent = cname;
+    classSel.appendChild(opt);
   }
+
+  const chosenClass = classMap.has(preferredClassKey)
+    ? preferredClassKey
+    : (classMap.keys().next().value || "");
+  classSel.value = chosenClass;
+
+  const specs = inFaction.filter(d => d.class_key === chosenClass);
+  specSel.innerHTML = "";
+  for (const d of specs) {
+    const opt = document.createElement("option");
+    opt.value = d.id;
+    opt.textContent = d.spec_name;
+    specSel.appendChild(opt);
+  }
+
+  const chosenDisc = specs.find(d => d.id === preferredDiscId) || specs[0];
+  if (chosenDisc) {
+    specSel.value = chosenDisc.id;
+    state.selectedDisciplineId = chosenDisc.id;
+  }
+}
+
+function setDisciplineById(discId) {
+  const disc = state.catalog.disciplines.find(d => d.id === discId);
+  if (!disc) return;
+  populateClassAndSpecDropdowns(disc.faction, disc.class_key, disc.id);
 }
 
 function populateSavedSpecsDropdown(selectVal = "") {
@@ -2913,8 +2947,7 @@ function tryMatchDisciplineFromSpec() {
     sameFac.find(d => titleLower.includes(d.class_name.toLowerCase()));
 
   if (match) {
-    state.selectedDisciplineId = match.id;
-    document.getElementById("disciplineSelect").value = match.id;
+    setDisciplineById(match.id);
   }
 }
 
@@ -3850,8 +3883,18 @@ function renderNotesSection() {
 // ==========================================
 // EVENT LISTENERS
 // ==========================================
-document.getElementById("disciplineSelect").addEventListener("change", e => {
-  state.selectedDisciplineId = e.target.value;
+const CLASS_MIRROR_PAIRS = {
+  assassin: "shadow", shadow: "assassin",
+  sorcerer: "sage", sage: "sorcerer",
+  juggernaut: "guardian", guardian: "juggernaut",
+  marauder: "sentinel", sentinel: "marauder",
+  operative: "scoundrel", scoundrel: "operative",
+  sniper: "gunslinger", gunslinger: "sniper",
+  mercenary: "commando", commando: "mercenary",
+  powertech: "specialist", specialist: "powertech",
+};
+
+function applySelectedDisciplineChange() {
   const disc = getCurrentDiscipline();
   if (disc) {
     state.spec.faction = disc.faction;
@@ -3860,6 +3903,35 @@ document.getElementById("disciplineSelect").addEventListener("change", e => {
     }
   }
   renderAll();
+}
+
+function switchPaletteFaction(targetFac) {
+  if (paletteFaction === targetFac) return;
+  const curr = getCurrentDiscipline();
+  let nextClass = "";
+  let nextDiscId = "";
+  if (curr) {
+    nextClass = CLASS_MIRROR_PAIRS[curr.class_key] || "";
+    const sameClass = state.catalog.disciplines.filter(d => d.class_key === curr.class_key);
+    const idx = sameClass.findIndex(d => d.id === curr.id);
+    const mirrorSpecs = state.catalog.disciplines.filter(d => d.faction === targetFac && d.class_key === nextClass);
+    if (mirrorSpecs[idx]) nextDiscId = mirrorSpecs[idx].id;
+  }
+  populateClassAndSpecDropdowns(targetFac, nextClass, nextDiscId);
+  applySelectedDisciplineChange();
+}
+
+document.getElementById("btnPalImp").addEventListener("click", () => switchPaletteFaction("imp"));
+document.getElementById("btnPalPub").addEventListener("click", () => switchPaletteFaction("pub"));
+
+document.getElementById("classSelect").addEventListener("change", e => {
+  populateClassAndSpecDropdowns(paletteFaction, e.target.value, "");
+  applySelectedDisciplineChange();
+});
+
+document.getElementById("disciplineSelect").addEventListener("change", e => {
+  state.selectedDisciplineId = e.target.value;
+  applySelectedDisciplineChange();
 });
 
 document.getElementById("abilitySearch").addEventListener("input", renderPalette);
@@ -4463,7 +4535,7 @@ function initTutorial() {
         body: "<p>This quick walkthrough shows you how to use <strong>RotationRenderer</strong> to build, customize, and export SWTOR rotation charts.</p><p>Use <strong>Next</strong> / <strong>Back</strong> (or your arrow keys) to step through each section, or press <code>Esc</code> anytime to close.</p>",
       },
       {
-        target: "#disciplineSelect",
+        target: "#specPickerGroup",
         title: "1. Pick Your Class & Discipline",
         body: "<p>Choose any of the <strong>48 SWTOR disciplines</strong> (PTS data).</p><p>This loads that spec's active abilities, icons, tacticals, implants, and skill tree choices automatically.</p>",
         placement: "right",
