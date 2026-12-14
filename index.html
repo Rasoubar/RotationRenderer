@@ -571,13 +571,67 @@
 
   /* Right Preview Panel */
   .preview-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 8px 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    padding: 10px 12px;
     border-bottom: 1px solid var(--border);
-    align-items: center;
     flex-shrink: 0;
+    background: var(--bg-panel);
+  }
+
+  .opt-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .opt-group.full-span {
+    grid-column: 1 / -1;
+  }
+
+  .opt-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+  }
+
+  .seg-control {
+    display: flex;
+    gap: 0;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .seg-control button {
+    flex: 1;
+    border: none;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    justify-content: center;
+    padding: 4px 6px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .seg-control button:last-child {
+    border-right: none;
+  }
+
+  .seg-control button:hover {
+    background: var(--bg-card-hover);
+  }
+
+  .seg-control button.active-toggle {
+    background: var(--accent-bg);
+    color: #fdba74;
+    font-weight: 600;
   }
 
   .preview-stage {
@@ -597,9 +651,58 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     max-width: 100%;
     height: auto;
+    cursor: zoom-in;
+    transform-origin: top center;
   }
 
-  .preview-stage.actual-size canvas { max-width: none; }
+  .preview-stage.zoomed {
+    justify-content: flex-start;
+  }
+
+  .preview-stage.zoomed canvas {
+    max-width: none;
+    margin: 0 auto;
+  }
+
+  /* Lightbox Full-Screen Zoom Modal */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 11, 17, 0.9);
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+
+  .lightbox-body {
+    flex: 1;
+    overflow: auto;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .lightbox-body img {
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+    transform-origin: top left;
+  }
 
   .status-toast {
     position: fixed;
@@ -751,29 +854,84 @@
       <span id="previewMeta" class="muted-hint"></span>
     </div>
     <div class="preview-toolbar">
-      <button id="btnLayoutStacked" class="small active-toggle">Stacked</button>
-      <button id="btnLayoutSide" class="small">Side-by-Side</button>
-      <button id="btnLayoutZhorrua" class="small" title="Compact numbered vertical columns with dividers, inline off-GCDs & right-side notes">Zhorrua</button>
-      <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
-      <button id="btnDirHorizontal" class="small active-toggle" title="Default row direction: left-to-right">Horiz</button>
-      <button id="btnDirVertical" class="small" title="Default row direction: vertical columns">Vert</button>
-      <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
-      <button id="btnOgCorner" class="small active-toggle" title="Off-GCD icons overlaid on top-left corner">OG: Corner</button>
-      <button id="btnOgInline" class="small" title="Off-GCD icons placed inline to the left">OG: Inline</button>
-      <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
-      <button id="btnBadgeBox" class="small active-toggle" title="Render text tokens as striped PRIORITY badges">Badges: Box</button>
-      <button id="btnBadgeText" class="small" title="Render text tokens like Filler as plain text">Badges: Text</button>
-      <span style="width:1px; height:16px; background:var(--border); margin:0 2px;"></span>
-      <button id="btnNotesFooter" class="small active-toggle">Footer Notes</button>
-      <button id="btnNotesFill" class="small" title="Shortest column in Side-by-Side, or right column in Zhorrua">Shortest Col</button>
-      <button id="btnDividers" class="small active-toggle" title="Draw vertical divider lines between columns">Dividers</button>
-      <span style="flex:1;"></span>
-      <button id="btnToggleZoom" class="small">Fit / 100%</button>
+      <div class="opt-group full-span">
+        <span class="opt-label">Layout</span>
+        <div class="seg-control">
+          <button id="btnLayoutStacked" class="active-toggle">Stacked</button>
+          <button id="btnLayoutSide">Side-by-Side</button>
+          <button id="btnLayoutZhorrua" title="Compact numbered vertical columns with dividers, inline off-GCDs & right-side notes">Zhorrua</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Rows</span>
+        <div class="seg-control">
+          <button id="btnDirHorizontal" class="active-toggle" title="Left-to-right rows">Horiz</button>
+          <button id="btnDirVertical" title="Top-to-bottom columns">Vert</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Off-GCD</span>
+        <div class="seg-control">
+          <button id="btnOgCorner" class="active-toggle" title="Top-left corner overlay">Corner</button>
+          <button id="btnOgInline" title="Inline to the left of main icon">Inline</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Badges</span>
+        <div class="seg-control">
+          <button id="btnBadgeBox" class="active-toggle" title="Striped PRIORITY badge">Box</button>
+          <button id="btnBadgeText" title="Plain text (e.g. Filler)">Text</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Notes</span>
+        <div class="seg-control">
+          <button id="btnNotesFooter" class="active-toggle">Footer</button>
+          <button id="btnNotesFill" title="Shortest column (Side-by-Side) or right column (Zhorrua)">Column</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Dividers</span>
+        <div class="seg-control">
+          <button id="btnDividers" class="active-toggle" title="Toggle vertical column dividers">Show Lines</button>
+        </div>
+      </div>
+
+      <div class="opt-group">
+        <span class="opt-label">Zoom (<span id="zoomPctLabel">Fit</span>)</span>
+        <div class="seg-control">
+          <button id="btnZoomOut" title="Zoom out">&minus;</button>
+          <button id="btnZoomFit" title="Fit to panel">Fit</button>
+          <button id="btnZoomIn" title="Zoom in">+</button>
+          <button id="btnZoomFull" title="Open full-screen zoomable view">&#x2922;</button>
+        </div>
+      </div>
     </div>
     <div class="preview-stage" id="previewStage">
-      <canvas id="previewCanvas"></canvas>
+      <canvas id="previewCanvas" title="Click to open full-screen zoomable preview (or Ctrl+Scroll to zoom)"></canvas>
     </div>
   </section>
+</div>
+
+<!-- Full-Screen Zoom Lightbox -->
+<div id="lightbox" class="lightbox">
+  <div class="lightbox-bar">
+    <span style="font-weight:700;">Full Preview <span id="lightboxZoomLabel" class="muted-hint">(100%)</span></span>
+    <div style="display:flex; gap:6px; align-items:center;">
+      <button id="btnLbOut" class="small">&minus;</button>
+      <button id="btnLb100" class="small">100%</button>
+      <button id="btnLbIn" class="small">+</button>
+      <button id="btnLbClose" class="small primary">Close (Esc)</button>
+    </div>
+  </div>
+  <div id="lightboxBody" class="lightbox-body">
+    <img id="lightboxImg" alt="Full-size rotation chart" />
+  </div>
 </div>
 
 <div id="toast" class="status-toast"></div>
@@ -807,7 +965,8 @@ const state = {
   badgeStyle: "box",
   showDividers: true,
   notesStyle: "footer",
-  actualSize: false,
+  zoomLevel: null, // null = Fit to panel, otherwise scale factor (0.25..2.5)
+  lightboxZoom: 1,
   target: { type: "row", phaseIdx: 0, rowIdx: 0 },
   spec: createBlankSpec(),
 };
@@ -1998,6 +2157,7 @@ async function renderMasterChartToCanvas(canvas) {
   }
 
   document.getElementById("previewMeta").textContent = `${canvas.width} × ${canvas.height} px`;
+  applyPreviewZoom();
 }
 
 let renderTimer = null;
@@ -3099,10 +3259,102 @@ document.getElementById("btnNotesFill").addEventListener("click", () => {
   schedulePreviewRender();
 });
 
-document.getElementById("btnToggleZoom").addEventListener("click", () => {
-  state.actualSize = !state.actualSize;
-  document.getElementById("previewStage").classList.toggle("actual-size", state.actualSize);
+function applyPreviewZoom() {
+  const stage = document.getElementById("previewStage");
+  const canvas = document.getElementById("previewCanvas");
+  const label = document.getElementById("zoomPctLabel");
+  if (state.zoomLevel === null) {
+    stage.classList.remove("zoomed");
+    canvas.style.width = "";
+    canvas.style.height = "";
+    label.textContent = "Fit";
+  } else {
+    stage.classList.add("zoomed");
+    canvas.style.width = `${Math.round(canvas.width * state.zoomLevel)}px`;
+    canvas.style.height = `${Math.round(canvas.height * state.zoomLevel)}px`;
+    label.textContent = `${Math.round(state.zoomLevel * 100)}%`;
+  }
+}
+
+function getEffectivePreviewScale() {
+  if (state.zoomLevel !== null) return state.zoomLevel;
+  const canvas = document.getElementById("previewCanvas");
+  if (!canvas.width) return 1;
+  return canvas.getBoundingClientRect().width / canvas.width;
+}
+
+document.getElementById("btnZoomIn").addEventListener("click", () => {
+  const base = getEffectivePreviewScale();
+  state.zoomLevel = Math.min(2.5, Math.round((base + 0.25) * 20) / 20);
+  applyPreviewZoom();
 });
+
+document.getElementById("btnZoomOut").addEventListener("click", () => {
+  const base = getEffectivePreviewScale();
+  state.zoomLevel = Math.max(0.25, Math.round((base - 0.25) * 20) / 20);
+  applyPreviewZoom();
+});
+
+document.getElementById("btnZoomFit").addEventListener("click", () => {
+  state.zoomLevel = null;
+  applyPreviewZoom();
+});
+
+document.getElementById("previewStage").addEventListener("wheel", e => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  const base = getEffectivePreviewScale();
+  const delta = e.deltaY < 0 ? 0.15 : -0.15;
+  state.zoomLevel = Math.min(2.5, Math.max(0.25, Math.round((base + delta) * 20) / 20));
+  applyPreviewZoom();
+}, { passive: false });
+
+function applyLightboxZoom() {
+  const img = document.getElementById("lightboxImg");
+  const canvas = document.getElementById("previewCanvas");
+  img.style.width = `${Math.round(canvas.width * state.lightboxZoom)}px`;
+  img.style.height = `${Math.round(canvas.height * state.lightboxZoom)}px`;
+  document.getElementById("lightboxZoomLabel").textContent = `(${Math.round(state.lightboxZoom * 100)}%)`;
+}
+
+function openLightbox() {
+  const canvas = document.getElementById("previewCanvas");
+  const img = document.getElementById("lightboxImg");
+  img.src = canvas.toDataURL("image/png");
+  state.lightboxZoom = 1;
+  document.getElementById("lightbox").classList.add("open");
+  applyLightboxZoom();
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+document.getElementById("btnZoomFull").addEventListener("click", openLightbox);
+document.getElementById("previewCanvas").addEventListener("click", openLightbox);
+document.getElementById("btnLbClose").addEventListener("click", closeLightbox);
+document.getElementById("btnLb100").addEventListener("click", () => {
+  state.lightboxZoom = 1;
+  applyLightboxZoom();
+});
+document.getElementById("btnLbIn").addEventListener("click", () => {
+  state.lightboxZoom = Math.min(3, Math.round((state.lightboxZoom + 0.25) * 20) / 20);
+  applyLightboxZoom();
+});
+document.getElementById("btnLbOut").addEventListener("click", () => {
+  state.lightboxZoom = Math.max(0.25, Math.round((state.lightboxZoom - 0.25) * 20) / 20);
+  applyLightboxZoom();
+});
+document.getElementById("lightboxBody").addEventListener("click", e => {
+  if (e.target === e.currentTarget) closeLightbox();
+});
+document.getElementById("lightboxBody").addEventListener("wheel", e => {
+  if (!e.ctrlKey) return;
+  e.preventDefault();
+  const delta = e.deltaY < 0 ? 0.15 : -0.15;
+  state.lightboxZoom = Math.min(3, Math.max(0.25, Math.round((state.lightboxZoom + delta) * 20) / 20));
+  applyLightboxZoom();
+}, { passive: false });
 
 // Header Actions
 document.getElementById("savedSpecsSelect").addEventListener("change", async e => {
@@ -3240,8 +3492,14 @@ function escapeAttr(str) {
 }
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && ["offgcd", "or_alt", "note_icon", "prio_note_icon"].includes(state.target.type)) {
-    document.getElementById("btnClearOffGcd").click();
+  if (e.key === "Escape") {
+    if (document.getElementById("lightbox").classList.contains("open")) {
+      closeLightbox();
+      return;
+    }
+    if (["offgcd", "or_alt", "note_icon", "prio_note_icon"].includes(state.target.type)) {
+      document.getElementById("btnClearOffGcd").click();
+    }
   }
 });
 
