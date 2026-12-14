@@ -863,7 +863,7 @@
         </div>
       </div>
 
-      <div class="opt-group">
+      <div class="opt-group non-zhorrua-opt">
         <span class="opt-label">Rows</span>
         <div class="seg-control">
           <button id="btnDirHorizontal" class="active-toggle" title="Left-to-right rows">Horiz</button>
@@ -871,7 +871,7 @@
         </div>
       </div>
 
-      <div class="opt-group">
+      <div class="opt-group non-zhorrua-opt">
         <span class="opt-label">Off-GCD</span>
         <div class="seg-control">
           <button id="btnOgCorner" class="active-toggle" title="Top-left corner overlay">Corner</button>
@@ -879,7 +879,7 @@
         </div>
       </div>
 
-      <div class="opt-group">
+      <div class="opt-group non-zhorrua-opt">
         <span class="opt-label">Badges</span>
         <div class="seg-control">
           <button id="btnBadgeBox" class="active-toggle" title="Striped PRIORITY badge">Box</button>
@@ -887,22 +887,22 @@
         </div>
       </div>
 
-      <div class="opt-group">
+      <div class="opt-group non-zhorrua-opt">
         <span class="opt-label">Notes</span>
         <div class="seg-control">
           <button id="btnNotesFooter" class="active-toggle">Footer</button>
-          <button id="btnNotesFill" title="Shortest column (Side-by-Side) or right column (Zhorrua)">Column</button>
+          <button id="btnNotesFill" title="Shortest column in Side-by-Side">Column</button>
         </div>
       </div>
 
-      <div class="opt-group">
+      <div class="opt-group non-zhorrua-opt">
         <span class="opt-label">Dividers</span>
         <div class="seg-control">
           <button id="btnDividers" class="active-toggle" title="Toggle vertical column dividers">Show Lines</button>
         </div>
       </div>
 
-      <div class="opt-group">
+      <div class="opt-group" id="zoomOptGroup">
         <span class="opt-label">Zoom (<span id="zoomPctLabel">Fit</span>)</span>
         <div class="seg-control">
           <button id="btnZoomOut" title="Zoom out">&minus;</button>
@@ -2047,7 +2047,69 @@ async function renderMasterChartToCanvas(canvas) {
     ctx.textBaseline = "top";
   };
 
-  if (!isMultiCol) {
+  if (isZhorrua) {
+    // Zhorrua preset: compact numbered vertical columns + bold phase dividers,
+    // notes under the rightmost column, and Build & Loadout as a full-width footer banner.
+    const allCols = [...phaseCards];
+    const colGap = 24;
+    const baseColsW =
+      allCols.reduce((a, c) => a + c.width, 0) +
+      Math.max(0, allCols.length - 1) * colGap +
+      CFG.MIN_PADDING * 2;
+
+    const rightIdx = allCols.length - 1;
+    const notesW = notes.length ? Math.max(allCols[rightIdx].width, 320) : 0;
+    const notesCard = notes.length ? renderNotesCardCanvas(notes, notesW, loadedImgs, faction) : null;
+    const rightExtraW = notesCard ? Math.max(0, notesW - allCols[rightIdx].width) : 0;
+    const finalW = Math.max(520, baseColsW + rightExtraW);
+
+    const buildBanner = hasBuild ? renderBuildBannerCanvas(buildInfo, finalW) : null;
+    const maxColH = Math.max(
+      ...allCols.map((c, i) => c.height + (i === rightIdx && notesCard ? notesCard.height + 12 : 0))
+    );
+    const totalH =
+      headerH +
+      maxColH +
+      CFG.MIN_PADDING * 2 +
+      (buildBanner ? buildBanner.height : 0);
+
+    canvas.width = finalW;
+    canvas.height = totalH;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = CFG.BG_COLOR;
+    ctx.fillRect(0, 0, finalW, totalH);
+    drawMainHeader(ctx, finalW);
+
+    let x = CFG.MIN_PADDING;
+    const y = headerH + CFG.MIN_PADDING;
+    allCols.forEach((card, i) => {
+      ctx.drawImage(card, x, y);
+      if (i === rightIdx && notesCard) {
+        ctx.drawImage(notesCard, x, y + card.height + 8);
+      }
+      x += card.width + colGap;
+    });
+
+    // Bold dividers between phases
+    if (allCols.length >= 2) {
+      ctx.save();
+      ctx.fillStyle = "#111827";
+      let dx = CFG.MIN_PADDING;
+      for (let i = 0; i < allCols.length - 1; i++) {
+        dx += allCols[i].width + colGap / 2;
+        const leftH = allCols[i].height;
+        const rightH = allCols[i + 1].height + (i + 1 === rightIdx && notesCard ? notesCard.height + 8 : 0);
+        const divH = Math.max(leftH, rightH) - CFG.MIN_PADDING;
+        ctx.fillRect(Math.round(dx) - 1, Math.round(y + 8), 3, Math.round(divH - 8));
+        dx += colGap / 2;
+      }
+      ctx.restore();
+    }
+
+    if (buildBanner) {
+      ctx.drawImage(buildBanner, 0, totalH - buildBanner.height);
+    }
+  } else if (!isMultiCol) {
     const totalW = Math.max(520, ...phaseCards.map(c => c.width));
     const buildBanner = hasBuild ? renderBuildBannerCanvas(buildInfo, totalW) : null;
     const notesBanner = notes.length ? renderNotesBannerCanvas(notes, totalW, loadedImgs, faction) : null;
@@ -3160,9 +3222,10 @@ document.getElementById("btnAddNote").addEventListener("click", () => {
 });
 
 function syncToolbarActiveStates() {
+  const isZhorrua = state.layoutMode === "zhorrua";
   document.getElementById("btnLayoutStacked").classList.toggle("active-toggle", state.layoutMode === "stacked");
   document.getElementById("btnLayoutSide").classList.toggle("active-toggle", state.layoutMode === "side_by_side");
-  document.getElementById("btnLayoutZhorrua").classList.toggle("active-toggle", state.layoutMode === "zhorrua");
+  document.getElementById("btnLayoutZhorrua").classList.toggle("active-toggle", isZhorrua);
   document.getElementById("btnDirHorizontal").classList.toggle("active-toggle", state.gridDirection === "horizontal");
   document.getElementById("btnDirVertical").classList.toggle("active-toggle", state.gridDirection === "vertical");
   document.getElementById("btnOgCorner").classList.toggle("active-toggle", state.offGcdStyle === "corner");
@@ -3172,6 +3235,11 @@ function syncToolbarActiveStates() {
   document.getElementById("btnNotesFooter").classList.toggle("active-toggle", state.notesStyle === "footer");
   document.getElementById("btnNotesFill").classList.toggle("active-toggle", state.notesStyle === "fill_shortest");
   document.getElementById("btnDividers").classList.toggle("active-toggle", state.showDividers);
+
+  document.querySelectorAll(".non-zhorrua-opt").forEach(el => {
+    el.style.display = isZhorrua ? "none" : "";
+  });
+  document.getElementById("zoomOptGroup").classList.toggle("full-span", isZhorrua);
 }
 
 // Preview toolbar toggles
