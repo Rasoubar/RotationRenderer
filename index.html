@@ -853,6 +853,8 @@
       <summary>File &#9662;</summary>
       <div class="file-menu-list">
         <button id="btnNewSpec" title="Start a fresh blank rotation">+ New Blank Chart</button>
+        <button id="btnTplGrid" title="Starter 2-phase grid with priority list">Template: 2-Phase Grid</button>
+        <button id="btnTplZhorrua" title="Starter Zhorrua layout (Opener, Rotation, Filler)">Template: Zhorrua</button>
         <button id="btnImportJson" title="Import a .json profile from disk">Import JSON...</button>
         <button id="btnExportJson" title="Download current profile as .json">Export JSON</button>
       </div>
@@ -1074,6 +1076,7 @@
 // CONSTANTS & STATE
 // ==========================================
 const LOCAL_STORAGE_KEY = "rotation_renderer_saved_specs_v1";
+const DRAFT_STORAGE_KEY = "rotation_renderer_draft_v1";
 
 const CFG = {
   ICON_SIZE: 64,
@@ -2472,8 +2475,37 @@ function drawMagpieWatermark(ctx, canvasW, canvasH) {
   ctx.restore();
 }
 
+function saveDraftToStorage() {
+  try {
+    localStorage.setItem(
+      DRAFT_STORAGE_KEY,
+      JSON.stringify({
+        spec: state.spec,
+        layoutMode: state.layoutMode,
+        offGcdStyle: state.offGcdStyle,
+        badgeStyle: state.badgeStyle,
+        notesStyle: state.notesStyle,
+        zhorruaNotesPos: state.zhorruaNotesPos,
+        selectedDisciplineId: state.selectedDisciplineId,
+      })
+    );
+  } catch {
+    // ignore quota errors
+  }
+}
+
+function loadDraftFromStorage() {
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
 let renderTimer = null;
 function schedulePreviewRender() {
+  saveDraftToStorage();
   clearTimeout(renderTimer);
   renderTimer = setTimeout(() => {
     renderMasterChartToCanvas(document.getElementById("previewCanvas"));
@@ -2512,7 +2544,21 @@ async function init() {
     document.getElementById("disciplineSelect").value = defaultDisc.id;
   }
 
-  if (state.builtinSpecs.length > 0) {
+  const savedDraft = loadDraftFromStorage();
+  if (savedDraft && savedDraft.spec) {
+    if (savedDraft.layoutMode) state.layoutMode = savedDraft.layoutMode;
+    if (savedDraft.offGcdStyle) state.offGcdStyle = savedDraft.offGcdStyle;
+    if (savedDraft.badgeStyle) state.badgeStyle = savedDraft.badgeStyle;
+    if (savedDraft.notesStyle) state.notesStyle = savedDraft.notesStyle;
+    if (savedDraft.zhorruaNotesPos) state.zhorruaNotesPos = savedDraft.zhorruaNotesPos;
+    syncToolbarActiveStates();
+    applyLoadedSpec(savedDraft.spec);
+    if (savedDraft.selectedDisciplineId) {
+      state.selectedDisciplineId = savedDraft.selectedDisciplineId;
+      document.getElementById("disciplineSelect").value = savedDraft.selectedDisciplineId;
+      renderAll();
+    }
+  } else if (state.builtinSpecs.length > 0) {
     const preferred =
       state.builtinSpecs.find(s => s.filename.includes("maliciousness")) ||
       state.builtinSpecs[0];
@@ -3206,6 +3252,8 @@ function renderPhases() {
           ${hasSkill ? `<img src="${icoUrl}" alt="" onerror="this.style.visibility='hidden'" /><span style="min-width:95px; font-weight:600;">${escapeHtml(prettyName(item[1]))}</span>` : ""}
           <input type="text" class="note-in" value="${escapeAttr(item[2] || "")}" placeholder="${hasSkill ? "Note (supports {Ability} icons)" : "Text rule (supports {Ability} icons)"}" style="flex:1;" />
           <button class="small ${isIconTarget ? "active-toggle" : ""} btn-prio-icon" title="Click an ability on left to insert {Icon} here">+ Icon</button>
+          <button class="small btn-prio-up" title="Move up">&uarr;</button>
+          <button class="small btn-prio-down" title="Move down">&darr;</button>
           <button class="small danger btn-del-item">&times;</button>
         `;
         iRow.querySelector(".lbl-in").addEventListener("input", e => {
@@ -3223,7 +3271,22 @@ function renderPhases() {
           renderPhases();
           renderTargetBanner();
         });
+        iRow.querySelector(".btn-prio-up").addEventListener("click", () => {
+          if (iIdx > 0) {
+            pushHistory();
+            [prio[1][iIdx - 1], prio[1][iIdx]] = [prio[1][iIdx], prio[1][iIdx - 1]];
+            renderAll();
+          }
+        });
+        iRow.querySelector(".btn-prio-down").addEventListener("click", () => {
+          if (iIdx < prio[1].length - 1) {
+            pushHistory();
+            [prio[1][iIdx + 1], prio[1][iIdx]] = [prio[1][iIdx], prio[1][iIdx + 1]];
+            renderAll();
+          }
+        });
         iRow.querySelector(".btn-del-item").addEventListener("click", () => {
+          pushHistory();
           prio[1].splice(iIdx, 1);
           renderAll();
         });
@@ -3767,6 +3830,7 @@ document.getElementById("savedSpecsSelect").addEventListener("change", async e =
 });
 
 document.getElementById("btnNewSpec").addEventListener("click", () => {
+  pushHistory();
   state.spec = createBlankSpec();
   const disc = getCurrentDiscipline();
   if (disc) {
@@ -3775,8 +3839,84 @@ document.getElementById("btnNewSpec").addEventListener("click", () => {
   }
   state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
   document.getElementById("savedSpecsSelect").value = "";
+  setActiveTab("rotation");
   renderAll();
   showToast("Started new blank chart");
+});
+
+document.getElementById("btnTplGrid").addEventListener("click", () => {
+  pushHistory();
+  const disc = getCurrentDiscipline();
+  state.layoutMode = "side_by_side";
+  state.offGcdStyle = "corner";
+  state.badgeStyle = "box";
+  state.spec = {
+    spec_name: disc ? disc.display_name : "New 2-Phase Rotation",
+    faction: disc ? disc.faction : "imp",
+    build_info: { tactical: "", implants: [], tree_choices: [] },
+    notes: [],
+    phases: [
+      {
+        phase_name: "Normal Rotation",
+        grid_title: "",
+        grid_data: [[], [], []],
+        priority_sections: [["M Priority", []]],
+      },
+      {
+        phase_name: "Sub 30 Rotation",
+        grid_title: "",
+        grid_data: [[], []],
+        priority_sections: [],
+      },
+    ],
+  };
+  state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
+  document.getElementById("savedSpecsSelect").value = "";
+  syncToolbarActiveStates();
+  setActiveTab("rotation");
+  renderAll();
+  showToast("Loaded 2-Phase Grid template");
+});
+
+document.getElementById("btnTplZhorrua").addEventListener("click", () => {
+  pushHistory();
+  const disc = getCurrentDiscipline();
+  state.layoutMode = "zhorrua";
+  state.offGcdStyle = "inline";
+  state.badgeStyle = "text";
+  state.zhorruaNotesPos = "right_col";
+  state.spec = {
+    spec_name: disc ? disc.display_name : "",
+    faction: disc ? disc.faction : "imp",
+    build_info: { tactical: "", implants: [], tree_choices: [] },
+    notes: ["1: Add your tips here (use + Icon to insert ability icons)."],
+    phases: [
+      {
+        phase_name: "Opener:",
+        grid_title: "",
+        grid_data: [[], []],
+        priority_sections: [],
+      },
+      {
+        phase_name: "Rotation:",
+        grid_title: "",
+        grid_data: [[], []],
+        priority_sections: [],
+      },
+      {
+        phase_name: "Filler:",
+        grid_title: "",
+        grid_data: [],
+        priority_sections: [["", []]],
+      },
+    ],
+  };
+  state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
+  document.getElementById("savedSpecsSelect").value = "";
+  syncToolbarActiveStates();
+  setActiveTab("rotation");
+  renderAll();
+  showToast("Loaded Zhorrua template");
 });
 
 document.getElementById("btnSaveLocal").addEventListener("click", () => {
