@@ -723,6 +723,97 @@
 
   .status-toast.show { opacity: 1; }
   .muted-hint { font-size: 11.5px; color: var(--text-muted); }
+
+  /* Header File dropdown */
+  .file-menu { position: relative; }
+  .file-menu > summary {
+    list-style: none;
+    cursor: pointer;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .file-menu > summary::-webkit-details-marker { display: none; }
+  .file-menu > summary:hover { background: var(--bg-card-hover); border-color: #425475; }
+  .file-menu-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 200;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px;
+    min-width: 155px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+  .file-menu-list button {
+    justify-content: flex-start;
+    border: none;
+    background: transparent;
+    padding: 6px 9px;
+    width: 100%;
+  }
+  .file-menu-list button:hover { background: var(--bg-card-hover); }
+
+  /* Center Panel Tabs */
+  .editor-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-panel);
+    flex-shrink: 0;
+  }
+  .editor-tab {
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 7px 7px 0 0;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    position: relative;
+    top: 1px;
+  }
+  .editor-tab:hover { color: var(--text-main); background: rgba(255,255,255,0.03); }
+  .editor-tab.active {
+    background: var(--bg-card);
+    border-color: var(--border);
+    color: #fdba74;
+  }
+  .tab-badge {
+    font-size: 10.5px;
+    padding: 1px 5px;
+    border-radius: 10px;
+    background: var(--bg-input);
+    color: var(--text-muted);
+    margin-left: 4px;
+  }
+  .editor-tab.active .tab-badge {
+    background: var(--accent-bg);
+    color: #fdba74;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .palette-hint {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 2px 0 0;
+  }
 </style>
 </head>
 <body>
@@ -737,10 +828,15 @@
     <select id="savedSpecsSelect" title="Load a preset or browser-saved profile">
       <option value="">-- Load Profile --</option>
     </select>
-    <button id="btnNewSpec" title="Start a fresh blank rotation">+ New</button>
     <button id="btnSaveLocal" class="success" title="Save profile in browser storage">Save</button>
-    <button id="btnImportJson" title="Import a .json profile from disk">Import JSON</button>
-    <button id="btnExportJson" title="Download current profile as .json">Export JSON</button>
+    <details id="fileMenu" class="file-menu">
+      <summary>File &#9662;</summary>
+      <div class="file-menu-list">
+        <button id="btnNewSpec" title="Start a fresh blank rotation">+ New Blank Chart</button>
+        <button id="btnImportJson" title="Import a .json profile from disk">Import JSON...</button>
+        <button id="btnExportJson" title="Download current profile as .json">Export JSON</button>
+      </div>
+    </details>
     <button id="btnMirror" title="Convert abilities, loadout, notes, and icons between Imp and Pub">Mirror (Imp &harr; Pub)</button>
     <button id="btnCopyPng" title="Copy rendered PNG directly to clipboard (great for Discord)">Copy PNG</button>
     <button id="btnDownloadPng" class="primary">Download PNG</button>
@@ -760,18 +856,24 @@
         <option value="">-- Select Class / Discipline --</option>
       </select>
       <input type="text" id="abilitySearch" placeholder="Filter abilities..." />
+      <div class="seg-control">
+        <button id="btnPalAll" class="active-toggle">All</button>
+        <button id="btnPalGcd">Abilities</button>
+        <button id="btnPalOffGcd">Off-GCDs</button>
+      </div>
       <div class="target-banner" id="targetBanner">
         <span id="targetText">Select a row to add abilities</span>
         <button id="btnClearOffGcd" class="small" style="display:none;">Done</button>
       </div>
       <div class="placeholder-bar">
-        <span class="muted-hint" style="font-size:11px;">Badges:</span>
+        <span class="muted-hint" style="font-size:11px;">Fillers:</span>
         <button class="placeholder-chip" draggable="true" data-badge="M">M</button>
         <button class="placeholder-chip" draggable="true" data-badge="F">F</button>
         <button class="placeholder-chip" draggable="true" data-badge="Filler">Filler</button>
         <button class="placeholder-chip" draggable="true" data-badge="A">A</button>
         <button class="small" id="btnCustomBadge">+ Custom</button>
       </div>
+      <div class="palette-hint">Click to add &bull; Drag onto a cell for Off-GCD</div>
     </div>
     <div class="panel-body">
       <div id="abilityGrid" class="ability-grid"></div>
@@ -782,67 +884,85 @@
   <section class="panel">
     <div class="panel-header">
       <span>2. Chart Builder</span>
-      <button id="btnAddPhase" class="small primary">+ Add Phase</button>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button id="btnUndo" class="small" title="Undo (Ctrl+Z)" disabled>&crarr; Undo</button>
+        <button id="btnRedo" class="small" title="Redo (Ctrl+Y)" disabled>Redo</button>
+        <button id="btnAddPhase" class="small primary">+ Add Phase</button>
+      </div>
     </div>
+
+    <div style="padding:10px 12px 0; flex-shrink:0;">
+      <div class="field-row" style="margin-bottom:6px;">
+        <label style="min-width:68px;">Chart Title</label>
+        <input type="text" id="specNameInput" placeholder="e.g. Hatred Assassin - Maliciousness" />
+        <select id="factionSelect" style="flex:0 0 115px;">
+          <option value="imp">Imperial (Imp)</option>
+          <option value="pub">Republic (Pub)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="editor-tabs">
+      <button id="tabBtnRotation" class="editor-tab active">Rotation <span id="tabCountPhases" class="tab-badge">0</span></button>
+      <button id="tabBtnBuild" class="editor-tab">Build &amp; Loadout</button>
+      <button id="tabBtnNotes" class="editor-tab">Notes <span id="tabCountNotes" class="tab-badge">0</span></button>
+    </div>
+
     <div class="panel-body" id="editorBody">
-      <div class="section-card">
-        <div class="field-row">
-          <label>Chart Title</label>
-          <input type="text" id="specNameInput" placeholder="e.g. Hatred Assassin - Maliciousness" />
-          <select id="factionSelect" style="flex:0 0 115px;">
-            <option value="imp">Imperial (Imp)</option>
-            <option value="pub">Republic (Pub)</option>
-          </select>
+      <!-- Tab 1: Rotation & Phases -->
+      <div id="tabPaneRotation" class="tab-pane active">
+        <div id="phasesContainer"></div>
+      </div>
+
+      <!-- Tab 2: Build & Loadout -->
+      <div id="tabPaneBuild" class="tab-pane">
+        <div class="section-card">
+          <div class="section-title-row">
+            <span class="section-title">Build &amp; Loadout</span>
+            <button id="btnClearBuild" class="small danger">Clear</button>
+          </div>
+
+          <div class="field-row">
+            <label>Tactical</label>
+            <select id="tacticalSelect"></select>
+            <input type="text" id="tacticalInput" placeholder="Or type custom tactical..." />
+          </div>
+
+          <div class="field-row">
+            <label>Implants</label>
+            <select id="implantSelect"></select>
+            <button id="btnAddImplantSelect" class="small">+ Add</button>
+          </div>
+          <div class="field-row">
+            <label></label>
+            <input type="text" id="implantCustomInput" placeholder="Or type custom implant and press Enter..." />
+          </div>
+          <div id="implantChips" class="chip-list" style="margin-left:86px; margin-bottom:10px;"></div>
+
+          <div style="margin-top:8px;">
+            <div class="muted-hint" style="margin-bottom:6px;">
+              <strong>Skill Tree Choices</strong> (click to toggle for the chart):
+            </div>
+            <div id="skillTreeContainer"></div>
+            <div class="field-row" style="margin-top:8px;">
+              <input type="text" id="customTreeLvl" placeholder="Lvl" style="flex:0 0 55px;" />
+              <input type="text" id="customTreeName" placeholder="Add custom tree choice..." />
+              <button id="btnAddCustomTree" class="small">+ Add</button>
+            </div>
+            <div id="selectedTreeChips" class="chip-list"></div>
+          </div>
         </div>
       </div>
 
-      <div id="phasesContainer"></div>
-
-      <!-- Build & Loadout -->
-      <div class="section-card">
-        <div class="section-title-row">
-          <span class="section-title">Build &amp; Loadout</span>
-          <button id="btnClearBuild" class="small danger">Clear</button>
-        </div>
-
-        <div class="field-row">
-          <label>Tactical</label>
-          <select id="tacticalSelect"></select>
-          <input type="text" id="tacticalInput" placeholder="Or type custom tactical..." />
-        </div>
-
-        <div class="field-row">
-          <label>Implants</label>
-          <select id="implantSelect"></select>
-          <button id="btnAddImplantSelect" class="small">+ Add</button>
-        </div>
-        <div class="field-row">
-          <label></label>
-          <input type="text" id="implantCustomInput" placeholder="Or type custom implant and press Enter..." />
-        </div>
-        <div id="implantChips" class="chip-list" style="margin-left:86px; margin-bottom:10px;"></div>
-
-        <div style="margin-top:8px;">
-          <div class="muted-hint" style="margin-bottom:6px;">
-            <strong>Skill Tree Choices</strong> (click to toggle for the chart):
+      <!-- Tab 3: Notes & Tips -->
+      <div id="tabPaneNotes" class="tab-pane">
+        <div class="section-card">
+          <div class="section-title-row">
+            <span class="section-title">Notes &amp; Tips</span>
+            <button id="btnAddNote" class="small primary">+ Add Note</button>
           </div>
-          <div id="skillTreeContainer"></div>
-          <div class="field-row" style="margin-top:8px;">
-            <input type="text" id="customTreeLvl" placeholder="Lvl" style="flex:0 0 55px;" />
-            <input type="text" id="customTreeName" placeholder="Add custom tree choice..." />
-            <button id="btnAddCustomTree" class="small">+ Add</button>
-          </div>
-          <div id="selectedTreeChips" class="chip-list"></div>
+          <div id="notesContainer"></div>
         </div>
-      </div>
-
-      <!-- Notes & Tips -->
-      <div class="section-card">
-        <div class="section-title-row">
-          <span class="section-title">Notes &amp; Tips</span>
-          <button id="btnAddNote" class="small">+ Add Note</button>
-        </div>
-        <div id="notesContainer"></div>
       </div>
     </div>
   </section>
@@ -952,6 +1072,8 @@ const state = {
   abilityMap: {},
   builtinSpecs: [],
   selectedDisciplineId: "",
+  paletteFilter: "all", // "all" | "gcd" | "offgcd"
+  activeTab: "rotation", // "rotation" | "build" | "notes"
   layoutMode: "side_by_side",
   gridDirection: "horizontal",
   offGcdStyle: "corner",
@@ -963,7 +1085,54 @@ const state = {
   lightboxZoom: 1,
   target: { type: "row", phaseIdx: 0, rowIdx: 0 },
   spec: createBlankSpec(),
+  undoStack: [],
+  redoStack: [],
 };
+
+function pushHistory() {
+  state.undoStack.push(JSON.stringify(state.spec));
+  if (state.undoStack.length > 50) state.undoStack.shift();
+  state.redoStack = [];
+  updateUndoRedoButtons();
+}
+
+function updateUndoRedoButtons() {
+  const u = document.getElementById("btnUndo");
+  const r = document.getElementById("btnRedo");
+  if (u) u.disabled = state.undoStack.length === 0;
+  if (r) r.disabled = state.redoStack.length === 0;
+}
+
+function performUndo() {
+  if (!state.undoStack.length) return;
+  state.redoStack.push(JSON.stringify(state.spec));
+  state.spec = JSON.parse(state.undoStack.pop());
+  renderAll();
+  updateUndoRedoButtons();
+  showToast("Undid last change");
+}
+
+function performRedo() {
+  if (!state.redoStack.length) return;
+  state.undoStack.push(JSON.stringify(state.spec));
+  state.spec = JSON.parse(state.redoStack.pop());
+  renderAll();
+  updateUndoRedoButtons();
+  showToast("Redid change");
+}
+
+function setActiveTab(tabName) {
+  state.activeTab = tabName;
+  const map = {
+    rotation: ["tabBtnRotation", "tabPaneRotation"],
+    build: ["tabBtnBuild", "tabPaneBuild"],
+    notes: ["tabBtnNotes", "tabPaneNotes"],
+  };
+  for (const [k, [btnId, paneId]] of Object.entries(map)) {
+    document.getElementById(btnId).classList.toggle("active", k === tabName);
+    document.getElementById(paneId).classList.toggle("active", k === tabName);
+  }
+}
 
 const imageCache = new Map();
 let renderSeq = 0;
@@ -2468,7 +2637,12 @@ function renderPalette() {
     return;
   }
 
-  const filtered = disc.abilities.filter(a => !query || a.name.toLowerCase().includes(query));
+  const filtered = disc.abilities.filter(a => {
+    if (query && !a.name.toLowerCase().includes(query)) return false;
+    if (state.paletteFilter === "gcd" && a.off_gcd) return false;
+    if (state.paletteFilter === "offgcd" && !a.off_gcd) return false;
+    return true;
+  });
   document.getElementById("paletteCount").textContent = `${filtered.length} abilities`;
 
   for (const abl of filtered) {
@@ -2539,6 +2713,7 @@ function handlePaletteClick(skillKey) {
 
   if (t.type === "note_icon") {
     if (state.spec.notes[t.noteIdx] !== undefined) {
+      pushHistory();
       const curr = state.spec.notes[t.noteIdx];
       const sep = curr && !curr.endsWith(" ") ? " " : "";
       state.spec.notes[t.noteIdx] = `${curr}${sep}{${prettyName(skillKey)}} `;
@@ -2554,6 +2729,7 @@ function handlePaletteClick(skillKey) {
     return;
   }
 
+  pushHistory();
   if (t.type === "offgcd") {
     const row = phase.grid_data[t.rowIdx];
     if (row && row[t.cellIdx] !== undefined) {
@@ -2603,6 +2779,9 @@ function handlePaletteClick(skillKey) {
 function renderEditor() {
   document.getElementById("specNameInput").value = state.spec.spec_name || "";
   document.getElementById("factionSelect").value = state.spec.faction || "imp";
+  document.getElementById("tabCountPhases").textContent = String((state.spec.phases || []).length);
+  document.getElementById("tabCountNotes").textContent = String((state.spec.notes || []).length);
+  updateUndoRedoButtons();
   renderPhases();
   renderBuildSection();
   renderNotesSection();
@@ -2666,6 +2845,7 @@ function renderPhases() {
       }
     });
     header.querySelector(".btn-del-phase").addEventListener("click", () => {
+      pushHistory();
       state.spec.phases.splice(pIdx, 1);
       state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
       renderAll();
@@ -2714,6 +2894,7 @@ function renderPhases() {
       `;
       rHeader.querySelector(".btn-del-row").addEventListener("click", e => {
         e.stopPropagation();
+        pushHistory();
         phase.grid_data.splice(rIdx, 1);
         state.target = { type: "row", phaseIdx: pIdx, rowIdx: Math.max(0, rIdx - 1) };
         renderAll();
@@ -2779,6 +2960,7 @@ function renderPhases() {
               showToast("Max 5 off-GCDs per cell");
               return;
             }
+            pushHistory();
             pArr.push(data.skillKey);
             row[cIdx] = pArr.join("+");
             renderAll();
@@ -2787,17 +2969,14 @@ function renderPhases() {
             if (data.phaseIdx === pIdx && data.rowIdx === rIdx && data.cellIdx === cIdx) return;
             const srcRow = state.spec.phases[data.phaseIdx]?.grid_data?.[data.rowIdx];
             if (!srcRow || srcRow[data.cellIdx] === undefined) return;
-            const draggedMain = String(srcRow[data.cellIdx]).split("+")[0];
-            const pArr = row[cIdx].split("+");
-            if (pArr.length >= 6) {
-              showToast("Max 5 off-GCDs per cell");
-              return;
-            }
-            pArr.push(draggedMain);
-            row[cIdx] = pArr.join("+");
-            srcRow.splice(data.cellIdx, 1);
+            pushHistory();
+            const [moved] = srcRow.splice(data.cellIdx, 1);
+            const insertIdx =
+              data.phaseIdx === pIdx && data.rowIdx === rIdx && data.cellIdx < cIdx
+                ? cIdx
+                : cIdx;
+            row.splice(insertIdx, 0, moved);
             renderAll();
-            showToast(`Attached ${prettyName(draggedMain)} as Off-GCD`);
           }
         });
 
@@ -2847,6 +3026,7 @@ function renderPhases() {
         rmCorner.title = "Remove ability";
         rmCorner.innerHTML = "&times;";
         rmCorner.addEventListener("click", () => {
+          pushHistory();
           row.splice(cIdx, 1);
           if (isOffTarget || isOrTarget) state.target = { type: "row", phaseIdx: pIdx, rowIdx: rIdx };
           renderAll();
@@ -3226,6 +3406,7 @@ document.getElementById("factionSelect").addEventListener("change", e => {
 });
 
 document.getElementById("btnAddPhase").addEventListener("click", () => {
+  pushHistory();
   state.spec.phases.push({
     phase_name: `Phase ${state.spec.phases.length + 1}`,
     grid_title: "",
@@ -3233,7 +3414,40 @@ document.getElementById("btnAddPhase").addEventListener("click", () => {
     priority_sections: [],
   });
   state.target = { type: "row", phaseIdx: state.spec.phases.length - 1, rowIdx: 0 };
+  setActiveTab("rotation");
   renderAll();
+});
+
+// Center Panel Tabs
+document.getElementById("tabBtnRotation").addEventListener("click", () => setActiveTab("rotation"));
+document.getElementById("tabBtnBuild").addEventListener("click", () => setActiveTab("build"));
+document.getElementById("tabBtnNotes").addEventListener("click", () => setActiveTab("notes"));
+
+// Palette Filter Pills
+function setPaletteFilter(mode) {
+  state.paletteFilter = mode;
+  document.getElementById("btnPalAll").classList.toggle("active-toggle", mode === "all");
+  document.getElementById("btnPalGcd").classList.toggle("active-toggle", mode === "gcd");
+  document.getElementById("btnPalOffGcd").classList.toggle("active-toggle", mode === "offgcd");
+  renderPalette();
+}
+document.getElementById("btnPalAll").addEventListener("click", () => setPaletteFilter("all"));
+document.getElementById("btnPalGcd").addEventListener("click", () => setPaletteFilter("gcd"));
+document.getElementById("btnPalOffGcd").addEventListener("click", () => setPaletteFilter("offgcd"));
+
+// Undo / Redo Buttons
+document.getElementById("btnUndo").addEventListener("click", performUndo);
+document.getElementById("btnRedo").addEventListener("click", performRedo);
+
+// Close File menu when clicking outside or selecting an action
+document.addEventListener("click", e => {
+  const fm = document.getElementById("fileMenu");
+  if (fm && fm.open && !fm.contains(e.target)) fm.open = false;
+});
+document.querySelectorAll("#fileMenu .file-menu-list button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById("fileMenu").open = false;
+  });
 });
 
 document.getElementById("tacticalSelect").addEventListener("change", e => {
@@ -3629,6 +3843,20 @@ function escapeAttr(str) {
 }
 
 document.addEventListener("keydown", e => {
+  const tag = (e.target && e.target.tagName || "").toLowerCase();
+  const isTyping = tag === "input" || tag === "textarea";
+
+  if (!isTyping && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+    e.preventDefault();
+    if (e.shiftKey) performRedo();
+    else performUndo();
+    return;
+  }
+  if (!isTyping && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+    e.preventDefault();
+    performRedo();
+    return;
+  }
   if (e.key === "Escape") {
     if (document.getElementById("lightbox").classList.contains("open")) {
       closeLightbox();
