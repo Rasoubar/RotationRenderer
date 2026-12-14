@@ -4028,18 +4028,21 @@ function syncToolbarActiveStates() {
 // Preview toolbar toggles
 document.getElementById("btnLayoutStacked").addEventListener("click", () => {
   state.layoutMode = "stacked";
+  state.zoomLevel = null;
   syncToolbarActiveStates();
   schedulePreviewRender();
 });
 
 document.getElementById("btnLayoutSide").addEventListener("click", () => {
   state.layoutMode = "side_by_side";
+  state.zoomLevel = null;
   syncToolbarActiveStates();
   schedulePreviewRender();
 });
 
 document.getElementById("btnLayoutZhorrua").addEventListener("click", () => {
   state.layoutMode = "zhorrua";
+  state.zoomLevel = null;
   syncToolbarActiveStates();
   schedulePreviewRender();
 });
