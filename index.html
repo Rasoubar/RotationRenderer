@@ -1001,6 +1001,8 @@
     <span>RotationRenderer</span>
   </div>
 
+  <button id="btnTutorialTour" class="primary" title="Take a quick guided tour of RotationRenderer">? Tutorial</button>
+
   <div class="header-controls">
     <select id="savedSpecsSelect" title="Load a preset or browser-saved profile">
       <option value="">-- Load Profile --</option>
@@ -1016,7 +1018,6 @@
     <button id="btnMirror" title="Convert abilities, loadout, notes, and icons between Imp and Pub">Mirror (Imp &harr; Pub)</button>
     <button id="btnCopyPng" title="Copy rendered PNG directly to clipboard (great for Discord)">Copy PNG</button>
     <button id="btnDownloadPng" class="primary">Download PNG</button>
-    <button id="btnTutorialTour" title="Take a quick guided tour of RotationRenderer">? Tour</button>
     <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" />
   </div>
 </header>
@@ -4425,8 +4426,8 @@ function initTutorial() {
     welcomeBody: "Take a quick 60-second interactive tour to learn how to build & export SWTOR rotation charts.",
     steps: [
       {
-        title: "Welcome to RotationRenderer",
-        body: "<p>Build clean, Discord-ready <strong>SWTOR rotation charts</strong> in seconds — no manual typing required.</p><p>Use <strong>Next</strong> (or arrow keys) to walk through the workspace, or press <code>Esc</code> anytime to exit.</p>",
+        title: "Guided Tutorial",
+        body: "<p>This quick walkthrough shows you how to use <strong>RotationRenderer</strong> to build, customize, and export SWTOR rotation charts.</p><p>Use <strong>Next</strong> / <strong>Back</strong> (or your arrow keys) to step through each section, or press <code>Esc</code> anytime to close.</p>",
       },
       {
         target: "#disciplineSelect",
@@ -4451,28 +4452,28 @@ function initTutorial() {
         title: "4. Build Phases, Off-GCDs & Priorities",
         body: "<p>Click a row to make it active, drag cells to reorder, and use <code>+OG</code> or <code>/OR</code> to stack off-GCDs and slash choices (click any mini-icon to remove it).</p><p>Use <strong>+ Opener</strong>, <strong>+ Rotation</strong>, <strong>+ Sub 30</strong>, or <strong>+ Custom</strong> at the bottom to add phases.</p>",
         placement: "right",
-        beforeShow: () => setActiveTab("rotation"),
+        onEnter: () => setActiveTab("rotation"),
       },
       {
         target: "#tabPaneBuild",
         title: "5. Build & Loadout",
         body: "<p>Pick your <strong>Tactical</strong>, 2 <strong>Implant</strong> slots (with <code>+ OR</code> alternatives), and click <strong>Skill Tree</strong> choices visually.</p><p>Don't want build info on your chart? Just uncheck <strong>Show Build &amp; Loadout on Chart</strong>.</p>",
         placement: "right",
-        beforeShow: () => setActiveTab("build"),
+        onEnter: () => setActiveTab("build"),
       },
       {
         target: "#tabPaneNotes",
         title: "6. Notes with Inline Ability Icons",
         body: "<p>Add tips and conditions here. Click <strong>+ Icon</strong> on any note, then click abilities on the left to insert inline <code>{Ability}</code> icons right inside your text.</p><p>Uncheck <strong>Show Notes &amp; Tips on Chart</strong> to hide them from the PNG.</p>",
         placement: "right",
-        beforeShow: () => setActiveTab("notes"),
+        onEnter: () => setActiveTab("notes"),
       },
       {
         target: ".preview-toolbar",
         title: "7. Layouts, Zoom & Collapsible Preview",
         body: "<p>Switch between <strong>Side-by-Side</strong>, <strong>Stacked</strong>, and <strong>Zhorrua</strong> (compact numbered vertical columns).</p><p>Use <strong>Zoom</strong> or click the image for full-screen preview, or click <strong>Hide &raquo;</strong> to widen the editor.</p>",
         placement: "left",
-        beforeShow: () => {
+        onEnter: () => {
           setActiveTab("rotation");
           document.querySelector(".workspace").classList.remove("preview-collapsed");
           document.getElementById("previewPanel").classList.remove("collapsed");
