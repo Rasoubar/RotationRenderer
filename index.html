@@ -887,6 +887,14 @@
         </div>
       </div>
 
+      <div class="opt-group zhorrua-only-opt" style="display:none;">
+        <span class="opt-label">Notes Position</span>
+        <div class="seg-control">
+          <button id="btnZhorruaNotesRight" class="active-toggle" title="Dedicated Notes column on the far right">Right Col</button>
+          <button id="btnZhorruaNotesUnder" title="Place notes underneath the rightmost phase column">Under Last</button>
+        </div>
+      </div>
+
       <div class="opt-group" id="zoomOptGroup">
         <span class="opt-label">Zoom (<span id="zoomPctLabel">Fit</span>)</span>
         <div class="seg-control">
@@ -950,6 +958,7 @@ const state = {
   badgeStyle: "box",
   showDividers: true,
   notesStyle: "footer",
+  zhorruaNotesPos: "right_col", // "right_col" or "under_last"
   zoomLevel: null, // null = Fit to panel, otherwise scale factor (0.25..2.5)
   lightboxZoom: 1,
   target: { type: "row", phaseIdx: 0, rowIdx: 0 },
@@ -2048,19 +2057,38 @@ async function renderMasterChartToCanvas(canvas) {
   };
 
   if (isZhorrua) {
-    // Zhorrua preset: compact numbered vertical phase columns + dedicated Notes column on the right,
-    // bold dividers between columns, and Build & Loadout as a full-width footer banner.
-    const notesCol = notes.length ? renderNotesCardCanvas(notes, 320, loadedImgs, faction, true) : null;
-    const allCols = notesCol ? [...phaseCards, notesCol] : [...phaseCards];
+    // Zhorrua preset: compact numbered vertical phase columns, bold dividers,
+    // Notes either in its own right-side column (default) or under the rightmost phase,
+    // and Build & Loadout as a full-width footer banner.
     const colGap = 24;
-    const baseColsW =
-      allCols.reduce((a, c) => a + c.width, 0) +
-      Math.max(0, allCols.length - 1) * colGap +
-      CFG.MIN_PADDING * 2;
-    const finalW = Math.max(520, baseColsW);
+    const notesUnderLast = state.zhorruaNotesPos === "under_last";
+    let allCols, notesCardUnder = null, rightIdx = phaseCards.length - 1, finalW, maxColH;
+
+    if (notesUnderLast) {
+      allCols = [...phaseCards];
+      const baseColsW =
+        allCols.reduce((a, c) => a + c.width, 0) +
+        Math.max(0, allCols.length - 1) * colGap +
+        CFG.MIN_PADDING * 2;
+      const notesW = notes.length ? Math.max(allCols[rightIdx].width, 320) : 0;
+      notesCardUnder = notes.length ? renderNotesCardCanvas(notes, notesW, loadedImgs, faction, false) : null;
+      const rightExtraW = notesCardUnder ? Math.max(0, notesW - allCols[rightIdx].width) : 0;
+      finalW = Math.max(520, baseColsW + rightExtraW);
+      maxColH = Math.max(
+        ...allCols.map((c, i) => c.height + (i === rightIdx && notesCardUnder ? notesCardUnder.height + 12 : 0))
+      );
+    } else {
+      const notesCol = notes.length ? renderNotesCardCanvas(notes, 320, loadedImgs, faction, true) : null;
+      allCols = notesCol ? [...phaseCards, notesCol] : [...phaseCards];
+      const baseColsW =
+        allCols.reduce((a, c) => a + c.width, 0) +
+        Math.max(0, allCols.length - 1) * colGap +
+        CFG.MIN_PADDING * 2;
+      finalW = Math.max(520, baseColsW);
+      maxColH = Math.max(...allCols.map(c => c.height));
+    }
 
     const buildBanner = hasBuild ? renderBuildBannerCanvas(buildInfo, finalW) : null;
-    const maxColH = Math.max(...allCols.map(c => c.height));
     const totalH =
       headerH +
       maxColH +
@@ -2076,19 +2104,26 @@ async function renderMasterChartToCanvas(canvas) {
 
     let x = CFG.MIN_PADDING;
     const y = headerH + CFG.MIN_PADDING;
-    for (const card of allCols) {
+    allCols.forEach((card, i) => {
       ctx.drawImage(card, x, y);
+      if (notesUnderLast && i === rightIdx && notesCardUnder) {
+        ctx.drawImage(notesCardUnder, x, y + card.height + 8);
+      }
       x += card.width + colGap;
-    }
+    });
 
-    // Bold dividers between all columns (including before Notes on the right)
+    // Bold dividers between all columns
     if (allCols.length >= 2) {
       ctx.save();
       ctx.fillStyle = "#111827";
       let dx = CFG.MIN_PADDING;
       for (let i = 0; i < allCols.length - 1; i++) {
         dx += allCols[i].width + colGap / 2;
-        const divH = Math.max(allCols[i].height, allCols[i + 1].height) - CFG.MIN_PADDING;
+        const leftH = allCols[i].height;
+        const rightH =
+          allCols[i + 1].height +
+          (notesUnderLast && i + 1 === rightIdx && notesCardUnder ? notesCardUnder.height + 8 : 0);
+        const divH = Math.max(leftH, rightH) - CFG.MIN_PADDING;
         ctx.fillRect(Math.round(dx) - 1, Math.round(y + 8), 3, Math.round(divH - 8));
         dx += colGap / 2;
       }
@@ -3221,11 +3256,15 @@ function syncToolbarActiveStates() {
   document.getElementById("btnBadgeText").classList.toggle("active-toggle", state.badgeStyle === "text");
   document.getElementById("btnNotesFooter").classList.toggle("active-toggle", state.notesStyle === "footer");
   document.getElementById("btnNotesFill").classList.toggle("active-toggle", state.notesStyle === "fill_shortest");
+  document.getElementById("btnZhorruaNotesRight").classList.toggle("active-toggle", state.zhorruaNotesPos === "right_col");
+  document.getElementById("btnZhorruaNotesUnder").classList.toggle("active-toggle", state.zhorruaNotesPos === "under_last");
 
   document.querySelectorAll(".non-zhorrua-opt").forEach(el => {
     el.style.display = isZhorrua ? "none" : "";
   });
-  document.getElementById("zoomOptGroup").classList.toggle("full-span", isZhorrua);
+  document.querySelectorAll(".zhorrua-only-opt").forEach(el => {
+    el.style.display = isZhorrua ? "" : "none";
+  });
 }
 
 // Preview toolbar toggles
@@ -3290,6 +3329,18 @@ document.getElementById("btnNotesFill").addEventListener("click", () => {
   state.notesStyle = "fill_shortest";
   document.getElementById("btnNotesFill").classList.add("active-toggle");
   document.getElementById("btnNotesFooter").classList.remove("active-toggle");
+  schedulePreviewRender();
+});
+
+document.getElementById("btnZhorruaNotesRight").addEventListener("click", () => {
+  state.zhorruaNotesPos = "right_col";
+  syncToolbarActiveStates();
+  schedulePreviewRender();
+});
+
+document.getElementById("btnZhorruaNotesUnder").addEventListener("click", () => {
+  state.zhorruaNotesPos = "under_last";
+  syncToolbarActiveStates();
   schedulePreviewRender();
 });
 
