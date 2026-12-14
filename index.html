@@ -879,7 +879,7 @@
         </div>
       </div>
 
-      <div class="opt-group non-zhorrua-opt">
+      <div class="opt-group side-only-opt">
         <span class="opt-label">Notes</span>
         <div class="seg-control">
           <button id="btnNotesFooter" class="active-toggle">Footer</button>
@@ -2278,6 +2278,7 @@ async function init() {
 
   populateDisciplineDropdown();
   populateSavedSpecsDropdown();
+  syncToolbarActiveStates();
 
   const defaultDisc =
     state.catalog.disciplines.find(d => d.id === "assassin/hatred") ||
@@ -3249,8 +3250,9 @@ document.getElementById("btnAddNote").addEventListener("click", () => {
 
 function syncToolbarActiveStates() {
   const isZhorrua = state.layoutMode === "zhorrua";
+  const isSide = state.layoutMode === "side_by_side";
   document.getElementById("btnLayoutStacked").classList.toggle("active-toggle", state.layoutMode === "stacked");
-  document.getElementById("btnLayoutSide").classList.toggle("active-toggle", state.layoutMode === "side_by_side");
+  document.getElementById("btnLayoutSide").classList.toggle("active-toggle", isSide);
   document.getElementById("btnLayoutZhorrua").classList.toggle("active-toggle", isZhorrua);
   document.getElementById("btnOgCorner").classList.toggle("active-toggle", state.offGcdStyle === "corner");
   document.getElementById("btnOgInline").classList.toggle("active-toggle", state.offGcdStyle === "inline");
@@ -3264,9 +3266,13 @@ function syncToolbarActiveStates() {
   document.querySelectorAll(".non-zhorrua-opt").forEach(el => {
     el.style.display = isZhorrua ? "none" : "";
   });
+  document.querySelectorAll(".side-only-opt").forEach(el => {
+    el.style.display = isSide ? "" : "none";
+  });
   document.querySelectorAll(".zhorrua-only-opt").forEach(el => {
     el.style.display = isZhorrua ? "" : "none";
   });
+  document.getElementById("zoomOptGroup").classList.toggle("full-span", state.layoutMode === "stacked");
 }
 
 // Preview toolbar toggles
