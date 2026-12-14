@@ -983,16 +983,16 @@
 
     <div class="builder-action-strip">
       <div style="display:flex; gap:7px; align-items:center;">
-        <button id="btnNewSpec" class="btn-new-prominent" title="Clear and start a fresh blank chart">+ New Chart</button>
+        <button id="btnNewSpec" class="btn-new-prominent" title="Start a fresh blank chart">+ New Chart</button>
         <details id="newMenu" class="file-menu">
           <summary style="padding:5px 10px; font-size:12.5px;">Starter Templates &#9662;</summary>
           <div class="file-menu-list" style="left:0; right:auto;">
-            <button id="btnTplGrid" title="Starter 2-phase grid with priority list">2-Phase Grid</button>
+            <button id="btnTplGrid" title="Starter 2-phase grid (Opener & Rotation)">2-Phase Grid</button>
             <button id="btnTplZhorrua" title="Starter Zhorrua layout (Opener, Rotation, Filler)">Zhorrua</button>
           </div>
         </details>
       </div>
-      <span class="muted-hint" style="font-size:11px;">Auto-saved</span>
+      <button id="btnClearAll" class="small" style="border-color:rgba(239,68,68,0.45); color:#fca5a5; background:rgba(239,68,68,0.08);" title="Clear everything (Ctrl+Z to undo)">Clear All</button>
     </div>
 
     <div style="padding:10px 12px 0; flex-shrink:0;">
@@ -1016,7 +1016,12 @@
       <!-- Tab 1: Rotation & Phases -->
       <div id="tabPaneRotation" class="tab-pane active">
         <div id="phasesContainer"></div>
-        <button id="btnAddPhase" class="btn-add-phase-big">+ Add Phase (e.g. Opener, Execute, AoE)</button>
+        <div style="display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:6px; margin-top:6px;">
+          <button id="btnAddPhaseOpener" class="btn-add-phase-big" style="margin-top:0; padding:9px 6px; font-size:12px;">+ Opener</button>
+          <button id="btnAddPhaseRotation" class="btn-add-phase-big" style="margin-top:0; padding:9px 6px; font-size:12px;">+ Rotation</button>
+          <button id="btnAddPhaseSub30" class="btn-add-phase-big" style="margin-top:0; padding:9px 6px; font-size:12px;">+ Sub 30</button>
+          <button id="btnAddPhase" class="btn-add-phase-big" style="margin-top:0; padding:9px 6px; font-size:12px;">+ Custom</button>
+        </div>
       </div>
 
       <!-- Tab 2: Build & Loadout -->
@@ -3718,10 +3723,10 @@ document.getElementById("factionSelect").addEventListener("change", e => {
   schedulePreviewRender();
 });
 
-document.getElementById("btnAddPhase").addEventListener("click", () => {
+function addPresetPhase(phaseName) {
   pushHistory();
   state.spec.phases.push({
-    phase_name: `Phase ${state.spec.phases.length + 1}`,
+    phase_name: phaseName || `Phase ${state.spec.phases.length + 1}`,
     grid_title: "",
     grid_data: [[]],
     priority_sections: [],
@@ -3729,6 +3734,29 @@ document.getElementById("btnAddPhase").addEventListener("click", () => {
   state.target = { type: "row", phaseIdx: state.spec.phases.length - 1, rowIdx: 0 };
   setActiveTab("rotation");
   renderAll();
+}
+
+document.getElementById("btnAddPhase").addEventListener("click", () => addPresetPhase(""));
+document.getElementById("btnAddPhaseOpener").addEventListener("click", () => addPresetPhase("Opener"));
+document.getElementById("btnAddPhaseRotation").addEventListener("click", () => addPresetPhase("Rotation"));
+document.getElementById("btnAddPhaseSub30").addEventListener("click", () => addPresetPhase("Sub 30"));
+
+document.getElementById("btnClearAll").addEventListener("click", () => {
+  pushHistory();
+  const disc = getCurrentDiscipline();
+  state.spec = {
+    spec_name: "",
+    faction: disc ? disc.faction : state.spec.faction || "imp",
+    show_build: true,
+    show_notes: true,
+    build_info: { tactical: "", implants: ["", ""], tree_choices: [] },
+    notes: [],
+    phases: [],
+  };
+  state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
+  document.getElementById("savedSpecsSelect").value = "";
+  renderAll();
+  showToast("Cleared all — press Ctrl+Z to undo");
 });
 
 // Center Panel Tabs
@@ -4060,15 +4088,15 @@ document.getElementById("btnTplGrid").addEventListener("click", () => {
     notes: ["Add your tips & notes here."],
     phases: [
       {
-        phase_name: "Normal Rotation",
+        phase_name: "Opener",
         grid_title: "",
-        grid_data: [[], [], []],
+        grid_data: [[], []],
         priority_sections: [],
       },
       {
-        phase_name: "Sub 30 Rotation",
+        phase_name: "Rotation",
         grid_title: "",
-        grid_data: [[], []],
+        grid_data: [[], [], []],
         priority_sections: [],
       },
     ],
