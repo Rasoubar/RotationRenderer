@@ -7,7 +7,8 @@ Imperial <-> Republic mirrors into `ability_map.json`, and builds `game_catalog.
 mapping each of the 48 disciplines' abilities directly to their exact icon PNG.
 
 Usage:
-    python sync_icons.py
+    python sync_icons.py                   # Live (default)
+    python sync_icons.py --env pts         # PTS
     python sync_icons.py --overwrite
 """
 
@@ -21,28 +22,25 @@ import shutil
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
-DEFAULT_ICONS_SRC = PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / "pts" / "icons"
-DEFAULT_CSV_PATH = (
-    PROJECT_DIR.parent
-    / "dedicatedswtorsextractor"
-    / "data"
-    / "extracted_pts"
-    / "ability_data.csv"
-)
 DEFAULT_DEST_DIR = PROJECT_DIR / "icons" / "game"
 DEFAULT_ABILITY_MAP = PROJECT_DIR / "ability_map.json"
-DEFAULT_DISCIPLINES_DIR = (
-    PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / "pts" / "disciplines"
-)
-DEFAULT_GEAR_PATH = (
-    PROJECT_DIR.parent
-    / "SwtorSim"
-    / "data"
-    / "extractor"
-    / "pts"
-    / "gear_abilities_talents.json"
-)
 DEFAULT_CATALOG_PATH = PROJECT_DIR / "game_catalog.json"
+
+
+def default_paths_for_env(env: str) -> dict[str, Path]:
+    swtor_env_dir = PROJECT_DIR.parent / "SwtorSim" / "data" / "extractor" / env
+    ext_root = PROJECT_DIR.parent / "dedicatedswtorsextractor" / "data"
+    csv_path = ext_root / f"extracted_{env}" / "ability_data.csv"
+    if env == "live" and not csv_path.is_file():
+        legacy_csv = ext_root / "extracted" / "ability_data.csv"
+        if legacy_csv.is_file():
+            csv_path = legacy_csv
+    return {
+        "icons_src": swtor_env_dir / "icons",
+        "csv": csv_path,
+        "disciplines_dir": swtor_env_dir / "disciplines",
+        "gear_json": swtor_env_dir / "gear_abilities_talents.json",
+    }
 
 IMP_CLASSES = {
     "sith_inquisitor": "Inquisitor",
@@ -356,37 +354,50 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Sync unique SWTOR game icons and generate game_catalog.json."
     )
-    parser.add_argument("--icons-src", type=Path, default=DEFAULT_ICONS_SRC)
-    parser.add_argument("--csv", type=Path, default=DEFAULT_CSV_PATH)
+    parser.add_argument(
+        "--env",
+        choices=("live", "pts"),
+        default="live",
+        help="SWTOR environment to sync from (default: live).",
+    )
+    parser.add_argument("--icons-src", type=Path, default=None)
+    parser.add_argument("--csv", type=Path, default=None)
     parser.add_argument("--dest", type=Path, default=DEFAULT_DEST_DIR)
     parser.add_argument("--ability-map", type=Path, default=DEFAULT_ABILITY_MAP)
-    parser.add_argument("--disciplines-dir", type=Path, default=DEFAULT_DISCIPLINES_DIR)
-    parser.add_argument("--gear-json", type=Path, default=DEFAULT_GEAR_PATH)
+    parser.add_argument("--disciplines-dir", type=Path, default=None)
+    parser.add_argument("--gear-json", type=Path, default=None)
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG_PATH)
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--skip-ability-map", action="store_true")
     args = parser.parse_args()
 
-    if not args.icons_src.is_dir():
-        raise SystemExit(f"Source icons folder not found: {args.icons_src}")
-    if not args.csv.is_file():
-        raise SystemExit(f"CSV file not found: {args.csv}")
+    defaults = default_paths_for_env(args.env)
+    icons_src = args.icons_src or defaults["icons_src"]
+    csv_path = args.csv or defaults["csv"]
+    disciplines_dir = args.disciplines_dir or defaults["disciplines_dir"]
+    gear_json = args.gear_json or defaults["gear_json"]
 
-    stem_to_url = sync_unique_game_icons(args.icons_src, args.dest, args.overwrite)
+    print(f"Syncing from {args.env.upper()} data...")
+    if not icons_src.is_dir():
+        raise SystemExit(f"Source icons folder not found: {icons_src}")
+    if not csv_path.is_file():
+        raise SystemExit(f"CSV file not found: {csv_path}")
 
-    with args.csv.open("r", encoding="utf-8-sig", newline="") as f:
+    stem_to_url = sync_unique_game_icons(icons_src, args.dest, args.overwrite)
+
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.DictReader(f))
 
     if not args.skip_ability_map:
         before, after = update_ability_map(rows, args.ability_map)
         print(f"Ability map updated: {before} -> {after} entries (+{after - before})")
 
-    if args.disciplines_dir.is_dir():
+    if disciplines_dir.is_dir():
         catalog = build_game_catalog(
             rows=rows,
             stem_to_url=stem_to_url,
-            disciplines_dir=args.disciplines_dir,
-            gear_path=args.gear_json,
+            disciplines_dir=disciplines_dir,
+            gear_path=gear_json,
             catalog_path=args.catalog,
         )
         print(
