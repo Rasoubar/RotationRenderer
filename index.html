@@ -3851,8 +3851,40 @@ function renderNotesSection() {
   state.spec.notes.forEach((note, idx) => {
     const isNoteIconTarget = state.target.type === "note_icon" && state.target.noteIdx === idx;
     const row = document.createElement("div");
-    row.className = "field-row";
+    row.className = "field-row prio-item-row";
+    row.style.marginTop = "0";
+    row.style.marginBottom = "6px";
+    row.draggable = true;
+    row.addEventListener("dragstart", e => {
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON")) {
+        e.preventDefault();
+        return;
+      }
+      e.dataTransfer.effectAllowed = "move";
+      e.dataTransfer.setData("application/json", JSON.stringify({ source: "note_item", idx }));
+    });
+    row.addEventListener("dragover", e => {
+      e.preventDefault();
+      row.classList.add("drag-over-prio-item");
+    });
+    row.addEventListener("dragleave", () => {
+      row.classList.remove("drag-over-prio-item");
+    });
+    row.addEventListener("drop", e => {
+      e.preventDefault();
+      row.classList.remove("drag-over-prio-item");
+      let data;
+      try { data = JSON.parse(e.dataTransfer.getData("application/json")); } catch { return; }
+      if (!data || data.source !== "note_item" || data.idx === idx) return;
+      if (state.spec.notes[data.idx] === undefined) return;
+      pushHistory();
+      const [moved] = state.spec.notes.splice(data.idx, 1);
+      state.spec.notes.splice(idx, 0, moved);
+      renderNotesSection();
+      schedulePreviewRender();
+    });
     row.innerHTML = `
+      <span class="prio-drag-handle" title="Drag to reorder note">&#8942;&#8942;</span>
       <input type="text" value="${escapeAttr(note)}" placeholder="Enter note (use {Ability Name} or click + Icon)" />
       <button class="small ${isNoteIconTarget ? "active-toggle" : ""} btn-note-icon" title="Click abilities on the left to insert {Icon} into this note">+ Icon</button>
       <button class="small danger btn-del-note">&times;</button>
@@ -3870,6 +3902,7 @@ function renderNotesSection() {
       renderTargetBanner();
     });
     row.querySelector(".btn-del-note").addEventListener("click", () => {
+      pushHistory();
       state.spec.notes.splice(idx, 1);
       if (isNoteIconTarget) state.target = { type: "row", phaseIdx: 0, rowIdx: 0 };
       renderNotesSection();
