@@ -589,7 +589,7 @@
 
   .cell-actions {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: 1fr 1fr;
     gap: 3px;
     margin-top: 4px;
     width: 100%;
@@ -610,18 +610,40 @@
     background: var(--bg-card);
     border: 1px solid var(--accent);
     border-radius: 8px;
-    padding: 6px;
+    padding: 8px;
     display: none;
-    gap: 4px;
-    align-items: center;
-    flex-wrap: wrap;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    min-width: 196px;
   }
   .footnote-popover.open { display: flex; }
-  .footnote-popover button {
+  .fn-pop-presets {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .fn-pop-presets button {
     padding: 3px 8px;
     font-size: 11.5px;
     font-weight: 700;
+  }
+  .fn-pop-custom {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .fn-pop-custom input {
+    flex: 1;
+    min-width: 0;
+    padding: 3px 6px;
+    font-size: 11.5px;
+  }
+  .fn-pop-custom button {
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
   }
 
   /* Priority Lists */
@@ -3498,17 +3520,9 @@ function renderPhases() {
         const acts = document.createElement("div");
         acts.className = "cell-actions";
         acts.innerHTML = `
-          <button class="btn-offgcd" title="Attach off-GCD ability">+OG</button>
           <button class="btn-or" title="Attach '/ OR' alternative ability">/OR</button>
-          <button class="btn-fn ${cellFootnote ? "active-toggle" : ""}" title="Add or edit superscript footnote (e.g. 1, 2, 1/2)">${cellFootnote ? escapeHtml(cellFootnote) : "¹"}</button>
+          <button class="btn-fn ${cellFootnote ? "active-toggle" : ""}" title="Add or edit superscript footnote (e.g. 1, 2, 1/2)">${cellFootnote ? "^" + escapeHtml(cellFootnote) : "Note"}</button>
         `;
-        acts.querySelector(".btn-offgcd").addEventListener("click", () => {
-          state.target = isOffTarget
-            ? { type: "row", phaseIdx: pIdx, rowIdx: rIdx }
-            : { type: "offgcd", phaseIdx: pIdx, rowIdx: rIdx, cellIdx: cIdx };
-          renderPhases();
-          renderTargetBanner();
-        });
         acts.querySelector(".btn-or").addEventListener("click", () => {
           state.target = isOrTarget
             ? { type: "row", phaseIdx: pIdx, rowIdx: rIdx }
@@ -3676,7 +3690,7 @@ function renderPhases() {
           <input type="text" class="lbl-in" value="${escapeAttr(item[0] || "")}" title="Label (e.g. 1., 2., 3.)" />
           ${hasSkill ? `<img src="${icoUrl}" alt="" draggable="false" onerror="this.style.visibility='hidden'" /><span style="min-width:95px; font-weight:600;">${escapeHtml(prettyName(prioSkillBase))}</span>` : ""}
           <input type="text" class="note-in" value="${escapeAttr(item[2] || "")}" placeholder="${hasSkill ? "Note (supports {Ability} icons)" : "Text rule (supports {Ability} icons)"}" style="flex:1;" />
-          ${hasSkill ? `<button class="small ${prioFn ? "active-toggle" : ""} btn-prio-fn" title="Add or edit superscript footnote (e.g. 1, 2, 1/2)">${prioFn ? escapeHtml(prioFn) : "¹"}</button>` : ""}
+          ${hasSkill ? `<button class="small ${prioFn ? "active-toggle" : ""} btn-prio-fn" title="Add or edit superscript footnote (e.g. 1, 2, 1/2)">${prioFn ? "^" + escapeHtml(prioFn) : "Note"}</button>` : ""}
           <button class="small ${isIconTarget ? "active-toggle" : ""} btn-prio-icon" title="Click an ability on left to insert {Icon} here">+ Icon</button>
           <button class="small btn-prio-up" title="Move up">&uarr;</button>
           <button class="small btn-prio-down" title="Move down">&darr;</button>
@@ -4128,6 +4142,9 @@ function closeFootnotePopover() {
 function openFootnotePopover(anchorEl, currentVal, onSelect) {
   const pop = document.getElementById("footnotePopover");
   pop.innerHTML = "";
+
+  const presetsRow = document.createElement("div");
+  presetsRow.className = "fn-pop-presets";
   const presets = ["1", "2", "3", "4", "1/2"];
   for (const val of presets) {
     const b = document.createElement("button");
@@ -4138,18 +4155,8 @@ function openFootnotePopover(anchorEl, currentVal, onSelect) {
       closeFootnotePopover();
       onSelect(val);
     });
-    pop.appendChild(b);
+    presetsRow.appendChild(b);
   }
-  const bCustom = document.createElement("button");
-  bCustom.textContent = "Custom...";
-  bCustom.addEventListener("click", e => {
-    e.stopPropagation();
-    closeFootnotePopover();
-    const res = prompt("Enter footnote label (e.g. 1, 2, 1/2, *):", currentVal || "");
-    if (res !== null) onSelect(res.trim());
-  });
-  pop.appendChild(bCustom);
-
   if (currentVal) {
     const bClear = document.createElement("button");
     bClear.textContent = "Clear";
@@ -4159,17 +4166,50 @@ function openFootnotePopover(anchorEl, currentVal, onSelect) {
       closeFootnotePopover();
       onSelect("");
     });
-    pop.appendChild(bClear);
+    presetsRow.appendChild(bClear);
   }
+  pop.appendChild(presetsRow);
+
+  const customRow = document.createElement("div");
+  customRow.className = "fn-pop-custom";
+  const inp = document.createElement("input");
+  inp.type = "text";
+  inp.placeholder = "Custom (e.g. 1/2, *)";
+  inp.value = currentVal || "";
+  const bSet = document.createElement("button");
+  bSet.textContent = "Set";
+  bSet.className = "primary";
+  const applyCustom = () => {
+    closeFootnotePopover();
+    onSelect(inp.value.trim());
+  };
+  bSet.addEventListener("click", e => {
+    e.stopPropagation();
+    applyCustom();
+  });
+  inp.addEventListener("click", e => e.stopPropagation());
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      applyCustom();
+    } else if (e.key === "Escape") {
+      closeFootnotePopover();
+    }
+  });
+  customRow.appendChild(inp);
+  customRow.appendChild(bSet);
+  pop.appendChild(customRow);
 
   pop.classList.add("open");
   const rect = anchorEl.getBoundingClientRect();
-  const popW = pop.offsetWidth || 240;
-  const popH = pop.offsetHeight || 40;
+  const popW = pop.offsetWidth || 210;
+  const popH = pop.offsetHeight || 72;
   const left = Math.min(window.innerWidth - popW - 10, Math.max(10, rect.left));
   const top = rect.bottom + 6 + popH > window.innerHeight ? rect.top - popH - 6 : rect.bottom + 6;
   pop.style.left = `${Math.round(left)}px`;
   pop.style.top = `${Math.round(top)}px`;
+  inp.focus();
+  inp.select();
 }
 
 // Close header dropdown menus & footnote popover when clicking outside
@@ -4715,7 +4755,7 @@ function initTutorial() {
       {
         target: "#tabPaneRotation",
         title: "4. Build Phases, Off-GCDs & Priorities",
-        body: "<p>Click a row to make it active, drag cells to reorder, and use <code>+OG</code> or <code>/OR</code> to stack off-GCDs and slash choices (click any mini-icon to remove it).</p><p>Use <strong>+ Opener</strong>, <strong>+ Rotation</strong>, <strong>+ Sub 30</strong>, or <strong>+ Custom</strong> at the bottom to add phases.</p>",
+        body: "<p>Click a row to make it active, drag cells to reorder, drag abilities onto a cell to stack off-GCDs, and use <code>/OR</code> or <code>Note</code> for slash choices and superscript footnotes (click any mini-icon to remove it).</p><p>Use <strong>+ Opener</strong>, <strong>+ Rotation</strong>, <strong>+ Sub 30</strong>, or <strong>+ Custom</strong> at the bottom to add phases.</p>",
         placement: "right",
         onEnter: () => setActiveTab("rotation"),
       },
